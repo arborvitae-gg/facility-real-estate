@@ -3,17 +3,14 @@ const TEST_BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook-test/facilit
 const PROD_BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook/facility-real-estate-scout';
 
 // --- TEST ENDPOINTS ---
-const TEST_CREATE_CAMPAIGN_ENDPOINT = `${TEST_BASE_URL}/post-campaign`;
+const TEST_CREATE_CAMPAIGN = `${TEST_BASE_URL}/post-campaign`;
 
 // --- PROD ENDPOINTS ---
-const PROD_CREATE_CAMPAIGN_ENDPOINT = `${PROD_BASE_URL}/post-campaign`;
+const PROD_CREATE_CAMPAIGN = `${PROD_BASE_URL}/post-campaign`;
 
 const views = {
     dashboard: document.getElementById('dashboard-view'),
     generator: document.getElementById('generator-view'),
-    // campaigns: document.getElementById('campaigns-view'),
-    // emailDrafts: document.getElementById('email-drafts-view'),
-    // results: document.getElementById('results-view'),
 };
 
 const generator = {
@@ -65,36 +62,28 @@ dashboardChoices.new.addEventListener('click', () => {
     generator.selectorDiv.style.display = 'none';
     showView('generator');
 });
-// dashboardChoices.existing.addEventListener('click', () => {
-//     campaignGenerator.form.reset();
-//     campaignGenerator.title.textContent = "Generate Leads for an Existing Campaign";
-//     campaignGenerator.campaignId.value = '';
-//     campaignGenerator.selectorDiv.style.display = allCampaigns.length > 0 ? 'block' : 'none';
-//     showView('generator-view');
-// });
-        // ...currentCampaignData,
-        // user_email: userEmail,
-        // organization_id: document.getElementById('organization_id').value,
-        // organization_name: organizationName,
-        
-        // campaign_id: generator.campaignId.value || null,
+
 async function saveAndGenerateLeads() {
     const formData = {
         campaign_name: generator.campaignName.value,
+
         min_sf: generator.minSF.value,
         max_sf: generator.maxSF.value,
         min_ceiling_height: generator.minCeilingHeight.value,
+
         property_for: generator.propertyFor.value,
         max_monthly_rent: generator.maxMonthlyRent.value,
         max_sale_price: generator.maxSalePrice.value,
-        keywords: generator.keywords.value,
-        other_reqs: generator.otherReqs.value,
+
         zip_code: generator.zipCode.value,
         zip_radius: generator.zipRadius.value.replace(' miles', ''),
+        
+        keywords: generator.keywords.value,
+        other_reqs: generator.otherReqs.value,
     };
 
     try {
-    const response = await fetch('http://localhost:3000/api/campaigns', { 
+    const response = await fetch(TEST_CREATE_CAMPAIGN, { 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formData)
@@ -112,37 +101,3 @@ async function saveAndGenerateLeads() {
         console.error('Error during fetch:', error);
     }
 }
-// generator.form.addEventListener('submit', async (e) => {
-
-//     const formData = {
-//         // ...currentCampaignData,
-//         // user_email: userEmail,
-//         // organization_id: document.getElementById('organization_id').value,
-//         // organization_name: organizationName,
-        
-//         // campaign_id: generator.campaignId.value || null,
-//         campaign_name: generator.campaignName.value,
-
-//         min_sf: generator.minSF.value,
-//         max_sf: generator.maxSF.value,
-//         min_ceiling_height: generator.minCeilingHeight.value,
-
-//         property_for: generator.propertyFor.value,
-//         max_monthly_rent: generator.maxMonthlyRent.value,
-//         max_sale_price: generator.maxSalePrice.value,
-
-//         keywords: generator.keywords.value,
-//         other_reqs: generator.otherReqs.value,
-
-//         zip_code: generator.zipCode.value,
-//         zip_radius: generator.zipRadius.value.replace(' miles', ''),
-//     };
-
-//     const response = await fetch('PROD_CREATE_CAMPAIGN_ENDPOINT', {
-//         method: 'POST',
-//         headers: { 'Content-Type': 'application/json' },
-//         body: JSON.stringify(formData)
-//     });
-//     const result = await response.json(); 
-//     console.log(result);
-// });
