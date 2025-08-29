@@ -1,3 +1,4 @@
+
 // --- API ENDPOINTS ---
 const N8N_BASE_URL = 'https://playbooksports.app.n8n.cloud';
 const API_GET_OR_CREATE_ORG = `${N8N_BASE_URL}/webhook/donations/get-org`;
@@ -18,13 +19,6 @@ const API_BULK_SEND_CAKEMAIL = `${N8N_BASE_URL}/webhook/donations/bulk-send-cake
 const API_SEND_REDEMPTION_CAKEMAIL = `${N8N_BASE_URL}/webhook/donations/send-redemption-cakemail`;
 const API_SEND_WINNER_EMAIL = `${N8N_BASE_URL}/webhook/donations/send-winner-email`;
 
-// --- TEST ENDPOINTS ---
-const TEST_BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook-test/facility-real-estate-scout';
-const PROD_BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook/facility-real-estate-scout';
-
-const CREATE_CAMPAIGN_ENDPOINT = `${TEST_BASE_URL}/post-campaign`;
-const PROD_CREATE_CAMPAIGN_ENDPOINT = `${PROD_BASE_URL}/post-campaign`;
-
 // --- DOM Elements ---
 const views = {
     dashboard: document.getElementById('dashboard-view'),
@@ -33,39 +27,27 @@ const views = {
     emailDrafts: document.getElementById('email-drafts-view'),
     results: document.getElementById('results-view'),
 };
-
 const dashboardChoices = { 
     new: document.getElementById('new-campaign-choice'), 
     existing: document.getElementById('existing-campaign-choice') 
 };
-
 const generator = {
     title: document.getElementById('generator-title'),
     form: document.getElementById('campaign-form'),
-
     campaignId: document.getElementById('campaign-id'),
     selectorDiv: document.getElementById('existing-campaign-selector-div'),
     selector: document.getElementById('existing-campaign-selector'),
-
+    itemToDonate: document.getElementById('item-to-donate'),
+    retailValue: document.getElementById('retail-value'),
     campaignName: document.getElementById('campaign-name'),
-
-    minSF: document.getElementById('min-sf'),
-    maxSF: document.getElementById('max-sf'),
-    minCeilingHeight: document.getElementById('min-ceiling-height'),
-
-    propertyFor: document.getElementById('property-for'),
-    maxMonthlyRent: document.getElementById('max-monthly-rent'),
-    maxSalePrice: document.getElementById('max-sale-price'),
-
+    marketingBlurb: document.getElementById('marketing-blurb'),
+    redemptionMethod: document.getElementById('redemption-method'),
+    campaignType: document.getElementById('campaign-type'),
     zipCode: document.getElementById('zip-code'),
-    radius: document.getElementById('zip-radius'),
-
-    keywords: document.getElementById('keywords-input'),
-    otherReqs: document.getElementById('other-reqs'),
-
+    radius: document.getElementById('radius'),
+    maxLeads: document.getElementById('max-leads'),
     submitBtn: document.getElementById('campaign-form').querySelector('button[type="submit"]'),
 };
-
 const resultsViewElements = {
     titleText: document.getElementById('results-title-text'),
     titleDate: document.getElementById('results-date'),
@@ -103,7 +85,6 @@ const emailDraft = {
     toggleFeedbackBtn: document.getElementById('toggle-ai-feedback-btn'),
     feedbackSection: document.getElementById('ai-feedback-section')
 };
-
 const sendEmailModalEl = document.getElementById('send-email-modal');
 const sendEmailModalElements = {
     choiceView: document.getElementById('send-email-choice-view'),
@@ -205,7 +186,7 @@ let notificationModal;
 const loadingModalTextEl = document.getElementById('loading-modal-text');
 let selectedLeadIds = new Set();
 
- 
+
 function showView(viewName) {
     Object.values(views).forEach(v => v.classList.remove('active'));
     if (views[viewName]) {
@@ -424,7 +405,7 @@ createNewDraftBtn.addEventListener('click', () => {
 
 dashboardChoices.new.addEventListener('click', () => {
     generator.form.reset();
-    generator.title.textContent = "Create a New Campaign";
+    generator.title.textContent = "Create a New Donation Campaign";
     generator.campaignId.value = '';
     generator.selectorDiv.style.display = 'none';
     showView('generator');
@@ -526,167 +507,77 @@ generator.selector.addEventListener('change', (e) => {
     }
 });
 
-
-// async function generateLeads(event)
-// submit form in generator page
 generator.form.addEventListener('submit', async (e) => {
     e.preventDefault();
     
-    // showLoadingModal('Kicking off the search...');
-    // resultsViewElements.leadsTableBody.innerHTML = '';
-    // resultsViewElements.noLeadsMessage.style.display = 'none';
+    showLoadingModal('Kicking off the search...');
+    resultsViewElements.leadsTableBody.innerHTML = '';
+    resultsViewElements.noLeadsMessage.style.display = 'none';
 
-    // previousView = 'dashboard';
+    previousView = 'dashboard';
     
-    // currentCampaignData = {
-        
-    //     user_email: userEmail,
-    //     title: generator.campaignName.value,
-    //     organization_name: organizationName,
-    // };
-
-    const formData = {
-        // ...currentCampaignData,
-        user_email: userEmail,
-        organization_id: document.getElementById('organization_id').value,
+    const campaignTitle = generator.campaignName.value;
+    currentCampaignData = {
         organization_name: organizationName,
-        
-        campaign_id: generator.campaignId.value || null,
-        campaign_name: generator.campaignName.value,
-
-        min_sf: generator.minSF.value,
-        max_sf: generator.maxSF.value,
-        min_ceiling_height: generator.minCeilingHeight.value,
-
-        property_for: generator.propertyFor.value,
-        max_monthly_rent: generator.maxMonthlyRent.value,
-        max_sale_price: generator.maxSalePrice.value,
-
-        keywords: generator.keywords.value,
-        other_reqs: generator.otherReqs.value,
-
-        zip_code: generator.zipCode.value,
-        zip_radius: generator.radius.value.replace(' miles', ''),
+        item_description: generator.itemToDonate.value,
+        retail_value: generator.retailValue.value,
+        suggested_marketing_blurb: generator.marketingBlurb.value,
+    };
+    const formData = {
+        ...currentCampaignData,
+        id: generator.campaignId.value || null,
+        organization_id: document.getElementById('organization_id').value,
+        user_email: userEmail,
+        title: campaignTitle,
+        redemption_method: generator.redemptionMethod.value,
+        type: generator.campaignType.value,
+        target_zip: generator.zipCode.value,
+        radius: generator.radius.value.replace(' miles', ''),
+        max_leads: generator.maxLeads.value,
     };
 
-    const response = await fetch('PROD_CREATE_CAMPAIGN_ENDPOINT', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-    });
-    const result = await response.json(); 
+    setLoading(generator.submitBtn, true);
+    showView('results');
+    resultsViewElements.titleText.textContent = `Leads for: ${campaignTitle}`;
+    const campaignCreationDate = new Date();
+    resultsViewElements.titleDate.textContent = `Created: ${campaignCreationDate.toLocaleString()}`;
+    resultsViewElements.openDraftModalBtn.style.display = 'inline-block';
+    resultsViewElements.openDraftModalBtn.disabled = true;
+    backToPreviousViewBtn.innerHTML = '<i class="bi bi-arrow-left"></i> Back to Dashboard';
     
-    // try {
-    //     const response = await fetch(CREATE_CAMPAIGN_ENDPOINT, {
-    //         method: 'POST',
-    //         headers: { 'Content-Type': 'application/json' },
-    //         body: JSON.stringify(formData)
-    //     });
-    //     const result = await response.json(); 
-    //     if (!response.ok) throw new Error(result.message || 'Failed to start process');
-    //     if (!result.run_id || !result.campaign_id) throw new Error('API did not return a valid run_id and campaign_id.');
+    try {
+        const response = await fetch(API_RUN_CAMPAIGN, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        const result = await response.json(); 
+        if (!response.ok) throw new Error(result.message || 'Failed to start process');
+        if (!result.run_id || !result.campaign_id) throw new Error('API did not return a valid run_id and campaign_id.');
         
-    //     currentOpenCampaignId = result.campaign_id;
-    //     currentRunId = result.run_id; 
-    //     generator.campaignId.value = result.campaign_id;
-    //     currentEmailDraft = result.draft;
+        currentOpenCampaignId = result.campaign_id;
+        currentRunId = result.run_id; 
+        generator.campaignId.value = result.campaign_id;
+        currentEmailDraft = result.draft;
 
-    //     if (currentEmailDraft) {
-    //         currentEmailDraft.campaign_id = result.campaign_id;
-    //     }
+        if (currentEmailDraft) {
+            currentEmailDraft.campaign_id = result.campaign_id;
+        }
 
-    //     resultsViewElements.openDraftModalBtn.disabled = false;
+        resultsViewElements.openDraftModalBtn.disabled = false;
 
-    //     await fetchCampaigns();
-    //     pollForResults(result.run_id, result.campaign_id, campaignCreationDate.toISOString());
+        await fetchCampaigns();
+        pollForResults(result.run_id, result.campaign_id, campaignCreationDate.toISOString());
 
-    // } catch (error) {
-    //     console.error("Error starting campaign:", error);
-    //     alert(`Failed to start process: ${error.message}`);
-    //     showView('generator');
-    //     hideLoadingModal();
-    // } finally {
-    //     setLoading(generator.submitBtn, false);
-    // }
+    } catch (error) {
+        console.error("Error starting campaign:", error);
+        alert(`Failed to start process: ${error.message}`);
+        showView('generator');
+        hideLoadingModal();
+    } finally {
+        setLoading(generator.submitBtn, false);
+    }
 });
-
-// generator.form.addEventListener('submit', async (e) => {
-//     e.preventDefault();
-    
-//     showLoadingModal('Kicking off the search...');
-//     resultsViewElements.leadsTableBody.innerHTML = '';
-//     resultsViewElements.noLeadsMessage.style.display = 'none';
-
-//     previousView = 'dashboard';
-    
-//     const campaignTitle = generator.campaignName.value;
-
-//     currentCampaignData = {
-        
-//         user_email: userEmail,
-//         title: campaignTitle,
-//         organization_name: organizationName,
-//         // item_description: generator.itemToDonate.value,
-//         // retail_value: generator.retailValue.value,
-//         // suggested_marketing_blurb: generator.marketingBlurb.value,
-//     };
-
-//     const formData = {
-//         // ...currentCampaignData,
-//         user_email: userEmail,
-//         organization_name: organizationName,
-        
-//         id: generator.campaignId.value || null,
-//         organization_id: document.getElementById('organization_id').value,
-//         redemption_method: generator.redemptionMethod.value,
-//         type: generator.campaignType.value,
-//         target_zip: generator.zipCode.value,
-//         radius: generator.radius.value.replace(' miles', ''),
-//         max_leads: generator.maxLeads.value,
-//     };
-
-//     setLoading(generator.submitBtn, true);
-//     showView('results');
-//     resultsViewElements.titleText.textContent = `Leads for: ${campaignTitle}`;
-//     const campaignCreationDate = new Date();
-//     resultsViewElements.titleDate.textContent = `Created: ${campaignCreationDate.toLocaleString()}`;
-//     resultsViewElements.openDraftModalBtn.style.display = 'inline-block';
-//     resultsViewElements.openDraftModalBtn.disabled = true;
-//     backToPreviousViewBtn.innerHTML = '<i class="bi bi-arrow-left"></i> Back to Dashboard';
-    
-//     try {
-//         const response = await fetch(API_RUN_CAMPAIGN, {
-//             method: 'POST',
-//             headers: { 'Content-Type': 'application/json' },
-//             body: JSON.stringify(formData)
-//         });
-//         const result = await response.json(); 
-//         if (!response.ok) throw new Error(result.message || 'Failed to start process');
-//         if (!result.run_id || !result.campaign_id) throw new Error('API did not return a valid run_id and campaign_id.');
-        
-//         currentOpenCampaignId = result.campaign_id;
-//         currentRunId = result.run_id; 
-//         generator.campaignId.value = result.campaign_id;
-//         currentEmailDraft = result.draft;
-
-//         if (currentEmailDraft) {
-//             currentEmailDraft.campaign_id = result.campaign_id;
-//         }
-
-//         resultsViewElements.openDraftModalBtn.disabled = false;
-
-//         await fetchCampaigns();
-//         pollForResults(result.run_id, result.campaign_id, campaignCreationDate.toISOString());
-
-//     } catch (error) {
-//         console.error("Error starting campaign:", error);
-//         alert(`Failed to start process: ${error.message}`);
-//         showView('generator');
-//         hideLoadingModal();
-//     } finally {
-//         setLoading(generator.submitBtn, false);
-//     }
-// });
 
 function setLoading(button, isLoading) {
     if (!button) return;
