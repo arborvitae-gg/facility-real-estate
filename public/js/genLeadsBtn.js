@@ -1,20 +1,27 @@
 async function saveAndGenerateLeads() {
     const formData = {
-        campaign_name: generator.campaignName.value,
+      // league id gets:
+      // orgId, orgName, user email, 
 
-        min_sf: generator.minSF.value,
-        max_sf: generator.maxSF.value,
-        min_ceiling_height: generator.minCeilingHeight.value,
-
-        property_for: generator.propertyFor.value,
-        max_monthly_rent: generator.maxMonthlyRent.value,
-        max_sale_price: generator.maxSalePrice.value,
-
-        zip_code: generator.zipCode.value,
-        zip_radius: generator.zipRadius.value.replace(' miles', ''),
+        // organization_id: document.getElementById('organization_id').value,
+        // organization_name: organizationName,
         
-        keywords: generator.keywords.value,
-        other_reqs: generator.otherReqs.value,
+        campaign_id: campaignGenerator.campaignId.value || null,
+        campaign_name: campaignGenerator.campaignName.value,
+
+        min_sf: campaignGenerator.minSF.value,
+        max_sf: campaignGenerator.maxSF.value,
+        min_ceiling_height: campaignGenerator.minCeilingHeight.value,
+
+        property_for: campaignGenerator.propertyFor.value,
+        max_monthly_rent: campaignGenerator.maxMonthlyRent.value,
+        max_sale_price: campaignGenerator.maxSalePrice.value,
+
+        zip_code: campaignGenerator.zipCode.value,
+        zip_radius: campaignGenerator.zipRadius.value.replace(' miles', ''),
+        
+        keywords: campaignGenerator.keywords.value,
+        other_reqs: campaignGenerator.otherReqs.value,
     };
 
     try {

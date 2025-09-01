@@ -1,13 +1,13 @@
 
 
-backToDashboard.addEventListener('click', () => showView('dashboard'));
-
 function showView(viewName) {
     Object.values(views).forEach(view => view.classList.remove('active'));
     if (views[viewName]) {
             views[viewName].classList.add('active');
     }
 }
+
+backToDashboard.addEventListener('click', () => showView('dashboard'));
 
 const dashboardChoices = { 
     new: document.getElementById('new-campaign-choice'), 
@@ -17,7 +17,7 @@ const dashboardChoices = {
 dashboardChoices.new.addEventListener('click', () => {
     // generator.form.reset();
     generator.title.textContent = generator.title.innerHTML;
-    generator.campaignId.value = '';
+    // generator.campaignId.value = '';
     generator.selectorDiv.style.display = 'none';
-    showView('generator');
+    showView('campaignGenerator');
 });

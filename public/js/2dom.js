@@ -1,9 +1,10 @@
 const views = {
     dashboard: document.getElementById('dashboard-view'),
-    generator: document.getElementById('generator-view'),
+    campaignGenerator: document.getElementById('generator-view'),
+    campaignList: document.getElementById('generator-view'),
 };
 
-const generator = {
+const campaignGenerator = {
     title: document.getElementById('generator-title'),
     form: document.getElementById('campaign-form'),
 

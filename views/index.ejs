@@ -26,6 +26,15 @@
 
 <body>
 
+    <!-- <input type="hidden" id="site_id" value="{{ request.site.pk }}"/>
+    <input type="hidden" id="site_name" value="{{ request.site.name }}"/>
+    <input type="hidden" id="league_id" value="{{ request.site.league.pk }}"/>
+    <input type="hidden" id="user_id" value="{{ request.user.pk }}"/>
+    <script>
+      var site_name = document.getElementById("site_name").value;
+      console.log(site_name);
+    </script> -->
+
     <!-- Hidden Inputs -->
     <!-- <div>
         <input 
@@ -48,9 +57,9 @@
 
         <!-- View 0: Navbar -->
         <header class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mx-4 mb-4 pb-3 border-bottom">
-            <a href="#" 
+            <a href="/" 
                 id="home-link" 
-                onclick="event.preventDefault(); showView('dashboard');"
+           
                 class="mb-3 mb-md-0"
             >
                 <img 
@@ -74,6 +83,17 @@
                 </button>
             </div>
         </header>
+
+        <!-- View 0.1: Campaign List -->
+        <div id="campaigns-view" class="view">
+            <div class="page-container pt-2" style="max-width: 900px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">My Campaigns</h2>
+                    <button class="btn btn-secondary" id="back-to-dashboard-from-campaigns"><i class="bi bi-arrow-left"></i> Back to Dashboard</button>
+                </div>
+                <div id="campaigns-list"></div>
+            </div>
+        </div>
 
         <!-- View 1: Dashboard -->
         <div id="dashboard-view" class="view active">
