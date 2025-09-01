@@ -1,5 +1,3 @@
-
-
 function showView(viewName) {
     Object.values(views).forEach(view => view.classList.remove('active'));
     if (views[viewName]) {
@@ -16,8 +14,8 @@ const dashboardChoices = {
 
 dashboardChoices.new.addEventListener('click', () => {
     // generator.form.reset();
-    generator.title.textContent = generator.title.innerHTML;
+    campaignGenerator.title.textContent = campaignGenerator.title.innerHTML;
     // generator.campaignId.value = '';
-    generator.selectorDiv.style.display = 'none';
+    campaignGenerator.selectorDiv.style.display = 'none';
     showView('campaignGenerator');
 });
