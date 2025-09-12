@@ -1,7 +1,8 @@
 const views = {
     dashboard: document.getElementById('dashboard-view'),
     campaignGenerator: document.getElementById('generator-view'),
-    campaignList: document.getElementById('generator-view'),
+    campaignList: document.getElementById('campaigns-view'),
+    leadsTable: document.getElementById('leads-table-view'),
 };
 
 const campaignGenerator = {
@@ -16,9 +17,9 @@ const campaignGenerator = {
 
     minSF: document.getElementById('min-sf'),
     maxSF: document.getElementById('max-sf'),
-    minCeilingHeight: document.getElementById('min-ceiling-height'),
+    minCeilingHeightFt: document.getElementById('min-ceiling-height'),
 
-    propertyFor: document.getElementById('property-for'),
+    term: document.getElementById('term'),
     maxMonthlyRent: document.getElementById('max-monthly-rent'),
     maxSalePrice: document.getElementById('max-sale-price'),
 
@@ -31,4 +32,6 @@ const campaignGenerator = {
     submitBtn: document.getElementById('campaign-form').querySelector('button[type="submit"]'),
 };
 
-const backToDashboard = document.getElementById('back-to-dashboard');
+document.addEventListener('DOMContentLoaded', function() {
+    getCampaigns()
+});

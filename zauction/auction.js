@@ -1,4 +1,3 @@
-
 // --- API ENDPOINTS ---
 const N8N_BASE_URL = 'https://playbooksports.app.n8n.cloud';
 const API_GET_OR_CREATE_ORG = `${N8N_BASE_URL}/webhook/donations/get-org`;
@@ -85,6 +84,7 @@ const emailDraft = {
     toggleFeedbackBtn: document.getElementById('toggle-ai-feedback-btn'),
     feedbackSection: document.getElementById('ai-feedback-section')
 };
+
 const sendEmailModalEl = document.getElementById('send-email-modal');
 const sendEmailModalElements = {
     choiceView: document.getElementById('send-email-choice-view'),
@@ -185,7 +185,6 @@ let winnerEmailModal;
 let notificationModal;
 const loadingModalTextEl = document.getElementById('loading-modal-text');
 let selectedLeadIds = new Set();
-
 
 function showView(viewName) {
     Object.values(views).forEach(v => v.classList.remove('active'));
