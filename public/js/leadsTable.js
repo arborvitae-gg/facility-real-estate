@@ -1,7 +1,14 @@
 async function getLeads(campaign) {
+    const tableBody = document.getElementById('leads-table-body');
+    const noLeadsMessage = document.getElementById('no-leads-message');
+    showView(`leadsTable`);
+    // Show loading state
+    showLoading(tableBody, 'Loading leads...');
+    noLeadsMessage.style.display = 'none';
+    
     try {
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
-        document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`; // recheck atr a later date
+        document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`;
         
         const res = await fetch(`${GET_LEADS}?campaign_id=${campaign.id}`, {
             method: 'GET',
@@ -13,14 +20,17 @@ async function getLeads(campaign) {
         }
         
         const leads = await res.json();
-        renderLeadsTable(leads);
+        
+        // Render the leads
+        renderLeads(leads);
+        
         return leads;
         
     } catch (error) {
         console.error('Error fetching leads:', error);
-        document.getElementById('leads-table-body').innerHTML = `
+        tableBody.innerHTML = `
             <tr>
-                <td colspan="11" class="text-center text-danger py-4">
+                <td colspan="12" class="text-center text-danger py-4">
                     <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
                 </td>
             </tr>
@@ -28,271 +38,155 @@ async function getLeads(campaign) {
     }
 }
 
-// Update lead status via API
-async function updateLeadStatus(leadId, status) {
-    try {
-        const res = await fetch(UPDATE_LEAD_STATUS, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ lead_id: leadId, status })
-        });
-        
-        if (!res.ok) {
-            throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        
-        return await res.json();
-    } catch (error) {
-        console.error('Error updating lead status:', error);
-        throw error;
-    }
+function showLoading(container, message = 'Loading...') {
+    container.innerHTML = `
+        <tr>
+            <td colspan="12" class="text-center py-4">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="spinner-border me-2" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    ${message}
+                </div>
+            </td>
+        </tr>
+    `;
 }
 
-// Delete leads via API
-async function deleteLeads(leadIds) {
-    try {
-        const res = await fetch(DELETE_LEADS, {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ lead_ids: leadIds })
-        });
-        
-        if (!res.ok) {
-            throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        
-        return await res.json();
-    } catch (error) {
-        console.error('Error deleting leads:', error);
-        throw error;
-    }
-}
-
-// Render leads table
-function renderLeadsTable(leads) {
-    const tbody = document.getElementById('leads-table-body');
+function renderLeads(leads) {
+    const tableBody = document.getElementById('leads-table-body');
+    const noLeadsMessage = document.getElementById('no-leads-message');
+    const template = document.getElementById('lead-row-template');
+    
+    // Clear existing content
+    tableBody.innerHTML = '';
     
     if (!leads || leads.length === 0) {
-        tbody.innerHTML = '';
-        document.getElementById('no-leads-message').style.display = 'block';
+        noLeadsMessage.style.display = 'block';
         return;
     }
     
-    document.getElementById('no-leads-message').style.display = 'none';
-    
-    let tableHTML = '';
+    noLeadsMessage.style.display = 'none';
     
     leads.forEach(lead => {
-        tableHTML += `
-            <tr data-lead-id="${lead.id}">
-                <td class="px-3"><input type="checkbox" class="form-check-input lead-checkbox" data-lead-id="${lead.id}"></td>
-                <td>
-                    <a href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" target="_blank" class="text-primary">
-                        ${lead.address}
-                    </a>
-                </td>
-                <td class="text-end">${formatSf(lead)}</td>
-                <td>${formatCeiling(lead.ceiling_height)}</td>
-                <td class="text-end">${formatPrice(lead)}</td>
-                <td>${lead.term.charAt(0).toUpperCase() + lead.term.slice(1)}</td>
-                <td>${lead.broker_name}</td>
-                <td>${lead.broker_email}</td>
-                <td>${lead.broker_phone}</td>
-                <td>${formatDate(lead.created_at)}</td>
-                <td>
-                    <select class="form-select form-select-sm status-select" data-lead-id="${lead.id}">
-                        <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
-                        <option value="Contacted" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
-                        <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
-                        <option value="Accepted" ${lead.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
-                        <option value="Skip" ${lead.status === 'Skip' ? 'selected' : ''}>Skip</option>
-                    </select>
-                </td>
-            </tr>
+        const clone = template.content.cloneNode(true);
+        const row = clone.querySelector('tr');
+        
+        // Set data attribute for lead ID
+        row.setAttribute('data-lead-id', lead.id);
+        
+        // Fill in the data
+        // Checkbox for row selection
+        const checkbox = clone.querySelector('.form-check-input');
+        checkbox.setAttribute('data-lead-id', lead.id);
+        
+        // Address (clickable)
+        const addressCell = clone.querySelector('.row-address');
+        addressCell.innerHTML = `
+            <a href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
+               target="_blank" class="text-decoration-none">
+                ${lead.address}
+            </a>
         `;
-    });
-    
-    tbody.innerHTML = tableHTML;
-    
-    // Add event listeners to checkboxes
-    document.querySelectorAll('.lead-checkbox').forEach(checkbox => {
-        checkbox.addEventListener('change', updateBulkActionsState);
-    });
-    
-    // Add event listeners to status selects
-    document.querySelectorAll('.status-select').forEach(select => {
-        select.addEventListener('change', handleStatusChange);
-    });
-
-    showView('leadsTable');
-}
-
-// Handle individual status change
-async function handleStatusChange(event) {
-    const leadId = event.target.getAttribute('data-lead-id');
-    const newStatus = event.target.value;
-    
-    try {
-        // Show loading state
-        event.target.disabled = true;
-        const originalValue = event.target.value;
         
-        // Update via API
-        await updateLeadStatus(leadId, newStatus);
+        // SF (right-aligned)
+        const sfCell = clone.querySelector('.row-sf');
+        sfCell.textContent = formatSF(lead);
+        sfCell.classList.add('text-end');
         
-        // Restore interactivity
-        event.target.disabled = false;
+        // Ceiling height
+        const ceilingCell = clone.querySelector('.row-ceiling');
+        ceilingCell.textContent = formatCeiling(lead.ceiling_height);
         
-        // Show success feedback
-        event.target.classList.add('bg-success', 'text-white');
-        setTimeout(() => {
-            event.target.classList.remove('bg-success', 'text-white');
-        }, 1000);
+        // Price (right-aligned)
+        const priceCell = clone.querySelector('.row-price');
+        priceCell.textContent = formatPrice(lead);
+        priceCell.classList.add('text-end');
         
-    } catch (error) {
-        // Revert on error
-        event.target.value = originalValue;
-        event.target.disabled = false;
+        // Term
+        const termCell = clone.querySelector('.row-term');
+        termCell.textContent = lead.term === 'lease' ? 'Lease' : 'Sale';
         
-        // Show error feedback
-        event.target.classList.add('bg-danger', 'text-white');
-        setTimeout(() => {
-            event.target.classList.remove('bg-danger', 'text-white');
-        }, 1000);
+        // Broker/Contact
+        const brokerCell = clone.querySelector('.row-broker');
+        brokerCell.textContent = lead.broker_name || '—';
         
-        alert('Failed to update status. Please try again.');
-    }
-}
-
-// Filter leads based on search and status
-function filterLeads(leads) {
-    const searchText = document.getElementById('search-leads-input').value.toLowerCase();
-    const statusFilter = document.getElementById('status-filter').value;
-    
-    return leads.filter(lead => {
-        const matchesSearch = searchText === '' || 
-            lead.address.toLowerCase().includes(searchText) || 
-            lead.broker_name.toLowerCase().includes(searchText);
-        
-        const matchesStatus = statusFilter === 'all' || lead.status === statusFilter;
-        
-        return matchesSearch && matchesStatus;
-    });
-}
-
-// Update bulk actions button state
-function updateBulkActionsState() {
-    const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
-    const bulkActionsBtn = document.getElementById('bulk-actions-btn');
-    bulkActionsBtn.disabled = selectedCount === 0;
-    
-    if (selectedCount > 0) {
-        bulkActionsBtn.textContent = `Bulk Actions (${selectedCount})`;
-    } else {
-        bulkActionsBtn.textContent = 'Bulk Actions';
-    }
-}
-
-// Initialize the page
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize Bootstrap components
-    const statusUpdateModal = new bootstrap.Modal(document.getElementById('statusUpdateModal'));
-    
-    // Fetch leads on page load
-    getLeads(campaign);
-    
-    // Search functionality
-    document.getElementById('search-leads-input').addEventListener('input', function() {
-        // In a real implementation, you would filter the existing leads
-        console.log('Search:', this.value);
-    });
-    
-    // Filter functionality
-    document.getElementById('status-filter').addEventListener('change', function() {
-        // In a real implementation, you would filter the existing leads
-        console.log('Status filter:', this.value);
-    });
-    
-    // Select all functionality
-    document.getElementById('select-all-leads-checkbox').addEventListener('change', function() {
-        const isChecked = this.checked;
-        document.querySelectorAll('.lead-checkbox').forEach(checkbox => {
-            checkbox.checked = isChecked;
-        });
-        updateBulkActionsState();
-    });
-    
-    // Bulk status update
-    document.querySelectorAll('[data-status]').forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.preventDefault();
-            const status = this.getAttribute('data-status');
-            const selectedIds = Array.from(document.querySelectorAll('.lead-checkbox:checked'))
-                .map(checkbox => checkbox.getAttribute('data-lead-id'));
-            
-            if (selectedIds.length === 0) return;
-            
-            // Update status for selected leads via API
-            selectedIds.forEach(async leadId => {
-                try {
-                    await updateLeadStatus(leadId, status);
-                    // Update UI
-                    document.querySelector(`.status-select[data-lead-id="${leadId}"]`).value = status;
-                } catch (error) {
-                    console.error(`Failed to update lead ${leadId}:`, error);
-                }
-            });
-            
-            // Reset bulk actions UI
-            document.getElementById('bulk-actions-status').style.display = 'none';
-            document.getElementById('bulk-actions-main').style.display = 'block';
-            document.getElementById('select-all-leads-checkbox').checked = false;
-            updateBulkActionsState();
-        });
-    });
-    
-    // Toggle bulk status actions
-    document.getElementById('update-status-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        document.getElementById('bulk-actions-main').style.display = 'none';
-        document.getElementById('bulk-actions-status').style.display = 'block';
-    });
-    
-    document.getElementById('status-back-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        document.getElementById('bulk-actions-status').style.display = 'none';
-        document.getElementById('bulk-actions-main').style.display = 'block';
-    });
-    
-    // Bulk remove functionality
-    document.getElementById('bulk-remove-btn').addEventListener('click', async function(e) {
-        e.preventDefault();
-        const selectedIds = Array.from(document.querySelectorAll('.lead-checkbox:checked'))
-            .map(checkbox => checkbox.getAttribute('data-lead-id'));
-        
-        if (selectedIds.length === 0) return;
-        
-        if (confirm(`Are you sure you want to remove ${selectedIds.length} lead(s) from this campaign?`)) {
-            try {
-                await deleteLeads(selectedIds);
-                
-                // Remove from UI
-                selectedIds.forEach(leadId => {
-                    document.querySelector(`tr[data-lead-id="${leadId}"]`).remove();
-                });
-                
-                // Show message if no leads left
-                if (document.querySelectorAll('.lead-checkbox').length === 0) {
-                    document.getElementById('no-leads-message').style.display = 'block';
-                }
-                
-                // Reset selection
-                document.getElementById('select-all-leads-checkbox').checked = false;
-                updateBulkActionsState();
-                
-            } catch (error) {
-                alert('Failed to remove leads. Please try again.');
-            }
+        // Email (with truncation and tooltip)
+        const emailCell = clone.querySelector('.row-email');
+        if (lead.broker_email) {
+            emailCell.innerHTML = `
+                <span class="d-inline-block text-truncate" style="max-width: 120px;" 
+                      data-bs-toggle="tooltip" title="${lead.broker_email}">
+                    ${lead.broker_email}
+                </span>
+            `;
+        } else {
+            emailCell.textContent = '—';
         }
+        
+        // Phone (with truncation and tooltip)
+        const phoneCell = clone.querySelector('.row-phone');
+        if (lead.broker_phone) {
+            phoneCell.innerHTML = `
+                <span class="d-inline-block text-truncate" style="max-width: 100px;" 
+                      data-bs-toggle="tooltip" title="${lead.broker_phone}">
+                    ${lead.broker_phone}
+                </span>
+            `;
+        } else {
+            phoneCell.textContent = '—';
+        }
+        
+        // Date Found
+        const dateCell = clone.querySelector('.row-date');
+        dateCell.textContent = formatDate(lead.created_at);
+        
+        // Status (badge)
+        const statusCell = clone.querySelector('.row-status');
+        statusCell.innerHTML = `
+            <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
+                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Contacted" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
+                <option value="Accepted" ${lead.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                <option value="Skip" ${lead.status === 'Skip' ? 'selected' : ''}>Skip</option>
+            </select>
+        `;
+        
+        // Actions (kebab menu)
+        const actionsCell = clone.querySelector('.row-actions');
+        actionsCell.innerHTML = `
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a class="dropdown-item view-listing-btn" 
+                           href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
+                           target="_blank">
+                            View Listing
+                        </a>
+                    </li>
+                    <li><a class="dropdown-item edit-listing-btn" href="#">Edit Listing</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-danger remove-listing-btn" href="#" 
+                           data-lead-id="${lead.id}">
+                            Remove from Campaign
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        `;
+        
+        tableBody.appendChild(clone);
     });
-});
+    
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+}

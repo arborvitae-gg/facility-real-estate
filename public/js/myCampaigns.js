@@ -7,6 +7,13 @@ myCampaignsBtn.addEventListener('click', (e) => {
 });
 
 async function getCampaigns() {
+    const tableBody = document.getElementById('campaigns-list');
+    const noLeadsMessage = document.getElementById('no-leads-message');
+    showView(`leadsTable`);
+    // Show loading state
+    showLoading(tableBody, 'Loading campaigns...');
+    noLeadsMessage.style.display = 'none';
+
     try {
         const orgId = await getOrgId();
         const res = await fetch(`${GET_CAMPAIGNS}?org_id=${orgId.org_id}`, {

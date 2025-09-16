@@ -1,7 +1,3 @@
-function formatNumber(num) {
-    return parseInt(num || 0).toLocaleString('en-US');
-}
-
 function formatPrice(lead) {
     if (lead.term === 'lease') {
         if (lead.min_monthly_rent === lead.max_monthly_rent) {
@@ -32,12 +28,8 @@ function formatPrice(lead) {
     }
 }
 
-function formatSf(lead) {
-    if (lead.min_sf === lead.max_sf) {
-        return formatNumber(lead.min_sf);
-    } else {
-        return `${formatNumber(lead.min_sf)}-${formatNumber(lead.max_sf)}`;
-    }
+function formatNumber(num) {
+    return parseInt(num || 0).toLocaleString('en-US');
 }
 
 function formatCeiling(ceiling) {
@@ -47,4 +39,12 @@ function formatCeiling(ceiling) {
 function formatDate(dateString) {
     const date = new Date(dateString);
     return `${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getDate().toString().padStart(2, '0')}/${date.getFullYear()}`;
+}
+
+function formatSF(lead) {
+    if (lead.min_sf === lead.max_sf) {
+        return formatNumber(lead.min_sf);
+    } else {
+        return `${formatNumber(lead.min_sf)}-${formatNumber(lead.max_sf)}`;
+    }
 }
