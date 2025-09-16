@@ -10,7 +10,6 @@ async function getCampaigns() {
     const tableBody = document.getElementById('campaigns-list');
     const noLeadsMessage = document.getElementById('no-leads-message');
     showView(`leadsTable`);
-    // Show loading state
     showLoading(tableBody, 'Loading campaigns...');
     noLeadsMessage.style.display = 'none';
 
@@ -43,7 +42,3 @@ async function getCampaigns() {
         console.error("Error getting campaigns:", error);
     } 
 }
-
-// document.addEventListener('DOMContentLoaded', function() {
-//     getCampaigns()
-// });

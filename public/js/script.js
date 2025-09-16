@@ -19,6 +19,20 @@ async function backToDashboard() {
     showView('dashboard');
 }
 
+function showLoading(container, message = 'Loading...') {
+    container.innerHTML = `
+        <tr>
+            <td colspan="12" class="text-center py-4">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="spinner-border me-2" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    ${message}
+                </div>
+            </td>
+        </tr>
+    `;
+}
 
 // function renderCampaignsList() {
 //     campaignsListContainer.innerHTML = '';

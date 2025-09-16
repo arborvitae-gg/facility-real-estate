@@ -2,7 +2,6 @@ async function getLeads(campaign) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
     showView(`leadsTable`);
-    // Show loading state
     showLoading(tableBody, 'Loading leads...');
     noLeadsMessage.style.display = 'none';
     
@@ -38,21 +37,6 @@ async function getLeads(campaign) {
     }
 }
 
-function showLoading(container, message = 'Loading...') {
-    container.innerHTML = `
-        <tr>
-            <td colspan="12" class="text-center py-4">
-                <div class="d-flex justify-content-center align-items-center">
-                    <div class="spinner-border me-2" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                    ${message}
-                </div>
-            </td>
-        </tr>
-    `;
-}
-
 function renderLeads(leads) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
@@ -72,15 +56,11 @@ function renderLeads(leads) {
         const clone = template.content.cloneNode(true);
         const row = clone.querySelector('tr');
         
-        // Set data attribute for lead ID
         row.setAttribute('data-lead-id', lead.id);
         
-        // Fill in the data
-        // Checkbox for row selection
         const checkbox = clone.querySelector('.form-check-input');
         checkbox.setAttribute('data-lead-id', lead.id);
         
-        // Address (clickable)
         const addressCell = clone.querySelector('.row-address');
         addressCell.innerHTML = `
             <a href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
@@ -89,29 +69,23 @@ function renderLeads(leads) {
             </a>
         `;
         
-        // SF (right-aligned)
         const sfCell = clone.querySelector('.row-sf');
         sfCell.textContent = formatSF(lead);
         sfCell.classList.add('text-end');
         
-        // Ceiling height
         const ceilingCell = clone.querySelector('.row-ceiling');
         ceilingCell.textContent = formatCeiling(lead.ceiling_height);
         
-        // Price (right-aligned)
         const priceCell = clone.querySelector('.row-price');
         priceCell.textContent = formatPrice(lead);
         priceCell.classList.add('text-end');
         
-        // Term
         const termCell = clone.querySelector('.row-term');
         termCell.textContent = lead.term === 'lease' ? 'Lease' : 'Sale';
         
-        // Broker/Contact
         const brokerCell = clone.querySelector('.row-broker');
         brokerCell.textContent = lead.broker_name || '—';
         
-        // Email (with truncation and tooltip)
         const emailCell = clone.querySelector('.row-email');
         if (lead.broker_email) {
             emailCell.innerHTML = `
@@ -124,7 +98,6 @@ function renderLeads(leads) {
             emailCell.textContent = '—';
         }
         
-        // Phone (with truncation and tooltip)
         const phoneCell = clone.querySelector('.row-phone');
         if (lead.broker_phone) {
             phoneCell.innerHTML = `
@@ -137,11 +110,9 @@ function renderLeads(leads) {
             phoneCell.textContent = '—';
         }
         
-        // Date Found
         const dateCell = clone.querySelector('.row-date');
         dateCell.textContent = formatDate(lead.created_at);
         
-        // Status (badge)
         const statusCell = clone.querySelector('.row-status');
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
@@ -153,7 +124,6 @@ function renderLeads(leads) {
             </select>
         `;
         
-        // Actions (kebab menu)
         const actionsCell = clone.querySelector('.row-actions');
         actionsCell.innerHTML = `
             <div class="dropdown">
@@ -184,7 +154,6 @@ function renderLeads(leads) {
         tableBody.appendChild(clone);
     });
     
-    // Initialize tooltips
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
