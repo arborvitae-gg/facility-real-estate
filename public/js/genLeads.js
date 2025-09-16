@@ -6,7 +6,7 @@ dashboardChoices.new.addEventListener('click', () => {
     // campaignGenerator.form.reset();
     campaignGenerator.title.textContent = campaignGenerator.title.innerHTML;
     // campaignGenerator.campaignId.value = '';
-    // MUST ADD FUNCTION THAT GETS CAMPAIGN ID IF EXISITNG CAMPAIGN IS CHOSEN IN DASHBOARDd
+    // MUST ADD FUNCTION THAT GETS CAMPAIGN ID IF EXISITNG CAMPAIGN IS CHOSEN IN DASHBOARD
     campaignGenerator.selectorDiv.style.display = 'none';
     showView('campaignGenerator');
 });

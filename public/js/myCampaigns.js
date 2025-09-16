@@ -28,7 +28,8 @@ async function getCampaigns() {
             
             campaignCard.querySelector('.campaign-title').textContent = campaign.name;
             campaignCard.querySelector('.campaign-date').textContent = `Created at: ${new Date(campaign.created_at).toLocaleString()}`;
-        
+            campaignCard.querySelector('.clickable-card').addEventListener('click', () => {getLeads(campaign);})
+
             campaignsList.appendChild(campaignCard);
         });
     } catch (error) {

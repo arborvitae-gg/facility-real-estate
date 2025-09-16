@@ -11,3 +11,4 @@ const TEST_GET_ORG_ID = `${TEST_BASE_URL}/get-org-id`;
 const CREATE_CAMPAIGN = `${BASE_URL}/post-campaign`;
 const GET_ORG_ID = `${BASE_URL}/get-org-id`;
 const GET_CAMPAIGNS = `${BASE_URL}/get-campaigns`;
+const GET_LEADS = `${BASE_URL}/get-leads`;

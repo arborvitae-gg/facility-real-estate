@@ -32,6 +32,6 @@ const campaignGenerator = {
     submitBtn: document.getElementById('campaign-form').querySelector('button[type="submit"]'),
 };
 
-document.addEventListener('DOMContentLoaded', function() {
-    getCampaigns()
-});
+// document.addEventListener('DOMContentLoaded', function() {
+//     getCampaigns()
+// });
