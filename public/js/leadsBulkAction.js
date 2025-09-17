@@ -1,13 +1,9 @@
-
-// Global variable to store all leads for filtering
 let allLeads = [];
 
-// Modified getLeads function to store leads globally and render them
 async function getLeads(campaign) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
     
-    // Show loading state
     showLoading(tableBody, 'Loading leads...');
     noLeadsMessage.style.display = 'none';
 
@@ -27,9 +23,8 @@ async function getLeads(campaign) {
         }
         
         const leads = await res.json();
-        allLeads = leads; // Store leads globally for filtering
+        allLeads = leads;
         
-        // Render the leads
         renderLeads(leads);
         setupEventListeners();
         
@@ -47,7 +42,6 @@ async function getLeads(campaign) {
     }
 }
 
-// Search functionality
 function setupSearch() {
     const searchInput = document.getElementById('search-leads-input');
     searchInput.addEventListener('input', debounce(function() {
@@ -55,7 +49,13 @@ function setupSearch() {
     }, 300));
 }
 
-// Status filter functionality
+function setupTermFilter() {
+    const termFilter = document.getElementById('term-filter');
+    termFilter.addEventListener('change', function() {
+        filterLeads();
+    });
+}
+
 function setupStatusFilter() {
     const statusFilter = document.getElementById('status-filter');
     statusFilter.addEventListener('change', function() {
@@ -63,39 +63,38 @@ function setupStatusFilter() {
     });
 }
 
-// Filter leads based on search and status filters
 function filterLeads() {
     const searchText = document.getElementById('search-leads-input').value.toLowerCase();
+    const termFilter = document.getElementById('term-filter').value;
     const statusFilter = document.getElementById('status-filter').value;
     
     let filteredLeads = allLeads;
     
-    // Apply search filter
     if (searchText) {
         filteredLeads = filteredLeads.filter(lead => 
             lead.address.toLowerCase().includes(searchText) || 
             (lead.broker_name && lead.broker_name.toLowerCase().includes(searchText))
         );
     }
+
+    if (termFilter !== 'all-terms') {
+        filteredLeads = filteredLeads.filter(lead => lead.term === termFilter);
+    }
     
-    // Apply status filter
-    if (statusFilter !== 'all') {
+    if (statusFilter !== 'all-status') {
         filteredLeads = filteredLeads.filter(lead => lead.status === statusFilter);
     }
     
     renderLeads(filteredLeads);
 }
 
-// Update status for a single lead
 async function updateLead(leadId, newStatus) {
     try {
-        // Update UI immediately for better UX
         const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
         if (statusDropdown) {
             statusDropdown.value = newStatus;
         }
         
-        // Send update to server
         const res = await fetch(`${UPDATE_LEAD}?lead_id=${leadId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -106,7 +105,6 @@ async function updateLead(leadId, newStatus) {
             throw new Error(`HTTP error! status: ${res.status}`);
         }
         
-        // Update global leads array
         const leadIndex = allLeads.findIndex(lead => lead.id === leadId);
         if (leadIndex !== -1) {
             allLeads[leadIndex].status = newStatus;
@@ -114,9 +112,9 @@ async function updateLead(leadId, newStatus) {
         
     } catch (error) {
         console.error('Error updating lead status:', error);
-        // Revert UI change on error
         const originalStatus = allLeads.find(lead => lead.id === leadId)?.status;
         const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
+
         if (statusDropdown && originalStatus) {
             statusDropdown.value = originalStatus;
         }
@@ -124,14 +122,12 @@ async function updateLead(leadId, newStatus) {
     }
 }
 
-// Remove lead from campaign
 async function deleteLead(leadId) {
     if (!confirm('Are you sure you want to remove this lead from the campaign?')) {
         return;
     }
     
     try {
-        // Send delete request to server
         const res = await fetch(`${DELETE_LEAD}?lead_id=${leadId}`, {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' }
@@ -141,10 +137,8 @@ async function deleteLead(leadId) {
             throw new Error(`HTTP error! status: ${res.status}`);
         }
         
-        // Remove from global leads array
         allLeads = allLeads.filter(lead => lead.id !== leadId);
         
-        // Re-render leads
         filterLeads();
         
     } catch (error) {
@@ -153,7 +147,6 @@ async function deleteLead(leadId) {
     }
 }
 
-// Select all checkbox functionality
 function setupSelectAllCheckbox() {
     const selectAllCheckbox = document.getElementById('select-all-leads-checkbox');
     selectAllCheckbox.addEventListener('change', function() {
@@ -165,14 +158,11 @@ function setupSelectAllCheckbox() {
     });
 }
 
-// Individual checkbox functionality
 function setupIndividualCheckboxes() {
-    // Use event delegation for dynamically created checkboxes
     document.getElementById('leads-table-body').addEventListener('change', function(e) {
         if (e.target.classList.contains('lead-checkbox')) {
             toggleBulkActionsSection();
             
-            // Update select all checkbox state
             const allCheckboxes = document.querySelectorAll('.lead-checkbox');
             const selectedCheckboxes = document.querySelectorAll('.lead-checkbox:checked');
             document.getElementById('select-all-leads-checkbox').checked = 
@@ -181,7 +171,6 @@ function setupIndividualCheckboxes() {
     });
 }
 
-// Toggle bulk actions section based on selected checkboxes
 function toggleBulkActionsSection() {
     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
     const bulkActionsSection = document.getElementById('bulk-actions-section');
@@ -197,7 +186,6 @@ function toggleBulkActionsSection() {
     }
 }
 
-// Bulk status update
 function setupBulkStatusUpdate() {
     document.querySelectorAll('#bulk-actions-status a[data-status]').forEach(item => {
         item.addEventListener('click', function(e) {
@@ -212,14 +200,12 @@ function setupBulkStatusUpdate() {
                     updateLead(leadId, status);
                 });
                 
-                // Clear selection after update
                 clearSelection();
             }
         });
     });
 }
 
-// Bulk remove leads
 function setupBulkRemove() {
     document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
         e.preventDefault();
@@ -269,6 +255,7 @@ function debounce(func, wait) {
 // Setup all event listeners
 function setupEventListeners() {
     setupSearch();
+    setupTermFilter();
     setupStatusFilter();
     setupSelectAllCheckbox();
     setupIndividualCheckboxes();
@@ -337,6 +324,10 @@ function renderLeads(leads) {
         // Checkbox for row selection
         const checkbox = clone.querySelector('.lead-checkbox');
         checkbox.setAttribute('data-lead-id', lead.id);
+
+        // Term
+        const termCell = clone.querySelector('.row-term');
+        termCell.textContent = lead.term === 'lease' ? 'Lease' : 'Sale';
         
         // Address (clickable)
         const addressCell = clone.querySelector('.row-address');
@@ -360,10 +351,6 @@ function renderLeads(leads) {
         const priceCell = clone.querySelector('.row-price');
         priceCell.textContent = formatPrice(lead);
         priceCell.classList.add('text-end');
-        
-        // Term
-        const termCell = clone.querySelector('.row-term');
-        termCell.textContent = lead.term === 'lease' ? 'Lease' : 'Sale';
         
         // Broker/Contact
         const brokerCell = clone.querySelector('.row-broker');
@@ -403,11 +390,11 @@ function renderLeads(leads) {
         const statusCell = clone.querySelector('.row-status');
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
-                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
-                <option value="Contacted" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+            //  <option style="display: none;" value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
                 <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
-                <option value="Accepted" ${lead.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
-                <option value="Skip" ${lead.status === 'Skip' ? 'selected' : ''}>Skip</option>
+                <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
+                <option value="Archived" ${lead.status === 'Archived' ? 'selected' : ''}>Archived</option>
             </select>
         `;
         
@@ -434,7 +421,7 @@ function renderLeads(leads) {
                     <li>
                         <a class="dropdown-item text-danger remove-listing-btn" href="#" 
                            data-lead-id="${lead.id}">
-                            <i class="bi bi-trash me-1"></i> Remove from Campaign
+                            <i class="bi bi-trash me-1"></i> Delete Lead
                         </a>
                     </li>
                 </ul>
@@ -448,8 +435,5 @@ function renderLeads(leads) {
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
-    });
-    
-    // Update bulk actions state
-    toggleBulkActionsSection();
+    });   
 }

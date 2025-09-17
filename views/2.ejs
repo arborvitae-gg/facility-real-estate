@@ -1,0 +1,49 @@
+ <div class="card">
+    <div class="card-body p-3">
+        <!-- View 1: Search and Filters (default) -->
+        <div id="view1" class="d-flex justify-content-between view-toggle">
+            <div class="input-group" style="max-width: 300px;">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" id="search-leads-input" class="form-control" placeholder="Search address or broker">
+            </div>
+            <div class="d-flex gap-2">
+                <select id="term-filter" class="form-select" style="width: auto;">
+                    <option value="all" selected>All Terms</option>
+                    <option value="lease">Lease</option>
+                    <option value="sale">Sale</option>
+                </select>
+                
+                <select id="status-filter" class="form-select" style="width: auto;">
+                    <option value="all" selected>All Status</option>
+                    <option value="New">New</option>
+                    <option value="Inquired">Inquired</option>
+                    <option value="Interested">Interested</option>
+                    <option value="Not a fit">Not a fit</option>
+                    <option value="Archived">Archived</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- View 2: Bulk Actions (shown when checkboxes selected) -->
+        <div id="bulk-actions-section" class="bulk-actions-section justify-content-between align-items-center">
+        <!-- <div id="view2" class="d-flex justify-content-between align-items-center view-toggle"> -->
+            <div>
+                <span id="selected-count">0</span> lead(s) selected
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary bulk-action-btn" id="bulk-send-email-btn2">
+                    <i class="bi bi-send"></i> Send Offer Email
+                </button>
+                <button class="btn btn-sm btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn2">
+                    Update Status
+                </button>
+                <button class="btn btn-sm btn-outline-danger bulk-action-btn" id="bulk-remove-btn2">
+                    Remove from Campaign
+                </button>
+                <button class="btn btn-sm btn-outline-dark bulk-action-btn" id="clear-selection-btn">
+                    Clear Selection
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

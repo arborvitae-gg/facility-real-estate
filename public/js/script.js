@@ -1,13 +1,3 @@
-// const loadingModalTextEl = document.getElementById('loading-modal-text');
- 
-// function showLoadingModal(message = 'Loading...') {
-//     loadingModalTextEl.textContent = message;
-//     if (loadingModal) loadingModal.show();
-// }
-// function hideLoadingModal() {
-//     if (loadingModal) loadingModal.hide();
-// }
-
 function showView(viewName) {
     Object.values(views).forEach(view => view.classList.remove('active'));
     if (views[viewName]) {

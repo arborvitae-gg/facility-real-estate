@@ -412,20 +412,30 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-body d-flex justify-content-between p-3">
+                    <div class="filter-section card-body d-flex justify-content-between p-3">
+                        
                         <div class="input-group" style="max-width: 300px;">
                             <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
                             <input type="text" id="search-leads-input" class="form-control" placeholder="Search address or broker">
                         </div>
+                        
                         <div class="d-flex gap-2">
-                            <select id="status-filter" class="form-select" style="width: auto;">
-                                <option value="all" selected>All Status</option>
-                                <option value="New">New</option>
-                                <option value="Contacted">Contacted</option>
-                                <option value="Interested">Interested</option>
-                                <option value="Accepted">Accepted</option>
-                                <option value="Skip">Skip</option>
+
+                            <select id="term-filter" class="form-select" style="width: auto;">
+                                <option value="all-terms" selected>All Terms</option>
+                                <option value="lease">Lease</option>
+                                <option value="sale">Sale</option>
                             </select>
+                            
+                            <select id="status-filter" class="form-select" style="width: auto;">
+                                <option value="all-status" selected>All Status</option>
+                                <option value="New">New</option>
+                                <option value="Inquired">Inquired</option>
+                                <option value="Interested">Interested</option>
+                                <option value="Not a fit">Not a fit</option>
+                                <option value="Archived">Archived</option>
+                            </select>
+                            
                             <div class="dropdown">
                                 <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" id="bulk-actions-btn" disabled>Bulk Actions</button>
                                 <ul class="dropdown-menu">
@@ -433,19 +443,39 @@
                                         <li><a class="dropdown-item" href="#" id="bulk-send-email-btn"><i class="bi bi-send"></i> Send Offer Email</a></li>
                                         <li><a class="dropdown-item" href="#" id="update-status-btn">Update Status <i class="bi bi-chevron-right float-end"></i></a></li>
                                         <li><hr class="dropdown-divider"></li>
-                                        <li><a class="dropdown-item text-danger" href="#" id="bulk-remove-btn">Remove from Campaign</a></li>
+                                        <li><a class="dropdown-item text-danger" href="#" id="bulk-remove-btn">Delete Lead</a></li>
                                     </div>
                                     <div id="bulk-actions-status" style="display: none;">
                                         <li><a class="dropdown-item" href="#" id="status-back-btn"><i class="bi bi-chevron-left"></i> Back</a></li>
                                         <li><hr class="dropdown-divider"></li>
-                                        <li><a class="dropdown-item" href="#" data-status="Contacted">Contacted</a></li>
+                                        <li><a class="dropdown-item" href="#" data-status="Inquired">Inquired</a></li>
                                         <li><a class="dropdown-item" href="#" data-status="Interested">Interested</a></li>
-                                        <li><a class="dropdown-item" href="#" data-status="Accepted">Accepted</a></li>
-                                        <li><a class="dropdown-item" href="#" data-status="Skip">Skip</a></li>
+                                        <li><a class="dropdown-item" href="#" data-status="Not a fit">Not a fit</a></li>
+                                        <li><a class="dropdown-item" href="#" data-status="Archived">Archived</a></li>
                                     </div>
                                 </ul>
                             </div>
+                        
                         </div>
+                    </div>
+
+                    <!-- Add bulk actions section to HTML -->
+                    <div id="bulk-actions-section" class="bulk-actions-section justify-content-between align-items-center">
+                        <div>
+                            <span id="selected-count">0</span> selected
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-primary bulk-action-btn" id="bulk-send-email-btn2">
+                                <i class="bi bi-send"></i> Send Inquiry
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn2">
+                                Update Status
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger bulk-action-btn" id="bulk-remove-btn2">
+                                Remove from Campaign
+                            </button>
+                        </div>      
                     </div>
                     
                     <div class="table-responsive">
@@ -453,11 +483,11 @@
                             <thead>
                                 <tr>
                                     <th class="px-3" style="width: 1%;"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
+                                    <th style="min-width: 80px;">Term</th>
                                     <th style="min-width: 150px;">Address</th>
                                     <th style="min-width: 50px;">SF</th>
                                     <th style="min-width: 50px;">Ceiling</th>
-                                    <th style="min-width: 100px;">Price</th>
-                                    <th style="min-width: 80px;">Term</th>
+                                    <th style="min-width: 100px;">Rent/Price</th>           
                                     <th style="min-width: 100px;">Broker</th>
                                     <th style="min-width: 100px;">Email</th>
                                     <th style="min-width: 80px;">Phone</th>
@@ -465,14 +495,7 @@
                                     <th style="min-width: 100px;">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="leads-table-body">
-                                <tr>
-                                    <td colspan="11" class="text-center py-4">
-                                        <!-- <div class="loading-spinner me-2"></div> Loading leads... -->
-                                        <div class="loading-spinner me-2"></div>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <tbody id="leads-table-body"></tbody>
                         </table>
                     </div>
 
@@ -482,34 +505,18 @@
                 </div>
             </div>
         </div> 
-        <!-- Add bulk actions section to HTML -->
-        <!-- <div id="bulk-actions-section" class="bulk-actions-section justify-content-between align-items-center">
-            <div>
-                <span id="selected-count">0</span> lead(s) selected
-            </div>
-            <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-outline-primary" id="bulk-update-status-btn">
-                    Update Status
-                </button>
-                <button class="btn btn-sm btn-outline-danger" id="bulk-remove-btn">
-                    Remove from Campaign
-                </button>
-                <button class="btn btn-sm btn-outline-secondary" id="clear-selection-btn">
-                    Clear Selection
-                </button>
-            </div>
-        </div> -->
+
         <!-- Template: Leads Row -->
         <template id="lead-row-template">
             <tr class="accordion-toggle" data-lead-id="" aria-expanded="false">
                 <td class="px-3" style="width: 1%;">
                     <input type="checkbox" class="form-check-input lead-checkbox" data-lead-id="">
                 </td>
+                <td class="row-term"></td>
                 <td class="row-address"></td>
                 <td class="row-sf"></td>
                 <td class="row-ceiling"></td>
                 <td class="row-price"></td>
-                <td class="row-term"></td>
                 <td class="row-broker"></td>
                 <td class="row-email"></td>
                 <td class="row-phone"></td>
