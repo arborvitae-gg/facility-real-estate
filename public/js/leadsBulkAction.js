@@ -173,23 +173,54 @@ function setupIndividualCheckboxes() {
 
 function toggleBulkActionsSection() {
     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
+    const filterSection = document.getElementById('filter-section');
     const bulkActionsSection = document.getElementById('bulk-actions-section');
-    const bulkActionsBtn = document.getElementById('bulk-actions-btn');
+
+    // const bulkActionsBtn = document.getElementById('bulk-actions-btn');
     
     if (selectedCount > 0) {
         bulkActionsSection.classList.add('active');
-        bulkActionsBtn.disabled = false;
+        filterSection.classList.remove('active');
+        // bulkActionsBtn.disabled = false;
         document.getElementById('selected-count').textContent = selectedCount;
     } else {
         bulkActionsSection.classList.remove('active');
-        bulkActionsBtn.disabled = true;
+        filterSection.classList.add('active');
+        // bulkActionsBtn.disabled = true;
     }
 }
 
+// function setupBulkStatusUpdate() {
+//     document.querySelectorAll('#bulk-actions-status a[data-status]').forEach(item => {
+//         item.addEventListener('click', function(e) {
+//             e.preventDefault();
+//             const status = this.getAttribute('data-status');
+//             const selectedLeads = getSelectedLeadIds();
+            
+//             if (selectedLeads.length === 0) return;
+            
+//             if (confirm(`Update status to "${status}" for ${selectedLeads.length} lead(s)?`)) {
+//                 selectedLeads.forEach(leadId => {
+//                     updateLead(leadId, status);
+//                 });
+                
+//                 clearSelection();
+//             }
+//         });
+//     });
+// }
 function setupBulkStatusUpdate() {
-    document.querySelectorAll('#bulk-actions-status a[data-status]').forEach(item => {
-        item.addEventListener('click', function(e) {
+    // Get all the new status buttons
+    const statusButtons = document.querySelectorAll('#bulk-actions-section .bulk-action-btn');
+    
+    statusButtons.forEach(button => {
+        // Skip non-status buttons (send email and delete)
+        if (button.id === 'bulk-send-email-btn' || button.id === 'bulk-remove-btn') return;
+        
+        button.addEventListener('click', function(e) {
             e.preventDefault();
+            
+            // Extract status from button text
             const status = this.getAttribute('data-status');
             const selectedLeads = getSelectedLeadIds();
             
@@ -207,6 +238,7 @@ function setupBulkStatusUpdate() {
 }
 
 function setupBulkRemove() {
+    // The new delete button has the same ID, but is in a different location
     document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
         e.preventDefault();
         const selectedLeads = getSelectedLeadIds();
@@ -223,6 +255,23 @@ function setupBulkRemove() {
         }
     });
 }
+// function setupBulkRemove() {
+//     document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
+//         e.preventDefault();
+//         const selectedLeads = getSelectedLeadIds();
+        
+//         if (selectedLeads.length === 0) return;
+        
+//         if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
+//             selectedLeads.forEach(leadId => {
+//                 deleteLead(leadId);
+//             });
+            
+//             // Clear selection after removal
+//             clearSelection();
+//         }
+//     });
+// }
 
 // Get selected lead IDs
 function getSelectedLeadIds() {
@@ -280,20 +329,6 @@ function setupEventListeners() {
                            e.target.closest('[data-lead-id]').getAttribute('data-lead-id');
             deleteLead(leadId);
         }
-    });
-    
-    // Bulk actions back button
-    document.getElementById('status-back-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        document.getElementById('bulk-actions-main').style.display = 'block';
-        document.getElementById('bulk-actions-status').style.display = 'none';
-    });
-    
-    // Update status button in bulk actions
-    document.getElementById('update-status-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        document.getElementById('bulk-actions-main').style.display = 'none';
-        document.getElementById('bulk-actions-status').style.display = 'block';
     });
 }
 
@@ -432,8 +467,8 @@ function renderLeads(leads) {
     });
     
     // Initialize tooltips
-    const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl);
-    });   
+    // const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    // tooltipTriggerList.map(function (tooltipTriggerEl) {
+    //     return new bootstrap.Tooltip(tooltipTriggerEl);
+    // });   
 }

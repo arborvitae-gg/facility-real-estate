@@ -21,7 +21,9 @@ async function getCampaigns() {
         });
 
         if (!res.ok) {
+            stopLoading(tableBody, 'Error loading campaigns.');
             throw new Error(`Failed to get campaigns: ${res.status}`);
+            
         }
 
         const campaigns = await res.json();
@@ -39,6 +41,7 @@ async function getCampaigns() {
             campaignsList.appendChild(campaignCard);
         });
     } catch (error) {
+        stopLoading(tableBody, 'Error loading campaigns.');
         console.error("Error getting campaigns:", error);
     } 
 }

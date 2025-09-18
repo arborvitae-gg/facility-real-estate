@@ -24,6 +24,18 @@ function showLoading(container, message = 'Loading...') {
     `;
 }
 
+function stopLoading(container, message = 'Error loading') {
+    container.innerHTML = `
+        <tr>
+            <td colspan="12" class="text-center py-4">
+                <div class="d-flex justify-content-center align-items-center">
+                    ${message}
+                </div>
+            </td>
+        </tr>
+    `;
+}
+
 // function renderCampaignsList() {
 //     campaignsListContainer.innerHTML = '';
 //     if (allCampaigns.length === 0) {
