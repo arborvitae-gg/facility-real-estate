@@ -9,9 +9,6 @@ const campaignGenerator = {
     title: document.getElementById('generator-title'),
     form: document.getElementById('campaign-form'),
 
-    selectorDiv: document.getElementById('existing-campaign-selector-div'),
-    selector: document.getElementById('existing-campaign-selector'),
-
     campaignId: document.getElementById('campaign-id'),
     campaignName: document.getElementById('campaign-name'),
 
@@ -24,7 +21,7 @@ const campaignGenerator = {
     maxSalePrice: document.getElementById('max-sale-price'),
 
     zipCode: document.getElementById('zip-code'),
-    zipRadius: document.getElementById('zip-radius'),
+    // zipRadius: document.getElementById('zip-radius'),
 
     keywords: document.getElementById('keywords-input'),
     otherReqs: document.getElementById('other-reqs'),

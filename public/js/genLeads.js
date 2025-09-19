@@ -1,14 +1,16 @@
 const dashboardChoices = { 
-    new: document.getElementById('new-campaign-choice'), 
-    existing: document.getElementById('existing-campaign-choice') 
+  new: document.getElementById('new-campaign-choice'), 
+  existing: document.getElementById('existing-campaign-choice'),
 };
+
 dashboardChoices.new.addEventListener('click', () => {
-    // campaignGenerator.form.reset();
-    campaignGenerator.title.textContent = campaignGenerator.title.innerHTML;
-    // campaignGenerator.campaignId.value = '';
-    // MUST ADD FUNCTION THAT GETS CAMPAIGN ID IF EXISITNG CAMPAIGN IS CHOSEN IN DASHBOARD
-    campaignGenerator.selectorDiv.style.display = 'none';
-    showView('campaignGenerator');
+  showView('campaignGenerator');
+});
+
+dashboardChoices.existing.addEventListener('click', () => {
+  campaignList = document.getElementById('existing-campaign-selector-div'),
+  campaignList.style.display = 'block';
+  showView('campaignGenerator');
 });
 
 async function saveAndGenerateLeads() {

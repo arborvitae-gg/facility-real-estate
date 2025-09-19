@@ -21,6 +21,6 @@ async function getOrgId() {
 
     } catch (error) {
         console.error("Error getting organization ID:", error);
-        throw error; // re-throw the error to propagate it up the call stack
+        throw error; 
     }
 }
