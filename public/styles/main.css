@@ -269,7 +269,45 @@ body {
     white-space: nowrap;
 }
 
+/* delete?? */
 .highlight {
-            background-color: #e8f4ff;
-            border-left: 4px solid #2575fc;
-        }
+    background-color: #e8f4ff;
+    border-left: 4px solid #2575fc;
+}
+
+/* new */
+.confirmation-modal .modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.confirmation-modal .modal-header {
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+}
+.confirmation-modal .modal-body {
+    padding: 1.5rem;
+}
+.confirmation-modal .modal-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+}
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #adb5bd;
+}
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #dc3545;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    margin-left: 15px;
+}

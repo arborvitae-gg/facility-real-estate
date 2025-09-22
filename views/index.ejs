@@ -88,11 +88,37 @@
         <template id="campaign-card-template">
             <div class="card clickable-card mb-3">
                 <div class="card-body">
-                    <h5 class="card-title campaign-title mb-1"></h5>
-                    <p class="card-text text-muted campaign-date mb-0"></p>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title campaign-title mb-1"></h5>
+                            <p class="card-text text-muted campaign-date mb-0"></p>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm ms-3 delete-campaign-btn" 
+                                style="white-space: nowrap;">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
                 </div>
             </div>
         </template>
+        <!-- Confirmation Modal -->
+        <div class="modal fade confirmation-modal" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Deletion</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete the campaign "<span id="campaign-to-delete-name"></span>"? This action cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Campaign</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- View: Dashboard -->
         <div id="dashboard-view" class="view active">
@@ -528,6 +554,7 @@
     <script src='js/api/endpoints.js' type='text/javascript'></script>
     <script src='js/api/getOrgId.js' type='text/javascript'></script>
     <script src='js/api/campaign/getCampaigns.js' type='text/javascript'></script>
+    <script src='js/api/campaign/deleteCampaign.js' type='text/javascript'></script>
     
     <script src='js/api/lead/getLeads.js' type='text/javascript'></script>
     <script src='js/api/lead/updateLead.js' type='text/javascript'></script>
