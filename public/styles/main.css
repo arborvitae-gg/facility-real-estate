@@ -252,9 +252,6 @@ body {
 
 .bulk-actions-section {
     display: none;
-    /* padding: 12px 16px;
-    background-color: #f8f9fa;
-    border-top: 1px solid #dee2e6; */
 }
 
 .bulk-actions-section.active {
@@ -267,10 +264,12 @@ body {
 .filter-section.active {
     display: flex;
 }
-/* .card-body .view-toggle {
-    transition: all 0.3s ease;
-} */
 
 .bulk-action-btn {
     white-space: nowrap;
 }
+
+.highlight {
+            background-color: #e8f4ff;
+            border-left: 4px solid #2575fc;
+        }

@@ -1,6 +1,5 @@
 let allLeads = [];
 
-// 🔹 Main render entry point — fetches and then uses renderLeadsFromArray
 async function renderLeads(campaign) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
@@ -27,7 +26,6 @@ async function renderLeads(campaign) {
     }
 }
 
-// 🔹 Single source of truth for rendering from an array — used by both renderLeads() and filterLeads()
 function renderLeadsFromArray(leads) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
@@ -151,128 +149,4 @@ function renderLeadsFromArray(leads) {
     });
 
     setupEventListeners();
-}
-
-function setupSelectAllCheckbox() {
-    const selectAllCheckbox = document.getElementById('select-all-leads-checkbox');
-    selectAllCheckbox.addEventListener('change', function() {
-        const isChecked = this.checked;
-        document.querySelectorAll('.lead-checkbox').forEach(checkbox => {
-            checkbox.checked = isChecked;
-        });
-        toggleBulkActionsSection();
-    });
-}
-
-function setupIndividualCheckboxes() {
-    document.getElementById('leads-table-body').addEventListener('change', function(e) {
-        if (e.target.classList.contains('lead-checkbox')) {
-            toggleBulkActionsSection();
-            
-            const allCheckboxes = document.querySelectorAll('.lead-checkbox');
-            const selectedCheckboxes = document.querySelectorAll('.lead-checkbox:checked');
-            document.getElementById('select-all-leads-checkbox').checked = 
-                selectedCheckboxes.length > 0 && selectedCheckboxes.length === allCheckboxes.length;
-        }
-    });
-}
-
-function toggleBulkActionsSection() {
-    const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
-    const filterSection = document.getElementById('filter-section');
-    const bulkActionsSection = document.getElementById('bulk-actions-section');
-
-    if (selectedCount > 0) {
-        bulkActionsSection.classList.add('active');
-        filterSection.classList.remove('active');
-        document.getElementById('selected-count').textContent = selectedCount;
-    } else {
-        bulkActionsSection.classList.remove('active');
-        filterSection.classList.add('active');
-    }
-}
-
-function setupBulkStatusUpdate() {
-    const statusButtons = document.querySelectorAll('#bulk-actions-section .bulk-action-btn');
-    
-    statusButtons.forEach(button => {
-        if (button.id === 'bulk-send-email-btn' || button.id === 'bulk-remove-btn') return;
-        
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const status = this.getAttribute('data-status');
-            const selectedLeads = getSelectedLeadIds();
-            
-            if (selectedLeads.length === 0) return;
-            
-            if (confirm(`Update status to "${status}" for ${selectedLeads.length} lead(s)?`)) {
-                selectedLeads.forEach(leadId => {
-                    updateLead(leadId, status);
-                });
-                
-                clearSelection();
-            }
-        });
-    });
-}
-
-function setupBulkRemove() {
-    document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        const selectedLeads = getSelectedLeadIds();
-        
-        if (selectedLeads.length === 0) return;
-        
-        if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
-            selectedLeads.forEach(leadId => {
-                deleteLead(leadId);
-            });
-
-            clearSelection();
-        }
-    });
-}
-
-function getSelectedLeadIds() {
-    const selectedCheckboxes = document.querySelectorAll('.lead-checkbox:checked');
-    return Array.from(selectedCheckboxes).map(checkbox => checkbox.getAttribute('data-lead-id'));
-}
-
-function clearSelection() {
-    document.getElementById('select-all-leads-checkbox').checked = false;
-    document.querySelectorAll('.lead-checkbox').forEach(checkbox => {
-        checkbox.checked = false;
-    });
-    toggleBulkActionsSection();
-}
-
-function setupEventListeners() {
-    // in leadsFilter.js
-    setupSearch();
-    setupTermFilter();
-    setupStatusFilter();
-
-    setupSelectAllCheckbox();
-    setupIndividualCheckboxes();
-    setupBulkStatusUpdate();
-    setupBulkRemove();
-    
-    document.getElementById('leads-table-body').addEventListener('change', function(e) {
-        if (e.target.classList.contains('status-dropdown')) {
-            const leadId = e.target.getAttribute('data-lead-id');
-            const newStatus = e.target.value;
-            updateLead(leadId, newStatus);
-        }
-    });
-   
-    document.getElementById('leads-table-body').addEventListener('click', function(e) {
-        if (e.target.classList.contains('remove-listing-btn') || 
-            e.target.closest('.remove-listing-btn')) {
-            e.preventDefault();
-            const leadId = e.target.getAttribute('data-lead-id') || 
-                           e.target.closest('[data-lead-id]').getAttribute('data-lead-id');
-            deleteLead(leadId);
-        }
-    });
 }

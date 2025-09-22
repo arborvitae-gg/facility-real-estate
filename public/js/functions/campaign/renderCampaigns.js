@@ -1,16 +1,7 @@
-const myCampaignsBtn = document.getElementById('my-campaigns-btn');
-
-myCampaignsBtn.addEventListener('click', (e) => {
-    // e.preventDefault();
-    renderCampaigns();
-    showView('campaignList');
-});
-
 async function renderCampaigns() {
     const tableBody = document.getElementById('campaigns-list');
     const noLeadsMessage = document.getElementById('no-leads-message');
     
-    showView('leadsTable');
     showLoading(tableBody, 'Loading campaigns...');
     noLeadsMessage.style.display = 'none';
 

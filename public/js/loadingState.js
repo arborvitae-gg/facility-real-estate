@@ -1,14 +1,3 @@
-function showView(viewName) {
-    Object.values(views).forEach(view => view.classList.remove('active'));
-    if (views[viewName]) {
-            views[viewName].classList.add('active');
-    }
-}
-
-async function backToDashboard() {
-    showView('dashboard');
-}
-
 function showLoading(container, message = 'Loading...') {
     container.innerHTML = `
         <tr>

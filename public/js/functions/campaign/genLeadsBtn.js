@@ -1,17 +1,3 @@
-const dashboardChoices = { 
-  new: document.getElementById('new-campaign-choice'), 
-  existing: document.getElementById('existing-campaign-choice'),
-};
-
-dashboardChoices.new.addEventListener('click', () => {
-  showView('campaignGenerator');
-});
-
-dashboardChoices.existing.addEventListener('click', () => {
-  campaignList = document.getElementById('existing-campaign-selector-div'),
-  campaignList.style.display = 'block';
-  showView('campaignGenerator');
-});
 
 async function saveAndGenerateLeads() {
   let orgId = null;
@@ -25,7 +11,7 @@ async function saveAndGenerateLeads() {
   const formData = {    
     orgId,
 
-    campaign_id: campaignGenerator.campaignId.value || null,
+    campaign_id: selectedCampaignId || null,
     campaign_name: campaignGenerator.campaignName.value,
 
     min_sf: campaignGenerator.minSF.value,
