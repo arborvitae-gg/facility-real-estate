@@ -31,7 +31,7 @@ async function saveAndGenerateLeads() {
   };
 
   try {
-    const response = await fetch(TEST_FORM, { 
+    const response = await fetch(POST_CAMPAIGN, { // POST_CAMPAIGN, TEST_FORM
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formData)

@@ -55,3 +55,10 @@ function filterLeads() {
     
     renderLeadsFromArray(filteredLeads);
 }
+
+// Add function to reset filters
+function resetFilters() {
+    document.getElementById('search-leads-input').value = '';
+    document.getElementById('term-filter').value = 'all-terms';
+    document.getElementById('status-filter').value = 'all-status';
+}

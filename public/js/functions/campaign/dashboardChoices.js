@@ -5,6 +5,8 @@ const dashboardChoices = {
 
 dashboardChoices.new.addEventListener('click', () => {
     campaignGenerator.form.reset();
+    campaignList = document.getElementById('existing-campaign-selector-div'),
+    campaignList.style.display = 'none';
     showView('campaignGenerator');
 });
 

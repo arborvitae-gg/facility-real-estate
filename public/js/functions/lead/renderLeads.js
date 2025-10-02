@@ -1,6 +1,7 @@
 let allLeads = [];
 
 async function renderLeads(campaign) {
+    
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
 
@@ -9,6 +10,7 @@ async function renderLeads(campaign) {
     showView(`leadsTable`);
 
     try {
+        
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
         document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`;
 
@@ -101,9 +103,10 @@ function renderLeadsFromArray(leads) {
         const dateCell = clone.querySelector('.row-date');
         dateCell.textContent = formatDate(lead.created_at);
 
-        const statusCell = clone.querySelector('.row-status');
+        const statusCell = clone.querySelector('.row-status');        
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
+                <option value="Inquired" ${lead.status === 'New' ? 'selected' : ''}>New</option>
                 <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
                 <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
                 <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
@@ -119,6 +122,7 @@ function renderLeadsFromArray(leads) {
                     <i class="bi bi-three-dots-vertical"></i>
                 </button>
                 <ul class="dropdown-menu">
+                    
                     <li>
                         <a class="dropdown-item view-listing-btn" 
                            href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
@@ -126,22 +130,54 @@ function renderLeadsFromArray(leads) {
                             <i class="bi bi-eye me-1"></i> View Listing
                         </a>
                     </li>
+                    
                     <li><a class="dropdown-item edit-listing-btn" href="#">
                         <i class="bi bi-pencil me-1"></i> Edit
                     </a></li>
+                    
                     <li><hr class="dropdown-divider"></li>
+  
+                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">Mark as Inquired</a></li>
+                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Interested">Mark asInterested</a></li>
+                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">Mark as Not a fit</a></li>
+                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Archived">Mark as Archived</a></li>
+           
+                    <li><hr class="dropdown-divider"></li>
+                    
                     <li>
                         <a class="dropdown-item text-danger remove-listing-btn" href="#" 
                            data-lead-id="${lead.id}">
                             <i class="bi bi-trash me-1"></i> Delete
                         </a>
-                    </li>
+                    
+                        </li>
                 </ul>
             </div>
         `;
 
         tableBody.appendChild(clone);
     });
+
+
+    // if (!document.querySelector('#dropdown-submenu-style')) {
+    //     const style = document.createElement('style');
+    //     style.id = 'dropdown-submenu-style';
+    //     style.textContent = `
+    //         .dropdown-submenu {
+    //             position: relative;
+    //         }
+    //         .dropdown-submenu .dropdown-menu {
+    //             top: 0;
+    //             left: 100%;
+    //             margin-top: -1px;
+    //             margin-left: -1px;
+    //         }
+    //         .dropdown-submenu:hover .dropdown-menu {
+    //             display: block;
+    //         }
+    //     `;
+    //     document.head.appendChild(style);
+    // }
 
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {

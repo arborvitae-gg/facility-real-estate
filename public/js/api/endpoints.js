@@ -2,9 +2,15 @@ const BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook/facility-real-est
 
 const GET_ORG_ID = `${BASE_URL}/get-org-id`;
 
-const CREATE_CAMPAIGN = `${BASE_URL}/post-campaign`;
+const POST_CAMPAIGN = `${BASE_URL}/post-campaign`;
 const GET_CAMPAIGNS = `${BASE_URL}/get-campaigns`;
 const DELETE_CAMPAIGN = `${BASE_URL}/delete-campaign`;
+
+const AI_REVISE_DRAFT = `${BASE_URL}/ai-revise-draft`; 
+const POST_DRAFT = `${BASE_URL}/post-draft`;
+const GET_DRAFTS = `${BASE_URL}/get-drafts`;
+const UPDATE_DRAFT = `${BASE_URL}/update-draft`;
+const DELETE_DRAFT = `${BASE_URL}/delete-draft`;
 
 const GET_LEADS = `${BASE_URL}/get-leads`;
 const UPDATE_LEAD = `${BASE_URL}/update-lead`;

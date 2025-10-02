@@ -78,7 +78,7 @@
                         class="btn btn-secondary" 
                         onclick="toDashboard()">
                         <i class="bi bi-arrow-left"></i>
-                        Back to Dashboard
+                        Back
                     </button>
                 </div>
                 <div id="campaigns-list"></div>
@@ -101,25 +101,112 @@
                 </div>
             </div>
         </template>
-        <!-- Confirmation Modal -->
-        <div class="modal fade confirmation-modal" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+
+        <!-- View: My Email Drafts View -->
+        <div id="drafts-view" class="view">
+            <div class="page-container pt-2" style="max-width: 900px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">
+                        My Email Drafts
+                    </h2>
+                    <button 
+                        class="btn btn-secondary" 
+                        onclick="toDashboard()">
+                        <i class="bi bi-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+                <div id="drafts-list"></div>
+            </div>
+        </div>
+        <!-- Template: Email Draft card -->
+        <template id="draft-card-template">
+            <div class="card clickable-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title draft-title mb-1"></h5>
+                            <p class="card-text text-muted draft-date mb-0"></p>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm ms-3 delete-draft-btn" 
+                                style="white-space: nowrap;">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Email Draft Modal -->
+        <div class="modal fade" id="email-draft-modal" tabindex="-1" aria-labelledby="email-draft-modal-label" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Deletion</h5>
+                        <h5 class="modal-title" id="email-draft-modal-label">Email Draft</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+                    
                     <div class="modal-body">
-                        <p>Are you sure you want to delete the campaign "<span id="campaign-to-delete-name"></span>"? This action cannot be undone.</p>
+                        <div class="mb-3">
+                            <label for="draft-subject" class="form-label">Subject</label>
+                            <input id="draft-subject" class="form-control" type="text">
+                        </div>
+                        <div class="mb-3">
+                            <label for="draft-body" class="form-label">Body</label>
+                            <textarea id="draft-body" class="form-control" rows="12"></textarea>
+                        </div>
+                        <div class="text-end mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="toggle-ai-feedback-btn">
+                                <i class="bi bi-magic"></i> Revise with AI
+                            </button>
+                        </div>
+                        <div id="ai-feedback-section" style="display: none;">
+                            <hr>
+                            <div class="form-group">
+                                <label for="ai-feedback" class="form-label"><strong>Your Revision Instructions</strong></label>
+                                <textarea id="ai-feedback" class="form-control" rows="3" placeholder="e.g., Make the tone more urgent, shorten the second paragraph..."></textarea>
+                                <div class="form-text">Provide feedback and the AI will refine your draft.</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Campaign</button>
+                    
+                    <div class="modal-footer justify-content-between">
+                        <div>
+                            <button type="button" class="btn btn-success" id="save-draft-btn"><i class="bi bi-save"></i> Save Draft</button>
+                            <button type="button" class="btn btn-outline-secondary" id="resend-draft-btn" disabled><i class="bi bi-arrow-repeat"></i> Resend to Selected</button>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary" id="copy-draft-btn"><i class="bi bi-clipboard"></i> Copy Draft</button>
+                            <button type="button" class="btn btn-primary" id="revise-draft-btn">
+                                <span class="btn-text">Revise Draft</span>
+                                <span class="spinner-border spinner-border-sm" style="display: none;"></span>
+                            </button>
+                        </div>
                     </div>
+                    
                 </div>
             </div>
         </div>
 
+        <!-- Confirmation Modal -->
+        <div class="modal fade" id="confirmation-modal" tabindex="-1" aria-labelledby="confirmation-modal-label" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmation-modal-label">Confirm Action</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="confirmation-message">Are you sure you want to proceed?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="confirm-action-btn">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <!-- View: Dashboard -->
         <div id="dashboard-view" class="view active">
              <div class="page-container text-center pt-2">
@@ -129,7 +216,7 @@
                 </h1>
 
                 <p class="lead text-muted mb-5">
-                    Your intelligent assistant for community outreach and brand exposure.
+                   Automatically scout commercial spaces that match your facility needs.
                 </p>
 
                 <div class="row">
@@ -183,7 +270,7 @@
                         class="btn btn-secondary"
                         onclick="toDashboard()">
                         <i class="bi bi-arrow-left"></i> 
-                        Back to Dashboard
+                        Back
                     </button>
                 </div>
 
@@ -293,7 +380,7 @@
 
                             <div class="form-group mb-3">
                                 <label for="term" class="form-label">
-                                    Term
+                                    Term<i>*</i>
                                 </label>
                                 <select class="form-select" id="term">
                                     <option value="lease">Lease only</option>
@@ -306,7 +393,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="max-monthly-rent" class="form-label">
-                                            Max Monthly Rent ($)
+                                            Max Monthly Rent ($)<i>*</i> disappears if sale
                                         </label>
                                         <input 
                                             type="number" 
@@ -320,7 +407,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
                                         <label for="max-sale-price" class="form-label">
-                                            Max Sale Price ($)
+                                            Max Sale Price ($)<i>*</i> disappears if lease
                                         </label>
                                         <input 
                                             type="number" 
@@ -375,7 +462,7 @@
                                     type="text" 
                                     class="form-control" 
                                     id="keywords-input" 
-                                    placeholder="e.g, pillar free, high ceilings, sprung floor, etc." 
+                                    placeholder="Examples: pillar free, high ceilings, sprung floor" 
                                 >
                                 <!-- <input 
                                     type="hidden" 
@@ -386,13 +473,13 @@
 
                             <div class="form-group mb-3">
                                 <label for="other-reqs" class="form-label">
-                                    Other Requirements (optional)
+                                    Other Requirements
                                 </label>
                                 <textarea 
                                     class="form-control" 
                                     id="other-reqs" 
                                     rows="3"
-                                    placeholder="Anything else we should screen for?"
+                                    placeholder="Describe any must-haves or deal-breakers."
                                 ></textarea>
                             </div>
                             
@@ -407,10 +494,10 @@
                                     </span>
 
                                     <span class="spinner-border spinner-border-sm" 
-                                    role="status" 
-                                    aria-hidden="true" 
-                                    id="submit-spinner" 
-                                    style="display: none;"
+                                        role="status" 
+                                        aria-hidden="true" 
+                                        id="submit-spinner" 
+                                        style="display: none;"
                                     >
                                     </span>
                                 </button>
@@ -444,15 +531,14 @@
                 </div>
 
                 <div class="card">
-                    <!-- filter section -->
                     <div id="filter-section" class="filter-section card-body justify-content-between p-4 active">
+                        
                         <div class="input-group" style="max-width: 300px;">
                             <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
                             <input type="text" id="search-leads-input" class="form-control" placeholder="Search address or broker">
                         </div>
                         
                         <div class="d-flex gap-2">
-
                             <select id="term-filter" class="form-select">
                                 <option value="all-terms" selected>All Terms</option>
                                 <option value="lease">Lease</option>
@@ -466,36 +552,27 @@
                                 <option value="Interested">Interested</option>
                                 <option value="Not a fit">Not a fit</option>
                                 <option value="Archived">Archived</option>
-                            </select>                        
-                        </div>
-                    </div>
+                            </select>   
+                            
+                            <!-- Updated Bulk Actions Dropdown -->
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" 
+                                        data-bs-toggle="dropdown" id="bulk-actions-btn" disabled>
+                                    Bulk Actions
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" id="bulk-send-email-btn"><i class="bi bi-send"></i> Send Inquiry</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Inquired">Mark as Inquired</a></li>
+                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Interested">Mark as Interested</a></li>
+                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Not a fit">Mark as Not a fit</a></li>
+                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Archived">Mark as Archived</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="#" id="bulk-remove-btn">Delete</a></li>
+                                </ul>
+                            </div>
 
-                    <!-- bulk actions section -->
-                    <div id="bulk-actions-section" class="bulk-actions-section card-body justify-content-between p-4">
-                        <div>
-                            <span id="selected-count">0</span> selected
                         </div>
-
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-md btn-outline-primary bulk-action-btn" id="bulk-send-email-btn">
-                                <i class="bi bi-send"></i> Send Inquiry
-                            </button>     
-                            <button class="btn btn-md btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn" data-status="Inquired">
-                                Mark as Inquired
-                            </button>
-                            <button class="btn btn-md btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn" data-status="Interested">
-                                Mark as Interested
-                            </button>
-                            <button class="btn btn-md btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn" data-status="Not a fit">
-                                Mark as Not a fit
-                            </button>
-                            <button class="btn btn-md btn-outline-secondary bulk-action-btn" id="bulk-update-status-btn" data-status="Archived">
-                                Mark as Archived
-                            </button>
-                            <button class="btn btn-md btn-outline-danger bulk-action-btn" id="bulk-remove-btn">
-                                <i class="bi bi-trash me-1"></i> Delete
-                            </button>
-                        </div>      
                     </div>
                     
                     <div class="table-responsive">
@@ -503,16 +580,16 @@
                             <thead>
                                 <tr>
                                     <th class="px-3" style="width: 1%;"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
-                                    <th style="min-width: 80px;">Term</th>
-                                    <th style="min-width: 150px;">Address</th>
-                                    <th style="min-width: 50px;">SF</th>
-                                    <th style="min-width: 50px;">Ceiling</th>
+                                    <th style="min-width: 50px;">Term</th>
+                                    <th style="min-width: 100px;">Address</th>
+                                    <th style="min-width: 40px;">SF</th>
+                                    <th style="min-width: 40px;">Ceiling</th>
                                     <th style="min-width: 100px;">Rent/Price</th>           
                                     <th style="min-width: 100px;">Broker</th>
                                     <th style="min-width: 100px;">Email</th>
                                     <th style="min-width: 80px;">Phone</th>
                                     <th style="min-width: 100px;">Date Found</th>
-                                    <th style="min-width: 100px;">Status</th>
+                                    <th style="min-width: 125px;">Status</th>
                                 </tr>
                             </thead>
                             <tbody id="leads-table-body"></tbody>
@@ -553,8 +630,14 @@
     <!-- api -->
     <script src='js/api/endpoints.js' type='text/javascript'></script>
     <script src='js/api/getOrgId.js' type='text/javascript'></script>
+
     <script src='js/api/campaign/getCampaigns.js' type='text/javascript'></script>
     <script src='js/api/campaign/deleteCampaign.js' type='text/javascript'></script>
+
+    <script src='js/api/draft/getDrafts.js' type='text/javascript'></script>
+    <script src='js/api/draft/updateDraft.js' type='text/javascript'></script>
+    <script src='js/api/draft/reviseDraftWithAI.js' type='text/javascript'></script>
+    <script src='js/api/draft/deleteDraft.js' type='text/javascript'></script>
     
     <script src='js/api/lead/getLeads.js' type='text/javascript'></script>
     <script src='js/api/lead/updateLead.js' type='text/javascript'></script>
@@ -567,6 +650,14 @@
     <script src='/js/functions/campaign/genLeadsBtn.js' type='text/javascript'></script>
     <script src='/js/functions/campaign/myCampaignsBtn.js' type='text/javascript'></script>
     <script src='/js/functions/campaign/renderCampaigns.js' type='text/javascript'></script>
+
+    <!-- draft functions -->
+    <script src='/js/functions/draft/initializeDraftModal.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/myEmailDraftsBtn.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/renderDrafts.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/reviseDraftHandler.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/saveDraftHandler.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/showEmailDraftModal.js' type='text/javascript'></script>
 
     <!-- lead functions -->
     <script src='/js/functions/lead/bulkActions.js' type='text/javascript'></script>
