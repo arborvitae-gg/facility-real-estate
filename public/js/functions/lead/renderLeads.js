@@ -1,9 +1,14 @@
 let allLeads = [];
+let currentCampaign = null;
+let currentDraft = null;
 
 async function renderLeads(campaign) {
     
+    currentCampaign = campaign;
+
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
+    const openDraftBtn = document.getElementById('open-draft-modal-btn');
 
     showLoading(tableBody, 'Loading leads...');
     noLeadsMessage.style.display = 'none';
@@ -16,6 +21,9 @@ async function renderLeads(campaign) {
 
         const leads = await getLeads(campaign);
         renderLeadsFromArray(leads);
+
+        await loadCampaignDraft(campaign.id);
+
     } catch (error) {
         console.error('Error fetching leads:', error);
         tableBody.innerHTML = `
@@ -25,6 +33,7 @@ async function renderLeads(campaign) {
                 </td>
             </tr>
         `;
+        openDraftBtn.disabled = true;
     }
 }
 
@@ -34,6 +43,7 @@ function renderLeadsFromArray(leads) {
     const template = document.getElementById('lead-row-template');
 
     tableBody.innerHTML = '';
+    allLeads = leads;
 
     if (!leads || leads.length === 0) {
         noLeadsMessage.style.display = 'block';
@@ -106,7 +116,7 @@ function renderLeadsFromArray(leads) {
         const statusCell = clone.querySelector('.row-status');        
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
-                <option value="Inquired" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Inquired" ${lead.status === 'New' ? 'selected' : ''} >New</option>
                 <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
                 <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
                 <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
@@ -158,31 +168,11 @@ function renderLeadsFromArray(leads) {
         tableBody.appendChild(clone);
     });
 
-
-    // if (!document.querySelector('#dropdown-submenu-style')) {
-    //     const style = document.createElement('style');
-    //     style.id = 'dropdown-submenu-style';
-    //     style.textContent = `
-    //         .dropdown-submenu {
-    //             position: relative;
-    //         }
-    //         .dropdown-submenu .dropdown-menu {
-    //             top: 0;
-    //             left: 100%;
-    //             margin-top: -1px;
-    //             margin-left: -1px;
-    //         }
-    //         .dropdown-submenu:hover .dropdown-menu {
-    //             display: block;
-    //         }
-    //     `;
-    //     document.head.appendChild(style);
-    // }
-
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
-
-    setupEventListeners();
+    
+    initializeLeadsPageEvents(); 
+    //setupEventListeners();
 }

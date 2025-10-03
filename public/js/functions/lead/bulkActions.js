@@ -1,27 +1,13 @@
-// function toggleBulkActionsSection() {
-//     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
-//     const filterSection = document.getElementById('filter-section');
-//     const bulkActionsSection = document.getElementById('bulk-actions-section');
-
-//     if (selectedCount > 0) {
-//         bulkActionsSection.classList.add('active');
-//         filterSection.classList.remove('active');
-//         document.getElementById('selected-count').textContent = selectedCount;
-//     } else {
-//         bulkActionsSection.classList.remove('active');
-//         filterSection.classList.add('active');
-//     }
-// }
 function toggleBulkActionsSection() {
     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
     const bulkActionsButton = document.getElementById('bulk-actions-btn');
 
     if (selectedCount > 0) {
         bulkActionsButton.disabled = false;
-        bulkActionsButton.textContent = `${selectedCount} selected`;
+        // bulkActionsButton.textContent = `${selectedCount} selected`;
     } else {
         bulkActionsButton.disabled = true;
-        bulkActionsButton.textContent = 'Bulk Actions';
+        // bulkActionsButton.textContent = 'Bulk Actions';
     }   
 }
 

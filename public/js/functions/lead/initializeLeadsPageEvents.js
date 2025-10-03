@@ -1,4 +1,4 @@
-function setupEventListeners() {
+function initializeLeadsPageEvents() {
     
     setupSearch();
     setupTermFilter();
@@ -7,6 +7,37 @@ function setupEventListeners() {
     setupSelectAllCheckbox();
     setupIndividualCheckboxes();
     setupBulkActionsDropdown();
+
+    // View Email Draft button
+    document.getElementById('open-draft-modal-btn').addEventListener('click', function() {
+        if (currentDraft) {
+            showEmailDraftModal(currentDraft);
+        }
+    });
+
+    document.getElementById('bulk-send-email-btn').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const selectedLeads = getSelectedLeadIds();
+
+        if (selectedLeads.length === 0) {
+            alert('Please select at least one lead to send email to.');
+            return;
+        }
+
+        if (!currentDraft) {
+            alert('No email draft available for this campaign. Please create a draft first.');
+            return;
+        }
+
+        // Use confirmation modal for sending emails
+        const confirmed = await showConfirmationModal(
+            `Send email to ${selectedLeads.length} selected lead(s)?`
+        );
+        
+        if (confirmed) {
+            await sendBulkEmails(selectedLeads, currentDraft);
+        }
+    });
     
     // Individual mark status buttons
     document.getElementById('leads-table-body').addEventListener('click', function(e) {

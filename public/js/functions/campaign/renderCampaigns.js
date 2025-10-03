@@ -29,7 +29,12 @@ async function renderCampaigns() {
             campaignCard.querySelector('.campaign-title').textContent = campaign.name;
             campaignCard.querySelector('.campaign-date').textContent = `Created at: ${new Date(campaign.created_at).toLocaleString()}`;
             
-            campaignCard.querySelector('.clickable-card').addEventListener('click', () => renderLeads(campaign));
+            campaignCard.querySelector('.clickable-card').addEventListener('click', () => {
+                renderLeads(campaign);
+                initializeDraftModal();
+            });
+            
+                
             
             const deleteBtn = campaignCard.querySelector('.delete-campaign-btn');
             deleteBtn.addEventListener('click', (event) => {
@@ -39,6 +44,7 @@ async function renderCampaigns() {
                     return;
                 }
                 deleteCampaign(campaign.id, campaign.name);
+                initializeModalEvents();
                 renderCampaigns();
             });
 
