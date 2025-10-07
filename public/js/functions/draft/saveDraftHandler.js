@@ -1,6 +1,8 @@
 async function saveDraftHandler() {
     const modal = document.getElementById('email-draft-modal');
     const draftId = modal.getAttribute('data-draft-id');
+    
+    const form = document.getElementById('email-draft-form');
     const subject = document.getElementById('draft-subject').value.trim();
     const body = document.getElementById('draft-body').value.trim();
 

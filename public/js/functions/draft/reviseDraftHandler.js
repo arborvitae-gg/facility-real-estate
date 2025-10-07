@@ -1,7 +1,8 @@
 async function reviseDraftHandler() {
-    const subject = document.getElementById('draft-subject').value.trim();
-    const body = document.getElementById('draft-body').value.trim();
-    const instructions = document.getElementById('ai-feedback').value.trim();
+    const form = document.getElementById('email-draft-form');
+    const subject = form.elements['subject'].value.trim();
+    const body = form.elements['body'].value.trim();
+    const instructions = form.elements['feedback'].value.trim();
 
     // Validate inputs
     if (!subject && !body) {
@@ -29,21 +30,9 @@ async function reviseDraftHandler() {
         const revisedDraft = Array.isArray(response) ? response[0] : response;
 
         if (revisedDraft && revisedDraft.output) {
-        document.getElementById('draft-subject').value = revisedDraft.output.revised_subject;
-        document.getElementById('draft-body').value = revisedDraft.output.revised_body;
-    }
-
-        // Update the textboxes with revised content
-        // if (revisedDraft.subject) {
-        //     document.getElementById('draft-subject').value = revisedDraft.output.revised_subject;
-        // }
-        
-        // if (revisedDraft.body) {
-        //     document.getElementById('draft-body').value = revisedDraft.output.revised_body;
-        // }
-        
-        // Show success message
-        // showToast('Draft revised successfully!', 'success');
+            form.elements['subject'].value = revisedDraft.output.revised_subject;
+            form.elements['body'].value = revisedDraft.output.revised_body;
+        }
         
     } catch (error) {
         console.error('Error revising draft:', error);

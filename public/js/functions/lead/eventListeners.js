@@ -1,5 +1,4 @@
 function setupEventListeners() {
-    
     setupSearch();
     setupTermFilter();
     setupStatusFilter();

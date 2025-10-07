@@ -30,7 +30,8 @@ async function renderDrafts() {
             
             draftCard.querySelector('.clickable-card').addEventListener('click', () => {
                 // Show email draft modal when draft card is clicked
-                showEmailDraftModal(draft);
+                initializeDraftModal();
+                showEmailDraftModal('myDrafts', draft);
             });
             
             const deleteBtn = draftCard.querySelector('.delete-draft-btn');
@@ -59,8 +60,3 @@ async function renderDrafts() {
         stopLoading(draftsContainer, 'Error loading drafts.');
     }
 }
-
-
-
-
-

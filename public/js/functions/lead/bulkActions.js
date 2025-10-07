@@ -1,17 +1,3 @@
-// function toggleBulkActionsSection() {
-//     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
-//     const filterSection = document.getElementById('filter-section');
-//     const bulkActionsSection = document.getElementById('bulk-actions-section');
-
-//     if (selectedCount > 0) {
-//         bulkActionsSection.classList.add('active');
-//         filterSection.classList.remove('active');
-//         document.getElementById('selected-count').textContent = selectedCount;
-//     } else {
-//         bulkActionsSection.classList.remove('active');
-//         filterSection.classList.add('active');
-//     }
-// }
 function toggleBulkActionsSection() {
     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
     const bulkActionsButton = document.getElementById('bulk-actions-btn');
@@ -45,7 +31,7 @@ function setupBulkActionsDropdown() {
     });
 
     // Bulk send email
-    document.getElementById('bulk-send-email-btn').addEventListener('click', function(e) {
+    document.getElementById('send-inquiry-btn').addEventListener('click', function(e) {
         e.preventDefault();
         const selectedLeads = getSelectedLeadIds();
         
@@ -96,7 +82,6 @@ function setupBulkStatusUpdate() {
         });
     });
 }
-
 
 function setupBulkRemove() {
     document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
