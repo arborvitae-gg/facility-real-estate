@@ -63,6 +63,5 @@ function initializeDraftModal() {
     // Confirm send button
     document.getElementById('confirm-send-btn').addEventListener('click', function() {
         console.log('Confirm and Send button clicked');
-        // Leave without functionality as requested
     });
 }

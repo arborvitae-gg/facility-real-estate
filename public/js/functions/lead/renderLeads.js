@@ -117,67 +117,60 @@ function renderLeadsFromArray(leads) {
         const actionsCell = clone.querySelector('.row-actions');
         actionsCell.innerHTML = `
             <div class="dropdown">
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
-                        data-bs-toggle="dropdown" aria-expanded="false">
+
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-three-dots-vertical"></i>
                 </button>
+
                 <ul class="dropdown-menu">
                     
                     <li>
-                        <a class="dropdown-item view-listing-btn" 
-                           href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
-                           target="_blank">
-                            <i class="bi bi-eye me-1"></i> View Listing
+                        <a class="dropdown-item" href="#" id="send-inquiry-btn">
+                            <i class="bi bi-send"></i> Send Inquiry
                         </a>
                     </li>
                     
-                    <li><a class="dropdown-item edit-listing-btn" href="#">
-                        <i class="bi bi-pencil me-1"></i> Edit
-                    </a></li>
-                    
                     <li><hr class="dropdown-divider"></li>
   
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">Mark as Inquired</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Interested">Mark asInterested</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">Mark as Not a fit</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Archived">Mark as Archived</a></li>
+                    <li>
+                        <a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">
+                            Mark as Inquired
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item mark-status-btn" href="#" data-status="Interested">
+                            Mark asInterested
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">
+                             as Not a fit
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a class="dropdown-item mark-status-btn" href="#" data-status="Archived">
+                            Mark as Archived
+                        </a>
+                    </li>
            
                     <li><hr class="dropdown-divider"></li>
                     
                     <li>
-                        <a class="dropdown-item text-danger remove-listing-btn" href="#" 
-                           data-lead-id="${lead.id}">
+                        <a class="dropdown-item text-danger remove-listing-btn" href="#" data-lead-id="${lead.id}">
                             <i class="bi bi-trash me-1"></i> Delete
                         </a>
-                    
-                        </li>
+                    </li>
+
                 </ul>
+
             </div>
         `;
 
         tableBody.appendChild(clone);
     });
-
-
-    // if (!document.querySelector('#dropdown-submenu-style')) {
-    //     const style = document.createElement('style');
-    //     style.id = 'dropdown-submenu-style';
-    //     style.textContent = `
-    //         .dropdown-submenu {
-    //             position: relative;
-    //         }
-    //         .dropdown-submenu .dropdown-menu {
-    //             top: 0;
-    //             left: 100%;
-    //             margin-top: -1px;
-    //             margin-left: -1px;
-    //         }
-    //         .dropdown-submenu:hover .dropdown-menu {
-    //             display: block;
-    //         }
-    //     `;
-    //     document.head.appendChild(style);
-    // }
 
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {

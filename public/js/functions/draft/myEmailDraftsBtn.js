@@ -17,8 +17,6 @@ sendInquiryBtn.addEventListener('click', (e) => {
     showEmailDraftModal('sendInquiry');
 })
 
-
-
 function handleSendPlaybookClick() {
     const senderActionContainer = document.getElementById('sender-action-container');
     const sendPlaybookBtn = document.getElementById('send-playbook-btn');

@@ -26,6 +26,7 @@ function setupBulkActionsDropdown() {
                     updateLead(leadId, status);
                 });
                 clearSelection();
+                
             }
         });
     });
