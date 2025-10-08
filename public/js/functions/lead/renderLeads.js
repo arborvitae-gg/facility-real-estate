@@ -7,8 +7,10 @@ async function renderLeads(campaign) {
 
     showLoading(tableBody, 'Loading leads...');
     noLeadsMessage.style.display = 'none';
-    showView(`leadsTable`);
 
+    showView(`leadsTable`);
+    initializeBulkActionsDropdown();
+    
     try {
         
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
@@ -31,7 +33,8 @@ async function renderLeads(campaign) {
 function renderLeadsFromArray(leads) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
-    const template = document.getElementById('lead-row-template');
+    const rowTemplate = document.getElementById('lead-row-template');
+    const actionsTemplate = document.getElementById('actions-dropdown-template');
 
     tableBody.innerHTML = '';
 
@@ -43,7 +46,7 @@ function renderLeadsFromArray(leads) {
     noLeadsMessage.style.display = 'none';
 
     leads.forEach(lead => {
-        const clone = template.content.cloneNode(true);
+        const clone = rowTemplate.content.cloneNode(true);
         const row = clone.querySelector('tr');
 
         row.setAttribute('data-lead-id', lead.id);
@@ -106,7 +109,7 @@ function renderLeadsFromArray(leads) {
         const statusCell = clone.querySelector('.row-status');        
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
-                <option value="Inquired" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
                 <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
                 <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
                 <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
@@ -114,60 +117,23 @@ function renderLeadsFromArray(leads) {
             </select>
         `;
 
+        // Use the actions template instead of hardcoded HTML
         const actionsCell = clone.querySelector('.row-actions');
         actionsCell.innerHTML = `
             <div class="dropdown">
-
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                        data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-three-dots-vertical"></i>
                 </button>
-
-                <ul class="dropdown-menu">
-                    
-                    <li>
-                        <a class="dropdown-item" href="#" id="send-inquiry-btn">
-                            <i class="bi bi-send"></i> Send Inquiry
-                        </a>
-                    </li>
-                    
-                    <li><hr class="dropdown-divider"></li>
-  
-                    <li>
-                        <a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">
-                            Mark as Inquired
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="dropdown-item mark-status-btn" href="#" data-status="Interested">
-                            Mark asInterested
-                        </a>
-                    </li>
-                    
-                    <li>
-                        <a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">
-                             as Not a fit
-                        </a>
-                    </li>
-                    
-                    <li>
-                        <a class="dropdown-item mark-status-btn" href="#" data-status="Archived">
-                            Mark as Archived
-                        </a>
-                    </li>
-           
-                    <li><hr class="dropdown-divider"></li>
-                    
-                    <li>
-                        <a class="dropdown-item text-danger remove-listing-btn" href="#" data-lead-id="${lead.id}">
-                            <i class="bi bi-trash me-1"></i> Delete
-                        </a>
-                    </li>
-
-                </ul>
-
             </div>
         `;
+        const dropdownContainer = actionsCell.querySelector('.dropdown');
+        const actionsClone = actionsTemplate.content.cloneNode(true);
+        const deleteBtn = actionsClone.querySelector('.remove-listing-btn');
+        
+        deleteBtn.setAttribute('data-lead-id', lead.id);
+        
+        dropdownContainer.appendChild(actionsClone);
 
         tableBody.appendChild(clone);
     });
