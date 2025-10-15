@@ -4,13 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Space Finder Filler Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
     />
 
     <!-- Compiled CSS -->
@@ -44,8 +52,11 @@
       body {
         background-color: var(--light-bg);
         color: var(--primary-dark);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
+        font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+          "Segoe UI Emoji", "Segoe UI Symbol";
+        line-height: 1.5;
+        font-size: 14px;
       }
       .view {
         display: none;
@@ -105,9 +116,15 @@
         cursor: not-allowed !important;
         background-color: transparent !important;
       }
+      .page-title {
+        color: var(--primary-dark);
+        font-size: 28px;
+        font-weight: 700;
+        text-align: center;
+      }
       .page-container {
         max-width: 1140px;
-        margin: 0 auto;
+        margin: 1rem auto;
         padding: 2rem 1rem;
       }
       #results-view .page-container {
@@ -667,7 +684,7 @@
          Space Filler – facility owners who have open hours to fill.-->
     <div id="dashboard-view" class="view active">
       <div class="page-container text-center pt-2">
-        <h1 class="h2">Space Outreach Agent</h1>
+        <h1 class="page-title h2">Space Outreach Agent</h1>
         <p class="lead text-muted mb-5">
           Match renters and facilities in your area—fast.
         </p>
@@ -679,8 +696,8 @@
             >
               <div class="card-body">
                 <i class="bi bi-plus-square-dotted mb-3"></i>
-                <h4 class="card-title">Create New Campaign</h4>
-                <p class="mb-0">
+                <h4 class="h4 mb-3">Create New Campaign</h4>
+                <p class="text-muted mb-0">
                   Create a new campaign to find and fill available spaces.
                 </p>
               </div>
@@ -693,8 +710,8 @@
             >
               <div class="card-body">
                 <i class="bi bi-arrow-repeat mb-3"></i>
-                <h4 class="card-title">Use Existing Campaign</h4>
-                <p class="mb-0">
+                <h4 class="h4 mb-3">Use Existing Campaign</h4>
+                <p class="text-muted mb-0">
                   Generate fresh leads for one of your previously created
                   campaign.
                 </p>
@@ -2464,14 +2481,16 @@
         getZipFromLocation();
         setupZipCodeAutoFillOnTabSwitch();
         const agentPages = {
-          "Sponsorship Outreach Agent (Unified Navigation Bar)":
-            "https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified",
+          "Space Finder / Space Filler Agent":
+            "https://marchsl-qa.herokuapp.com/control_panel/ai/space-agent",
           "Auction Donation Agent":
             "https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation",
           "Auction Donation Agent (Unified Navigation Tab Version)":
             "https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation-unified-tab",
-          "Space Finder / Space Filler Agent":
-            "https://marchsl-qa.herokuapp.com/control_panel/ai/space-agent",
+          "Facility Real Estate Scout Agent":
+            "https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout",
+          "Sponsorship Outreach Agent (Unified Navigation Bar)":
+            "https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified",
         };
         const dropdownMenu = document.querySelector(
           "#outreachAgentsDropdown + .dropdown-menu"

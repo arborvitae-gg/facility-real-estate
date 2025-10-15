@@ -1,9 +1,9 @@
-const myEmailDraftsBtn = document.getElementById('my-drafts-btn');
-myEmailDraftsBtn.addEventListener('click', (e) => {
-    // e.preventDefault();
-    renderDrafts();
-    showView('draftsList');
-});
+// const myEmailDraftsBtn = document.getElementById('my-drafts-btn');
+// myEmailDraftsBtn.addEventListener('click', (e) => {
+//     // e.preventDefault();
+//     renderDrafts();
+//     showView('draftsList');
+// });
 
 const viewEmailDrafts = document.getElementById('view-email-drafts-btn');
 viewEmailDrafts.addEventListener('click', (e) => {
@@ -13,8 +13,9 @@ viewEmailDrafts.addEventListener('click', (e) => {
 
 const sendInquiryBtn = document.getElementById('send-inquiry-btn');
 sendInquiryBtn.addEventListener('click', (e) => {
-    initializeDraftModal();
-    showEmailDraftModal('sendInquiry');
+    // initializeDraftModal();
+    // showEmailDraftModal('sendInquiry');
+    handleSendInquiry();
 })
 
 function handleSendPlaybookClick() {

@@ -1,32 +1,47 @@
 let allLeads = [];
 
 async function renderLeads(campaign) {
-    
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
 
-    showLoading(tableBody, 'Loading leads...');
-    noLeadsMessage.style.display = 'none';
+    if (!tableBody) {
+        console.error('Leads table body not found');
+        return;
+    }
 
-    showView(`leadsTable`);
-    initializeBulkActionsDropdown();
-    
+    showLoading(tableBody, 'Loading leads...');
+    if (noLeadsMessage) {
+        noLeadsMessage.style.display = 'none';
+    }
+
     try {
+        // Show the view first, then load data
+        showView('leadsTable');
         
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
         document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`;
 
         const leads = await getLeads(campaign);
+        console.log('Leads loaded:', leads.length);
+        
+        // Initialize bulk actions after view is shown
+        initializeBulkActionsDropdown();
+        
         renderLeadsFromArray(leads);
+        
     } catch (error) {
-        console.error('Error fetching leads:', error);
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="12" class="text-center text-danger py-4">
-                    <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
-                </td>
-            </tr>
-        `;
+        console.error('Error in renderLeads:', error);
+        stopLoading(tableBody, 'Error loading leads');
+        
+        if (tableBody) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="12" class="text-center text-danger py-4">
+                        <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
+                    </td>
+                </tr>
+            `;
+        }
     }
 }
 
@@ -143,5 +158,14 @@ function renderLeadsFromArray(leads) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
 
-    setupEventListeners();
+    console.log('events');
+
+    setupSearch();
+    setupTermFilter();
+    setupStatusFilter();
+
+    setupSelectAllCheckbox();
+    setupIndividualCheckboxes();
+    setupBulkActionsDropdown(); // This now uses the template-based dropdown
+    setupRowActions();
 }

@@ -1,23 +1,23 @@
-const views = {
-    dashboard: document.getElementById('dashboard-view'),
-    campaignGenerator: document.getElementById('generator-view'),
-    campaignList: document.getElementById('campaigns-view'),
-    draftsList: document.getElementById('drafts-view'),
-    leadsTable: document.getElementById('leads-table-view'),
-};
+// const views = {
+//     dashboard: document.getElementById('dashboard-view'),
+//     campaignGenerator: document.getElementById('generator-view'),
+//     campaignList: document.getElementById('campaigns-view'),
+//     draftsList: document.getElementById('drafts-view'),
+//     leadsTable: document.getElementById('leads-table-view'),
+// };
 
-function showView(viewName) {
-    Object.values(views).forEach(view => view.classList.remove('active'));
-    if (views[viewName]) {
-            views[viewName].classList.add('active');
+// function showView(viewName) {
+//     Object.values(views).forEach(view => view.classList.remove('active'));
+//     if (views[viewName]) {
+//             views[viewName].classList.add('active');
 
-            if (viewName === 'leadsTable') {
-            resetFilters();
-            // Also clear any selections
-            clearSelection();
-        }
-    }
-}
+//             if (viewName === 'leadsTable') {
+//             resetFilters();
+//             // Also clear any selections
+//             clearSelection();
+//         }
+//     }
+// }
 
 function showConfirmationModal(message) {
     return new Promise((resolve) => {
@@ -49,10 +49,10 @@ function showConfirmationModal(message) {
     });
 }
 
-async function toDashboard() {
-    showView('dashboard');
-}
+// async function toDashboard() {
+//     showView('dashboard');
+// }
 
-async function toCampaignList() {
-    showView('campaignList');
-}
+// async function toCampaignList() {
+//     showView('campaignList');
+// }

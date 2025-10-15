@@ -1,6 +1,8 @@
 const BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook/facility-real-estate-scout';
 
 const GET_ORG_ID = `${BASE_URL}/get-org-id`;
+const GET_CAKEMAIL_SENDERS = `${BASE_URL}/get-cakemail-senders`;
+const GET_CAKEMAIL_SENDERS_TEST = `${BASE_URL}/send-cakemail-test`;
 
 const POST_CAMPAIGN = `${BASE_URL}/post-campaign`;
 const GET_CAMPAIGNS = `${BASE_URL}/get-campaigns`;

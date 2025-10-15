@@ -3,15 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>
-         Facility Real Estate Scout Agent
+        Facililty Real Estate Scout
     </title>
 
-    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    
-    <!-- remove this -->
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- style -->
     
 
     <style>
@@ -53,6 +62,7 @@ body {
     padding: 0;
     margin: 0;
 }
+
 
 .navbar {
     background-color: var(--white) !important;
@@ -111,6 +121,13 @@ body {
     { opacity: 1; 
         transform: translateY(0); 
     } 
+}
+
+.page-title {
+color: var(--primary-dark);
+font-size: 28px;
+font-weight: 700;
+text-align: center;
 }
 
 .view { 
@@ -407,18 +424,71 @@ body {
 
 <body>
 
-    <!-- Hidden Inputs -->
-    <!-- 
-    <input type="hidden" id="site_id" value="{{ request.site.pk }}"/>
-    <input type="hidden" id="site_name" value="{{ request.site.name }}"/>
-    <input type="hidden" id="league_id" value="{{ request.site.league.pk }}"/>
-    <input type="hidden" id="user_id" value="{{ request.user.pk }}"/>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <!-- Brand/Logo with Title -->
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand" href="/">
+                    <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
+                         alt="TeammateAI" 
+                         height="40">
+                </a>
+                <h4 class="mb-0 ms-3 text-primary-dark fw-bold">
+                    AI Outreach Workspace
+                </h4>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="navbar-toggler" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav nav-tabs ms-auto" role="tablist">
+                    
+                    <!-- NEW: Outreach Agents Dropdown -->
+                    <li class="nav-item dropdown">
+                        
+                        <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Agents
+                        </a>
 
-    <script>
-      var site_name = document.getElementById("site_name").value;
-      console.log(site_name);
-    </script> 
-    -->
+                        <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
+                            <!-- Links will be added here later -->
+                        </ul>
+                    </li>
+                    
+                    <!-- Create Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" href="#" onclick="showView('dashboard')">
+                            Create
+                        </a>
+                    </li>
+                    
+                    <!-- Leads Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" href="#" onclick="showView('campaignList')">
+                            Leads
+                        </a>
+                    </li>
+                                    
+                    <!-- My Email Drafts Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" href="#" onclick="showView('draftsList')">
+                            Campaigns
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
 
     <input 
         type="hidden" 
@@ -428,143 +498,12 @@ body {
 
     <main class="container-fluid py-4 px-4">
 
-        <!-- Unified Navigation Bar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-            <div class="container">
-                <!-- Brand/Logo with Title -->
-                <div class="d-flex align-items-center">
-                    <a class="navbar-brand" href="#">
-                        <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
-                            alt="TeammateAI" 
-                            height="40">
-                    </a>
-                    <h4 class="mb-0 ms-3 text-primary-dark fw-bold">AI Outreach Workspace</h4>
-                </div>
-                
-                <!-- Mobile Menu Toggle -->
-                <button class="navbar-toggler" 
-                        type="button" 
-                        data-bs-toggle="collapse" 
-                        data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                
-                <!-- Navigation Links -->
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="nav nav-tabs ms-auto" role="tablist">
-                        
-                        <!-- NEW: Outreach Agents Dropdown -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Agents
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
-                                <!-- Links will be added here later -->
-                                <li><a class="dropdown-item" href="#" target="_top">Sponsorship Outreach Agent</a></li>
-                                <li><a class="dropdown-item" href="#" target="_top">Auction donation Agent</a></li>
-                            </ul>
-                        </li>
-                        
-                        <!-- Generate Sponsorships Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link active" 
-                            id="generate-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#formTabContent" 
-                            aria-selected="true" 
-                            role="tab">
-                                Create
-                            </a>
-                        </li>
-                        
-                        <!-- Lead List Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" 
-                            id="leadlist-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#leadListTabContent" 
-                            aria-selected="false"
-                            role="tab">
-                                Leads
-                            </a>
-                        </li>
-                        
-                        <!-- Sponsor Campaigns Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" 
-                            id="draft-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#draftTabContent" 
-                            aria-selected="false"
-                            role="tab">
-                                Campaigns
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <div class="container mt-3">
-            <!-- Tab Content -->
-            <div class="tab-content">
-                <!-- Generate Sponsorships Tab Content -->
-                <div class="tab-pane fade show active" id="formTabContent" role="tabpanel" aria-labelledby="generate-tab" style="text-align: center;">
-                    <h3>Generate Sponsors Content</h3>
-                    <p>This is the content for the Generate Sponsors tab.</p>
-                </div>
-                
-                <!-- Lead List Tab Content -->
-                <div class="tab-pane fade" id="leadListTabContent" role="tabpanel" aria-labelledby="leadlist-tab" style="text-align: center;">
-                    <h3>Lead List Content</h3>
-                    <p>This is the content for the Lead List tab.</p>
-                </div>
-                
-                <!-- Sponsor Campaigns Tab Content -->
-                <div class="tab-pane fade" id="draftTabContent" role="tabpanel" aria-labelledby="draft-tab" style="text-align: center;">
-                    <h3>Sponsor Campaigns Content</h3>
-                    <p>This is the content for the Sponsor Campaigns tab.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- View: Navbar -->
-        <header class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mx-4 mb-4 pb-3 border-bottom">
-            <a href="/" 
-                id="home-link" 
-           
-                class="mb-3 mb-md-0"
-            >
-                <img 
-                    class="my-2"
-                    src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
-                    alt="TeammateAI" 
-                    height="40"
-                >
-            </a>       
-            <div class="my-2 d-flex flex-wrap justify-content-center gap-2">
-                <button 
-                    class="btn btn-outline-secondary" 
-                    id="my-campaigns-btn">
-                   
-                    <i class="bi bi-card-list"></i> 
-                    My Campaigns
-                </button>
-                <button class="btn btn-outline-secondary" 
-                    id="my-drafts-btn">
-                    <i class="bi bi-envelope"></i> 
-                    My Email Drafts
-                </button>
-            </div>
-        </header>
-
-        <!-- View: My Campaigns View -->
+        <!-- View: Leads / My Campaigns View -->
         <div id="campaigns-view" class="view">
             <div class="page-container pt-2" style="max-width: 900px;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="mb-0">
-                        My Campaigns
+                        Leads
                     </h2>
                     <button 
                         class="btn btn-secondary" 
@@ -594,12 +533,12 @@ body {
             </div>
         </template>
 
-        <!-- View: My Email Drafts View -->
+        <!-- View: Campaigns / My Email Drafts View -->
         <div id="drafts-view" class="view">
             <div class="page-container pt-2" style="max-width: 900px;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="mb-0">
-                        My Email Drafts
+                        Campaigns
                     </h2>
                     <button 
                         class="btn btn-secondary" 
@@ -611,6 +550,7 @@ body {
                 <div id="drafts-list"></div>
             </div>
         </div>
+
         <!-- Template: Email Draft card -->
         <template id="draft-card-template">
             <div class="card clickable-card mb-3">
@@ -698,7 +638,7 @@ body {
                                         class="d-flex flex-wrap gap-1 border p-2 rounded mb-2"
                                         style="min-height: 40px">
                                     </div>
-                                    
+                                    <input type="hidden" id="recipients-data" name="recipients">
                                     <!-- add another recipient-->
                                     <div class="input-group">
                                         <input
@@ -780,9 +720,16 @@ body {
                                         </div>
                                     </div>
                                 </div>
+
+                                
                                 
                             </form>
+
+                            
+                            
                         </div>
+
+                        
                     </div>
 
                     <div class="modal-footer justify-content-between" id="modal-footer">
@@ -806,6 +753,9 @@ body {
                             </button>
                         </div>
                     </div>
+
+
+                    
                 </div>
             </div>
         </div>
@@ -833,7 +783,7 @@ body {
         <div id="dashboard-view" class="view active">
              <div class="page-container text-center pt-2">
 
-                <h1>
+                <h1 class="page-title">
                     Facility Real Estate Scout Agent
                 </h1>
 
@@ -849,12 +799,12 @@ body {
                             class="card dashboard-choice-card"
                         >
                             <div class="card-body">
-                                <i class="bi bi-plus-square-dotted"></i>
-                                <h4 class="card-title my-2">
+                                <i class="bi bi-plus-square-dotted mb-3"></i>
+                                <h4 class="h4 mb-3">
                                     Create New Campaign
                                 </h4>
-                                <p>
-                                    Start from scratch with a new donation item and outreach message.
+                                <p class="text-muted mb-0">
+                                    Start from scratch with a new campaign.
                                 </p>
                             </div>
                         </div>
@@ -866,12 +816,12 @@ body {
                             class="card dashboard-choice-card"
                         >
                             <div class="card-body">
-                                <i class="bi bi-arrow-repeat"></i>
-                                <h4 class="card-title my-2">
+                                <i class="bi bi-arrow-repeat mb-3"></i>
+                                <h4 class="h4 mb-3">
                                     Use Existing Campaign
                                 </h4>
-                                <p>
-                                    Generate fresh leads for one of your previously created donation offers.
+                                <p class="text-muted mb-0">
+                                    Generate fresh leads for one of your previously created campaigns.
                                 </p>
                             </div>
                         </div>
@@ -1141,7 +1091,7 @@ body {
                         <small class="text-muted" id="results-date"></small>
                     </div>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-outline-secondary" id="view-email-drafts-btn" disabled>
+                        <button class="btn btn-sm btn-outline-secondary" id="view-email-drafts-btn">
                             <i class="bi bi-envelope-paper"></i> View Email Drafts
                         </button>
                         <button 
@@ -1176,24 +1126,14 @@ body {
                                 <option value="Archived">Archived</option>
                             </select>   
                             
-                            <!-- Updated Bulk Actions Dropdown -->
-                            <div class="dropdown">
+                            <!-- Bulk Actions Dropdown - Now using the same template -->
+                            <div class="dropdown" id="bulk-actions-dropdown">
                                 <button class="btn btn-outline-secondary dropdown-toggle" type="button" 
                                         data-bs-toggle="dropdown" id="bulk-actions-btn" disabled>
                                     Bulk Actions
                                 </button>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#" id="send-inquiry-btn"><i class="bi bi-send"></i> Send Inquiry</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Inquired">Mark as Inquired</a></li>
-                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Interested">Mark as Interested</a></li>
-                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Not a fit">Mark as Not a fit</a></li>
-                                    <li><a class="dropdown-item bulk-status-btn" href="#" data-status="Archived">Mark as Archived</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item text-danger" href="#" id="bulk-remove-btn">Delete</a></li>
-                                </ul>
+                                <!-- This will be populated with the template -->
                             </div>
-
                         </div>
                     </div>
                     
@@ -1201,7 +1141,7 @@ body {
                         <table class="table table-hover align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th class="px-3" style="width: 1%;"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
+                                    <th class="px-3"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
                                     <th style="min-width: 50px;">Term</th>
                                     <th style="min-width: 100px;">Address</th>
                                     <th style="min-width: 40px;">SF</th>
@@ -1225,7 +1165,7 @@ body {
             </div>
         </div> 
 
-        <!-- Template: Leads Row -->
+        <!-- Template: Lead Row -->
         <template id="lead-row-template">
             <tr class="accordion-toggle" data-lead-id="" aria-expanded="false">
                 <td class="px-3" style="width: 1%;">
@@ -1244,9 +1184,52 @@ body {
                 <td class="row-actions"></td>
             </tr> 
         </template>
-        
 
-    <!-- replace the scripts below to actual script  -->
+        <!-- Template: Actions Dropdown (Used for both row actions and bulk actions) -->
+        <template id="actions-dropdown-template">
+            <ul class="dropdown-menu">
+                <li>
+                    <a class="dropdown-item send-inquiry-btn" href="#">
+                        <i class="bi bi-send"></i> Send Inquiry
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">
+                        Mark as Inquired
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Interested">
+                        Mark as Interested
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">
+                        Mark as Not a fit
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Archived">
+                        Mark as Archived
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-danger remove-listing-btn" href="#">
+                        <i class="bi bi-trash me-1"></i> Delete
+                    </a>
+                </li>
+            </ul>
+        </template>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- scripts -->
+    
+    
+
     
     
     
@@ -1262,6 +1245,7 @@ body {
     
     
     
+
     
     
     
@@ -1272,9 +1256,12 @@ body {
     
     
     
-    
 
     <!-- draft functions -->
+    
+    
+    
+    
     
     
     
@@ -1290,12 +1277,67 @@ body {
     
     
     
-
-   
-
     
+
 <script>
-// ===== /js/2dom.js =====
+// ===== js/functions/domContentLoaded.js =====
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Outreach Agents Dropdown Logic ---
+
+    // 1. Define the known agent pages
+    const agentPages = {
+        'Facility Real Estate Scout Agent': 
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout'
+        ,
+
+        'Sponsorship Outreach Agent': 
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/ai_agent_settings'
+        ,
+
+        'Auction Donation Agent (Unified Navigation Tab Version)': 
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation-unified-tab'
+        ,
+
+        'Space Finder / Space Filler Agent': 
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/space-agent'
+    };
+
+    // 2. Get the dropdown menu element
+    const dropdownMenu = document.querySelector('#outreachAgentsDropdown + .dropdown-menu');
+    if (!dropdownMenu) {
+        console.error('Dropdown menu for outreach agents not found.');
+        return;
+    }
+
+    // 3. Get the current page's path to determine the active agent
+    const currentPagePath = window.location.pathname;
+
+    // 4. Clear any existing placeholder items
+    dropdownMenu.innerHTML = '';
+
+    // 5. Populate the dropdown with links to the agent pages
+    for (const agentName in agentPages) {
+        const agentPath = agentPages[agentName];
+        const listItem = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'dropdown-item';
+        link.href = agentPath; // Use the absolute URL directly
+        // Set target to _top to ensure navigation happens at the top level, breaking out of any iframes
+        link.target = '_top';
+        link.textContent = agentName;
+
+        // Highlight the current page in the dropdown
+        if (currentPagePath.includes(agentPath)) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+        }
+
+        listItem.appendChild(link);
+        dropdownMenu.appendChild(listItem);
+    }
+});
+
+// ===== js/functions/viewManagement.js =====
 const views = {
     dashboard: document.getElementById('dashboard-view'),
     campaignGenerator: document.getElementById('generator-view'),
@@ -1305,17 +1347,76 @@ const views = {
 };
 
 function showView(viewName) {
+    // Hide all views
     Object.values(views).forEach(view => view.classList.remove('active'));
+    
+    // Show the requested view
     if (views[viewName]) {
-            views[viewName].classList.add('active');
-
-            if (viewName === 'leadsTable') {
-            resetFilters();
-            // Also clear any selections
-            clearSelection();
+        views[viewName].classList.add('active');
+        
+        if (viewName === 'campaignList') {
+            renderCampaigns();
+        }
+        else if (viewName === 'draftsList') {
+            renderDrafts();
         }
     }
+    
+    // Update active tab state
+    updateActiveTab(viewName);
 }
+
+function updateActiveTab(activeView) {
+    // Remove active class from all tabs
+    document.querySelectorAll('.nav-link').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Map views to tabs
+    const viewToTabMap = {
+        'dashboard': 'generate-tab',
+        'campaignGenerator': 'generate-tab', 
+        'campaignList': 'leadlist-tab',
+        'draftsList': 'draft-tab',
+        'leadsTable': 'leadlist-tab'
+    };
+    
+    const activeTabId = viewToTabMap[activeView];
+    if (activeTabId) {
+        document.getElementById(activeTabId).classList.add('active');
+    }
+}
+
+// Update your existing navigation functions
+function toDashboard() {
+    showView('dashboard');
+}
+
+function toCampaignList() {
+    showView('campaignList');
+}
+
+// ===== /js/2dom.js =====
+// const views = {
+//     dashboard: document.getElementById('dashboard-view'),
+//     campaignGenerator: document.getElementById('generator-view'),
+//     campaignList: document.getElementById('campaigns-view'),
+//     draftsList: document.getElementById('drafts-view'),
+//     leadsTable: document.getElementById('leads-table-view'),
+// };
+
+// function showView(viewName) {
+//     Object.values(views).forEach(view => view.classList.remove('active'));
+//     if (views[viewName]) {
+//             views[viewName].classList.add('active');
+
+//             if (viewName === 'leadsTable') {
+//             resetFilters();
+//             // Also clear any selections
+//             clearSelection();
+//         }
+//     }
+// }
 
 function showConfirmationModal(message) {
     return new Promise((resolve) => {
@@ -1347,13 +1448,13 @@ function showConfirmationModal(message) {
     });
 }
 
-async function toDashboard() {
-    showView('dashboard');
-}
+// async function toDashboard() {
+//     showView('dashboard');
+// }
 
-async function toCampaignList() {
-    showView('campaignList');
-}
+// async function toCampaignList() {
+//     showView('campaignList');
+// }
 
 // ===== /js/loadingState.js =====
 function showLoading(container, message = 'Loading...') {
@@ -1383,6 +1484,8 @@ function stopLoading(container, message = 'Error loading') {
 const BASE_URL = 'https://playbooksports.app.n8n.cloud/webhook/facility-real-estate-scout';
 
 const GET_ORG_ID = `${BASE_URL}/get-org-id`;
+const GET_CAKEMAIL_SENDERS = `${BASE_URL}/get-cakemail-senders`;
+const GET_CAKEMAIL_SENDERS_TEST = `${BASE_URL}/send-cakemail-test`;
 
 const POST_CAMPAIGN = `${BASE_URL}/post-campaign`;
 const GET_CAMPAIGNS = `${BASE_URL}/get-campaigns`;
@@ -1464,6 +1567,52 @@ async function deleteCampaign(campaignId, event) {
     }
 }
 
+// ===== js/api/draft/deleteDraft.js =====
+async function deleteDraft(draftId) {  
+    try {
+        const res = await fetch(`${DELETE_DRAFT}?draft_id=${draftId}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+        }
+
+    } catch (error) {
+        console.error('Error deleting draft:', error);
+        alert('Failed to delete draft. Please try again.');
+    }
+}
+
+// ===== js/api/draft/getCakemailSenders.js =====
+async function getCakemailSenders() {
+    try {
+        let leagueId = document.getElementById("league_id")?.value;
+
+        if (!leagueId) {
+            throw new Error("League ID is required");
+        }
+
+        const res = await fetch(GET_CAKEMAIL_SENDERS, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ league_id: leagueId })
+        });
+
+        if (!res.ok) {
+            throw new Error(`Failed to get cakemail senders: ${res.status}`);
+        }
+
+        const cakemail_senders = await res.json();
+        return cakemail_senders;
+
+    } catch (error) {
+        console.error("Error getting cakemail senders:", error);
+        throw error; 
+    }
+}
+
 // ===== js/api/draft/getDrafts.js =====
 async function getDrafts() {
     try {
@@ -1479,31 +1628,6 @@ async function getDrafts() {
     } catch (error) {
         console.error("Error getting drafts:", error);
         throw error; 
-    }
-}
-
-// ===== js/api/draft/updateDraft.js =====
-async function updateDraft(draftId, subject, body) {
-    try {
-        const res = await fetch(`${UPDATE_DRAFT}?draft_id=${draftId}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                subject: subject,
-                body: body
-            })
-        });
-
-        if (!res.ok) {
-            throw new Error(`HTTP error! status: ${res.status}`);
-        }
-
-        const result = await res.json();
-        return result;
-        
-    } catch (error) {
-        console.error('Error updating draft:', error);
-        throw error; // Re-throw to handle in the calling function
     }
 }
 
@@ -1535,21 +1659,28 @@ async function reviseDraftWithAI(subject, body, instructions) {
     }
 }
 
-// ===== js/api/draft/deleteDraft.js =====
-async function deleteDraft(draftId) {  
+// ===== js/api/draft/updateDraft.js =====
+async function updateDraft(draftId, subject, body) {
     try {
-        const res = await fetch(`${DELETE_DRAFT}?draft_id=${draftId}`, {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' }
+        const res = await fetch(`${UPDATE_DRAFT}?draft_id=${draftId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                subject: subject,
+                body: body
+            })
         });
-        
+
         if (!res.ok) {
             throw new Error(`HTTP error! status: ${res.status}`);
         }
 
+        const result = await res.json();
+        return result;
+        
     } catch (error) {
-        console.error('Error deleting draft:', error);
-        alert('Failed to delete draft. Please try again.');
+        console.error('Error updating draft:', error);
+        throw error; // Re-throw to handle in the calling function
     }
 }
 
@@ -1572,13 +1703,42 @@ async function getLeads(campaign) {
 
 
 // ===== js/api/lead/updateLead.js =====
+// async function updateLead(leadId, newStatus) {
+//     try {
+//         const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
+//         if (statusDropdown) {
+//             statusDropdown.value = newStatus;
+//         }
+        
+//         const res = await fetch(`${UPDATE_LEAD}?lead_id=${leadId}`, {
+//             method: 'POST',
+//             headers: { 'Content-Type': 'application/json' },
+//             body: JSON.stringify({ status: newStatus })
+//         });
+        
+//         if (!res.ok) {
+//             throw new Error(`HTTP error! status: ${res.status}`);
+//         }
+        
+//         const leadIndex = allLeads.findIndex(lead => lead.id === leadId);
+//         if (leadIndex !== -1) {
+//             allLeads[leadIndex].status = newStatus;
+//         }
+        
+//     } catch (error) {
+//         console.error('Error updating lead status:', error);
+//         const originalStatus = allLeads.find(lead => lead.id === leadId)?.status;
+//         const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
+
+//         if (statusDropdown && originalStatus) {
+//             statusDropdown.value = originalStatus;
+//         }
+//         alert('Failed to update status. Please try again.');
+//     }
+// }
+
 async function updateLead(leadId, newStatus) {
     try {
-        const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
-        if (statusDropdown) {
-            statusDropdown.value = newStatus;
-        }
-        
         const res = await fetch(`${UPDATE_LEAD}?lead_id=${leadId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1589,29 +1749,39 @@ async function updateLead(leadId, newStatus) {
             throw new Error(`HTTP error! status: ${res.status}`);
         }
         
-        const leadIndex = allLeads.findIndex(lead => lead.id === leadId);
-        if (leadIndex !== -1) {
-            allLeads[leadIndex].status = newStatus;
-        }
-        
+        return res.json();
     } catch (error) {
         console.error('Error updating lead status:', error);
-        const originalStatus = allLeads.find(lead => lead.id === leadId)?.status;
-        const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
-
-        if (statusDropdown && originalStatus) {
-            statusDropdown.value = originalStatus;
-        }
-        alert('Failed to update status. Please try again.');
+        throw error;
     }
 }
 
 // ===== js/api/lead/deleteLead.js =====
-async function deleteLead(leadId) {
-    if (!confirm('Are you sure you want to remove this lead from the campaign?')) {
-        return;
-    }
+// async function deleteLead(leadId) {
+//     if (!confirm('Are you sure you want to remove this lead from the campaign?')) {
+//         return;
+//     }
     
+//     try {
+//         const res = await fetch(`${DELETE_LEAD}?lead_id=${leadId}`, {
+//             method: 'DELETE',
+//             headers: { 'Content-Type': 'application/json' }
+//         });
+        
+//         if (!res.ok) {
+//             throw new Error(`HTTP error! status: ${res.status}`);
+//         }
+        
+//         allLeads = allLeads.filter(lead => lead.id !== leadId);
+        
+//         filterLeads();
+        
+//     } catch (error) {
+//         console.error('Error removing lead from campaign:', error);
+//         alert('Failed to remove lead. Please try again.');
+//     }
+// }
+async function deleteLead(leadId) {
     try {
         const res = await fetch(`${DELETE_LEAD}?lead_id=${leadId}`, {
             method: 'DELETE',
@@ -1622,13 +1792,10 @@ async function deleteLead(leadId) {
             throw new Error(`HTTP error! status: ${res.status}`);
         }
         
-        allLeads = allLeads.filter(lead => lead.id !== leadId);
-        
-        filterLeads();
-        
+        return res.json();
     } catch (error) {
         console.error('Error removing lead from campaign:', error);
-        alert('Failed to remove lead. Please try again.');
+        throw error;
     }
 }
 
@@ -1699,7 +1866,7 @@ async function populateCampaignSelector() {
         
         // Add default option
         const defaultOption = document.createElement('option');
-        defaultOption.textContent = 'Select a campaign';
+        defaultOption.textContent = '-- Select a campaign --';
         defaultOption.selected = true;
         defaultOption.disabled = true;
         selector.appendChild(defaultOption);
@@ -1800,15 +1967,6 @@ async function saveAndGenerateLeads() {
   }
 }
 
-// ===== /js/functions/campaign/myCampaignsBtn.js =====
-const myCampaignsBtn = document.getElementById('my-campaigns-btn');
-
-myCampaignsBtn.addEventListener('click', (e) => {
-    // e.preventDefault();
-    renderCampaigns();
-    showView('campaignList');
-});
-
 // ===== /js/functions/campaign/renderCampaigns.js =====
 async function renderCampaigns() {
     const campaignsContainer = document.getElementById('campaigns-list');
@@ -1863,6 +2021,157 @@ async function renderCampaigns() {
     }
 }
 
+// ===== /js/functions/draft/handleEmailChoice.js =====
+function handleEmailChoice(choice) {
+    const emailChoice = document.getElementById('email-choice');
+    const emailForm = document.getElementById('email-form');
+    const draftSelectorContainer = document.getElementById('draft-selector-container');
+    const sendPlaybookBtn = document.getElementById('send-playbook-btn');
+    
+    emailChoice.style.display = 'none';
+    emailForm.style.display = 'block';
+    sendPlaybookBtn.style.display = 'inline-block';
+    
+    if (choice === 'new') {
+        draftSelectorContainer.style.display = 'none';
+    } else {
+        draftSelectorContainer.style.display = 'block';
+        loadDraftsIntoSelector();
+    }
+}
+
+let currentRecipients = [];
+
+// Updated function to handle send inquiry from both row and bulk actions
+function handleSendInquiry(leadIds = null) {
+    // If no specific leadIds provided, get from selected checkboxes (bulk action)
+    const selectedLeadIds = leadIds || getSelectedLeadIds();
+    
+    if (selectedLeadIds.length === 0) {
+        alert('Please select at least one lead to send inquiry.');
+        return;
+    }
+
+    // Get emails from selected leads
+    const emails = getEmailsFromLeadIds(selectedLeadIds);
+    
+    if (emails.length === 0) {
+        alert('No valid emails found in selected leads.');
+        return;
+    }
+
+    initializeDraftModal();
+    showEmailDraftModal('sendInquiry', null, emails);
+}
+
+// Get emails from lead IDs
+function getEmailsFromLeadIds(leadIds) {
+    return leadIds.map(leadId => {
+        const lead = allLeads.find(lead => lead.id === leadId);
+        return lead?.broker_email;
+    }).filter(email => email && email.trim() !== '');
+}
+
+function renderRecipientPills() {
+    const container = document.getElementById('recipient-pills-container');
+    container.innerHTML = '';
+
+    currentRecipients.forEach((email, index) => {
+        const pill = document.createElement('div');
+        pill.className = 'badge bg-primary d-flex align-items-center';
+        pill.innerHTML = `
+            ${email}
+            <button type="button" class="btn-close btn-close-white ms-1" aria-label="Remove" data-email-index="${index}"></button>
+        `;
+        container.appendChild(pill);
+    });
+
+    // Update hidden input
+    document.getElementById('recipients-data').value = JSON.stringify(currentRecipients);
+}
+
+// Add recipient from input
+function addRecipientFromInput() {
+    const input = document.getElementById('recipient-input');
+    const email = input.value.trim();
+
+    if (email && isValidEmail(email)) {
+        if (!currentRecipients.includes(email)) {
+            currentRecipients.push(email);
+            renderRecipientPills();
+            input.value = '';
+        } else {
+            alert('Email already added to recipients.');
+        }
+    } else {
+        alert('Please enter a valid email address.');
+    }
+}
+
+// Remove recipient
+function removeRecipient(index) {
+    currentRecipients.splice(index, 1);
+    renderRecipientPills();
+}
+
+// Email validation
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function handleEmailSubmission(form) {
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Parse recipients from JSON string
+    if (data.recipients) {
+        const recipientEmails = JSON.parse(data.recipients);
+        data.recipients = recipientEmails.map(email => ({ email }));
+
+        let leagueId = document.getElementById("league_id")?.value;
+        const senderId = document.getElementById('email-sender').value;
+        const replyTo = document.getElementById('email-reply-to').value;
+
+        const requestBody = {
+            recipients: data.recipients || [],
+            subject: data.subject || '',
+            body: data.body || '',
+            sender_id: senderId || '',
+            reply_to: replyTo || '',
+            league_id: leagueId,
+            cakemail_campaign_tag: "Agent:FacilityRealEstateScout"
+        };
+
+        fetch(GET_CAKEMAIL_SENDERS_TEST, { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestBody)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Success:', data);
+            // Close the modal on success
+            const modal = bootstrap.Modal.getInstance(document.getElementById('email-draft-modal'));
+            modal.hide();
+            
+            // Optional: Show success message
+            alert('Email sent successfully!');
+        })
+        .catch((error) => {
+            console.error('Error:', error);
+            alert('Failed to send email: ' + error.message);
+        });
+    }
+}
+
 // ===== /js/functions/draft/initializeDraftModal.js =====
 function initializeDraftModal() {
     // Get the form element
@@ -1875,9 +2184,8 @@ function initializeDraftModal() {
         feedbackSection.style.display = isVisible ? 'none' : 'block';
     });
     
-    // Form submission handler
-    draftForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
+    // Save draft button
+    document.getElementById('save-draft-btn').addEventListener('click', async function() {
         await saveDraftHandler();
     });
     
@@ -1926,20 +2234,136 @@ function initializeDraftModal() {
         handleCancelSender();
     });
     
-    // Confirm send button
-    document.getElementById('confirm-send-btn').addEventListener('click', function() {
-        console.log('Confirm and Send button clicked');
-        // Leave without functionality as requested
+    // Add recipient button
+    document.getElementById('add-recipient-btn').addEventListener('click', function() {
+        addRecipientFromInput();
+    });
+    
+    // Enter key in recipient input
+    document.getElementById('recipient-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addRecipientFromInput();
+        }
+    });
+    
+    // Remove recipient pills
+    document.getElementById('recipient-pills-container').addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn-close')) {
+            const index = parseInt(e.target.getAttribute('data-email-index'));
+            removeRecipient(index);
+        }
+    });
+    
+    // Form submission handler
+    draftForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        handleEmailSubmission(this);
     });
 }
 
+// ===== /js/functions/draft/loadCakemailSendersIntoSelector.js =====
+async function loadCakemailSendersIntoSelector() {
+    const selector = document.getElementById('email-sender');
+    selector.innerHTML = '<option selected disabled>Loading senders...</option>';
+    
+    try {
+        const response = await getCakemailSenders();
+        const senders = response[0]?.data || []; // Extract from nested structure
+        selector.innerHTML = '';
+        
+        // Add default unselectable option
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = '-- Select a sender --';
+        defaultOption.selected = true;
+        defaultOption.disabled = true;
+        selector.appendChild(defaultOption);
+        
+        if (senders.length === 0) {
+            selector.innerHTML = '<option disabled>No senders found</option>';
+            return;
+        }
+        
+        senders.forEach(sender => {
+            const option = document.createElement('option');
+            option.value = sender.id;
+            option.textContent = `${sender.name} <${sender.email}>`;
+            selector.appendChild(option);
+        });
+        
+        // Add change event to handle sender selection if needed
+        selector.addEventListener('change', function() {
+            if (this.value === '') return; // Skip if default option
+            
+            // You can add additional logic here when a sender is selected
+            // For example, automatically populate the reply-to field
+            const selectedSender = senders.find(s => s.id == this.value);
+            if (selectedSender) {
+                document.getElementById('email-reply-to').value = selectedSender.email;
+            }
+        });
+        
+    } catch (error) {
+        console.error('Error loading senders:', error);
+        selector.innerHTML = '<option disabled>Error loading senders</option>';
+    }
+}
+
+// ===== /js/functions/draft/loadDraftsIntoSelector.js =====
+async function loadDraftsIntoSelector() {
+    const selector = document.getElementById('existing-draft-selector');
+    selector.innerHTML = '<option selected disabled>Loading drafts...</option>';
+    
+    try {
+        const drafts = await getDrafts();
+        selector.innerHTML = '';
+        
+        // Add default unselectable option
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = '-- Select a draft --';
+        defaultOption.selected = true;
+        defaultOption.disabled = true;
+        selector.appendChild(defaultOption);
+        
+        if (drafts.length === 0) {
+            selector.innerHTML = '<option disabled>No drafts found</option>';
+            return;
+        }
+        
+        drafts.forEach(draft => {
+            const option = document.createElement('option');
+            option.value = draft.id;
+            option.textContent = draft.subject;
+            selector.appendChild(option);
+        });
+        
+        // Add change event to load selected draft
+        selector.addEventListener('change', function() {
+            if (this.value === '') return; // Skip if default option
+            
+            const selectedDraft = drafts.find(d => d.id == this.value);
+            if (selectedDraft) {
+                document.getElementById('draft-subject').value = selectedDraft.subject || '';
+                document.getElementById('draft-body').value = selectedDraft.body || '';
+                document.getElementById('email-draft-modal').setAttribute('data-draft-id', selectedDraft.id);
+            }
+        });
+        
+    } catch (error) {
+        console.error('Error loading drafts:', error);
+        selector.innerHTML = '<option disabled>Error loading drafts</option>';
+    }
+}
+
 // ===== /js/functions/draft/myEmailDraftsBtn.js =====
-const myEmailDraftsBtn = document.getElementById('my-drafts-btn');
-myEmailDraftsBtn.addEventListener('click', (e) => {
-    // e.preventDefault();
-    renderDrafts();
-    showView('draftsList');
-});
+// const myEmailDraftsBtn = document.getElementById('my-drafts-btn');
+// myEmailDraftsBtn.addEventListener('click', (e) => {
+//     // e.preventDefault();
+//     renderDrafts();
+//     showView('draftsList');
+// });
 
 const viewEmailDrafts = document.getElementById('view-email-drafts-btn');
 viewEmailDrafts.addEventListener('click', (e) => {
@@ -1949,86 +2373,10 @@ viewEmailDrafts.addEventListener('click', (e) => {
 
 const sendInquiryBtn = document.getElementById('send-inquiry-btn');
 sendInquiryBtn.addEventListener('click', (e) => {
-    initializeDraftModal();
-    showEmailDraftModal('sendInquiry');
+    // initializeDraftModal();
+    // showEmailDraftModal('sendInquiry');
+    handleSendInquiry();
 })
-
-function setupModalForMode(mode, draft = null) {
-    const emailChoice = document.getElementById('email-choice');
-    const emailForm = document.getElementById('email-form');
-    const draftSelectorContainer = document.getElementById('draft-selector-container');
-    const recipientsContainer = document.getElementById('recipients-container');
-    const copyDraftBtn = document.getElementById('copy-draft-btn');
-    const saveDraftBtn = document.getElementById('save-draft-btn');
-    const sendPlaybookBtn = document.getElementById('send-playbook-btn');
-    const cancelSenderBtn = document.getElementById('cancel-sender-btn');
-    const confirmSendBtn = document.getElementById('confirm-send-btn');
-    
-    // Reset all displays first
-    emailChoice.style.display = 'none';
-    emailForm.style.display = 'none';
-    draftSelectorContainer.style.display = 'none';
-    recipientsContainer.style.display = 'none';
-    copyDraftBtn.style.display = 'none';
-    saveDraftBtn.style.display = 'none';
-    sendPlaybookBtn.style.display = 'none';
-    cancelSenderBtn.style.display = 'none';
-    confirmSendBtn.style.display = 'none';
-    
-    // Set up based on mode
-    switch(mode) {
-        case 'myDrafts':
-            // For email draft cards
-            emailForm.style.display = 'block';
-            copyDraftBtn.style.display = 'inline-block';
-            saveDraftBtn.style.display = 'inline-block';
-            
-            // Set form values if draft is provided
-            if (draft) {
-                document.getElementById('draft-subject').value = draft.subject || '';
-                document.getElementById('draft-body').value = draft.body || '';
-                document.getElementById('email-draft-modal').setAttribute('data-draft-id', draft.id);
-                document.getElementById('email-draft-modal-label').textContent = 'Edit Email Draft';
-            }
-            break;
-            
-        case 'viewDrafts':
-            // For View Email Drafts button
-            emailForm.style.display = 'block';
-            draftSelectorContainer.style.display = 'block';
-            copyDraftBtn.style.display = 'inline-block';
-            saveDraftBtn.style.display = 'inline-block';
-            
-            // Load drafts into selector
-            loadDraftsIntoSelector();
-            break;
-            
-        case 'sendInquiry':
-            // For send inquiry button
-            recipientsContainer.style.display = 'block';
-            emailChoice.style.display = 'block';
-            break;
-    }
-}
-
-// New function to handle choice selection in sendInquiry mode
-function handleEmailChoice(choice) {
-    const emailChoice = document.getElementById('email-choice');
-    const emailForm = document.getElementById('email-form');
-    const draftSelectorContainer = document.getElementById('draft-selector-container');
-    const sendPlaybookBtn = document.getElementById('send-playbook-btn');
-    
-    emailChoice.style.display = 'none';
-    emailForm.style.display = 'block';
-    sendPlaybookBtn.style.display = 'inline-block';
-    
-    if (choice === 'new') {
-        draftSelectorContainer.style.display = 'none';
-    } else {
-        draftSelectorContainer.style.display = 'block';
-        loadDraftsIntoSelector();
-    }
-}
 
 function handleSendPlaybookClick() {
     const senderActionContainer = document.getElementById('sender-action-container');
@@ -2054,41 +2402,6 @@ function handleCancelSender() {
     sendPlaybookBtn.style.display = 'inline-block';
 }
 
-async function loadDraftsIntoSelector() {
-    const selector = document.getElementById('existing-draft-selector');
-    selector.innerHTML = '<option selected disabled>Loading drafts...</option>';
-    
-    try {
-        const drafts = await getDrafts();
-        selector.innerHTML = '';
-        
-        if (drafts.length === 0) {
-            selector.innerHTML = '<option disabled>No drafts found</option>';
-            return;
-        }
-        
-        drafts.forEach(draft => {
-            const option = document.createElement('option');
-            option.value = draft.id;
-            option.textContent = draft.subject;
-            selector.appendChild(option);
-        });
-        
-        // Add change event to load selected draft
-        selector.addEventListener('change', function() {
-            const selectedDraft = drafts.find(d => d.id == this.value);
-            if (selectedDraft) {
-                document.getElementById('draft-subject').value = selectedDraft.subject || '';
-                document.getElementById('draft-body').value = selectedDraft.body || '';
-                document.getElementById('email-draft-modal').setAttribute('data-draft-id', selectedDraft.id);
-            }
-        });
-        
-    } catch (error) {
-        console.error('Error loading drafts:', error);
-        selector.innerHTML = '<option disabled>Error loading drafts</option>';
-    }
-}
 
 // ===== /js/functions/draft/renderDrafts.js =====
 async function renderDrafts() {
@@ -2124,7 +2437,6 @@ async function renderDrafts() {
             draftCard.querySelector('.clickable-card').addEventListener('click', () => {
                 // Show email draft modal when draft card is clicked
                 initializeDraftModal();
-                // showEmailDraftModal(draft);
                 showEmailDraftModal('myDrafts', draft);
             });
             
@@ -2154,12 +2466,6 @@ async function renderDrafts() {
         stopLoading(draftsContainer, 'Error loading drafts.');
     }
 }
-
-
-
-
-
-
 
 // ===== /js/functions/draft/reviseDraftHandler.js =====
 async function reviseDraftHandler() {
@@ -2209,15 +2515,14 @@ async function reviseDraftHandler() {
     }
 }
 
-
 // ===== /js/functions/draft/saveDraftHandler.js =====
 async function saveDraftHandler() {
     const modal = document.getElementById('email-draft-modal');
     const draftId = modal.getAttribute('data-draft-id');
     
     const form = document.getElementById('email-draft-form');
-    const subject = form.elements['subject'].value.trim();
-    const body = form.elements['body'].value.trim();
+    const subject = document.getElementById('draft-subject').value.trim();
+    const body = document.getElementById('draft-body').value.trim();
 
     // Validate inputs
     if (!subject) {
@@ -2273,15 +2578,159 @@ async function saveDraftHandler() {
     }
 }
 
+// ===== /js/functions/draft/setupModalForMode.js =====
+// function setupModalForMode(mode, draft = null) {
+//     const emailChoice = document.getElementById('email-choice');
+//     const emailForm = document.getElementById('email-form');
+//     const draftSelectorContainer = document.getElementById('draft-selector-container');
+//     const recipientsContainer = document.getElementById('recipients-container');
+//     const copyDraftBtn = document.getElementById('copy-draft-btn');
+//     const saveDraftBtn = document.getElementById('save-draft-btn');
+//     const sendPlaybookBtn = document.getElementById('send-playbook-btn');
+//     const cancelSenderBtn = document.getElementById('cancel-sender-btn');
+//     const confirmSendBtn = document.getElementById('confirm-send-btn');
+    
+//     // Reset all displays first
+//     emailChoice.style.display = 'none';
+//     emailForm.style.display = 'none';
+//     draftSelectorContainer.style.display = 'none';
+//     recipientsContainer.style.display = 'none';
+//     copyDraftBtn.style.display = 'none';
+//     saveDraftBtn.style.display = 'none';
+//     sendPlaybookBtn.style.display = 'none';
+//     cancelSenderBtn.style.display = 'none';
+//     confirmSendBtn.style.display = 'none';
+    
+//     // Set up based on mode
+//     switch(mode) {
+//         case 'myDrafts':
+//             // For email draft cards
+//             emailForm.style.display = 'block';
+//             copyDraftBtn.style.display = 'inline-block';
+//             saveDraftBtn.style.display = 'inline-block';
+            
+//             // Set form values if draft is provided
+//             if (draft) {
+//                 document.getElementById('draft-subject').value = draft.subject || '';
+//                 document.getElementById('draft-body').value = draft.body || '';
+//                 document.getElementById('email-draft-modal').setAttribute('data-draft-id', draft.id);
+//                 document.getElementById('email-draft-modal-label').textContent = 'Edit Email Draft';
+//             }
+//             break;
+            
+//         case 'viewDrafts':
+//             // For View Email Drafts button
+//             emailForm.style.display = 'block';
+//             draftSelectorContainer.style.display = 'block';
+//             copyDraftBtn.style.display = 'inline-block';
+//             saveDraftBtn.style.display = 'inline-block';
+            
+//             // Load drafts into selector
+//             loadDraftsIntoSelector();
+//             break;
+            
+//         case 'sendInquiry':
+//             // For send inquiry button
+//             recipientsContainer.style.display = 'block';
+//             emailChoice.style.display = 'block';
+//             break;
+//     }
+// }
+
+// Updated setupModalForMode to handle recipients
+function setupModalForMode(mode, draft = null) {
+    const emailChoice = document.getElementById('email-choice');
+    const emailForm = document.getElementById('email-form');
+    const draftSelectorContainer = document.getElementById('draft-selector-container');
+    const recipientsContainer = document.getElementById('recipients-container');
+    const copyDraftBtn = document.getElementById('copy-draft-btn');
+    const saveDraftBtn = document.getElementById('save-draft-btn');
+    const sendPlaybookBtn = document.getElementById('send-playbook-btn');
+    const cancelSenderBtn = document.getElementById('cancel-sender-btn');
+    const confirmSendBtn = document.getElementById('confirm-send-btn');
+    
+    // Reset all displays first
+    emailChoice.style.display = 'none';
+    emailForm.style.display = 'none';
+    draftSelectorContainer.style.display = 'none';
+    recipientsContainer.style.display = 'none';
+    copyDraftBtn.style.display = 'none';
+    saveDraftBtn.style.display = 'none';
+    sendPlaybookBtn.style.display = 'none';
+    cancelSenderBtn.style.display = 'none';
+    confirmSendBtn.style.display = 'none';
+    
+    // Change Confirm and Send to submit button for sendInquiry mode
+    if (mode === 'sendInquiry') {
+        confirmSendBtn.type = 'submit';
+        confirmSendBtn.setAttribute('form', 'email-draft-form');
+    } else {
+        confirmSendBtn.type = 'button';
+        confirmSendBtn.removeAttribute('form');
+    }
+    
+    // Set up based on mode
+    switch(mode) {
+        case 'myDrafts':
+            emailForm.style.display = 'block';
+            copyDraftBtn.style.display = 'inline-block';
+            saveDraftBtn.style.display = 'inline-block';
+            
+            if (draft) {
+                document.getElementById('draft-subject').value = draft.subject || '';
+                document.getElementById('draft-body').value = draft.body || '';
+                document.getElementById('email-draft-modal').setAttribute('data-draft-id', draft.id);
+                document.getElementById('email-draft-modal-label').textContent = 'Edit Email Draft';
+            }
+            break;
+            
+        case 'viewDrafts':
+            emailForm.style.display = 'block';
+            draftSelectorContainer.style.display = 'block';
+            copyDraftBtn.style.display = 'inline-block';
+            saveDraftBtn.style.display = 'inline-block';
+            
+            loadDraftsIntoSelector();
+            break;
+            
+        case 'sendInquiry':
+            recipientsContainer.style.display = 'block';
+            emailChoice.style.display = 'block';
+            loadCakemailSendersIntoSelector();
+            break;
+    }
+}
 
 // ===== /js/functions/draft/showEmailDraftModal.js =====
-function showEmailDraftModal(mode, draft = null) {
+// function showEmailDraftModal(mode, draft = null) {
+//     const modalElement = document.getElementById('email-draft-modal');
+//     const form = document.getElementById('email-draft-form');
+//     const modal = new bootstrap.Modal(modalElement);
+    
+//     // Set up modal based on mode
+//     setupModalForMode(mode, draft);
+    
+//     // Hide AI feedback section when modal opens
+//     document.getElementById('ai-feedback-section').style.display = 'none';
+    
+//     modal.show();
+// }
+
+function showEmailDraftModal(mode, draft = null, recipients = []) {
     const modalElement = document.getElementById('email-draft-modal');
     const form = document.getElementById('email-draft-form');
     const modal = new bootstrap.Modal(modalElement);
     
+    // Initialize recipients
+    currentRecipients = recipients;
+    
     // Set up modal based on mode
     setupModalForMode(mode, draft);
+    
+    // If recipients provided, render them as pills
+    if (recipients.length > 0) {
+        renderRecipientPills();
+    }
     
     // Hide AI feedback section when modal opens
     document.getElementById('ai-feedback-section').style.display = 'none';
@@ -2303,96 +2752,160 @@ function toggleBulkActionsSection() {
     }   
 }
 
-function setupBulkActionsDropdown() {
-    // Bulk status update
-    document.querySelectorAll('.bulk-status-btn').forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            const status = this.getAttribute('data-status');
-            const selectedLeads = getSelectedLeadIds();
-            
-            if (selectedLeads.length === 0) return;
-            
-            if (confirm(`Update status to "${status}" for ${selectedLeads.length} lead(s)?`)) {
-                selectedLeads.forEach(leadId => {
-                    updateLead(leadId, status);
-                });
-                clearSelection();
-            }
-        });
-    });
+async function handleUpdateLead(leadId, newStatus) {
+    const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
+    const originalStatus = allLeads.find(lead => lead.id === leadId)?.status;
 
-    // Bulk send email
-    document.getElementById('send-inquiry-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        const selectedLeads = getSelectedLeadIds();
+    // Optimistic UI update
+    if (statusDropdown) {
+        statusDropdown.value = newStatus;
+    }
+    
+    try {
+        await updateLead(leadId, newStatus);
         
-        if (selectedLeads.length === 0) return;
-        
-        // Add your send email logic here
-        console.log(`Send email to ${selectedLeads.length} leads`);
-        clearSelection();
-    });
-
-    // Bulk remove
-    document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        const selectedLeads = getSelectedLeadIds();
-        
-        if (selectedLeads.length === 0) return;
-        
-        if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
-            selectedLeads.forEach(leadId => {
-                deleteLead(leadId);
-            });
-            clearSelection();
+        // Update local data
+        const leadIndex = allLeads.findIndex(lead => lead.id === leadId);
+        if (leadIndex !== -1) {
+            allLeads[leadIndex].status = newStatus;
         }
-    });
+        
+    } catch (error) {
+        // Revert on error
+        if (statusDropdown && originalStatus) {
+            statusDropdown.value = originalStatus;
+        }
+        alert('Failed to update status. Please try again.');
+    }
 }
 
-function setupBulkStatusUpdate() {
-    const statusButtons = document.querySelectorAll('#bulk-actions-section .bulk-action-btn');
+async function handleDeleteLead(leadId) {
+    if (!confirm('Are you sure you want to remove this lead from the campaign?')) {
+        return;
+    }
     
-    statusButtons.forEach(button => {
-        if (button.id === 'bulk-send-email-btn' || button.id === 'bulk-remove-btn') return;
+    try {
+        await deleteLead(leadId);
         
+        // Update frontend
+        allLeads = allLeads.filter(lead => lead.id !== leadId);
+        filterLeads();
+        
+    } catch (error) {
+        alert('Failed to remove lead. Please try again.');
+    }
+}
+
+function setupBulkActionsDropdown() {
+    const dropdownElement = document.querySelector('#bulk-actions-btn').closest('.dropdown');
+    const dropdownInstance = bootstrap.Dropdown.getInstance(dropdownElement) || 
+                            new bootstrap.Dropdown(dropdownElement);
+
+    // Bulk status update - using the template elements
+    document.querySelectorAll('#bulk-actions-dropdown .mark-status-btn').forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
-            
             const status = this.getAttribute('data-status');
             const selectedLeads = getSelectedLeadIds();
             
             if (selectedLeads.length === 0) return;
             
             if (confirm(`Update status to "${status}" for ${selectedLeads.length} lead(s)?`)) {
+                // Close dropdown FIRST
+                dropdownInstance.hide();
+                
+                // Then process actions
                 selectedLeads.forEach(leadId => {
-                    updateLead(leadId, status);
+                    handleUpdateLead(leadId, status);
                 });
                 
                 clearSelection();
             }
         });
     });
-}
 
-function setupBulkRemove() {
-    document.getElementById('bulk-remove-btn').addEventListener('click', function(e) {
+    // Bulk remove
+    document.querySelector('#bulk-actions-dropdown .remove-listing-btn').addEventListener('click', function(e) {
         e.preventDefault();
         const selectedLeads = getSelectedLeadIds();
         
         if (selectedLeads.length === 0) return;
         
         if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
+            // Close dropdown FIRST
+            dropdownInstance.hide();
+            
+            // Then process actions
             selectedLeads.forEach(leadId => {
-                deleteLead(leadId);
+                handleDeleteLead(leadId);
             });
-
+            
             clearSelection();
         }
     });
+
+    // Bulk send email
+    document.querySelector('#bulk-actions-dropdown .send-inquiry-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const selectedLeads = getSelectedLeadIds();
+        
+        if (selectedLeads.length === 0) return;
+        
+        // Close dropdown FIRST
+        dropdownInstance.hide();
+        
+        // Add your send email logic here
+        console.log(`Send email to ${selectedLeads.length} leads`);
+        handleSendInquiry();
+        
+        // clearSelection();
+    });
 }
 
+function setupRowActions() {
+    // Single lead actions - for template-generated row actions
+    document.getElementById('leads-table-body').addEventListener('click', function(e) {
+        const leadId = e.target.closest('tr')?.getAttribute('data-lead-id');
+        if (!leadId) return;
 
+        // Mark status buttons from template
+        if (e.target.classList.contains('mark-status-btn') || 
+            e.target.closest('.mark-status-btn')) {
+            e.preventDefault();
+            const status = e.target.getAttribute('data-status') || 
+                          e.target.closest('[data-status]').getAttribute('data-status');
+            handleUpdateLead(leadId, status);
+        }
+        
+        // Remove listing buttons from template
+        if (e.target.classList.contains('remove-listing-btn') || 
+            e.target.closest('.remove-listing-btn')) {
+            e.preventDefault();
+            const buttonLeadId = e.target.getAttribute('data-lead-id') || 
+                               e.target.closest('[data-lead-id]').getAttribute('data-lead-id');
+            handleDeleteLead(buttonLeadId);
+        }
+
+        // Send inquiry buttons from template
+        if (e.target.classList.contains('send-inquiry-btn') || 
+            e.target.closest('.send-inquiry-btn')) {
+            e.preventDefault();
+            // Add your send inquiry logic here
+            console.log('Send inquiry for lead:', leadId);
+            // showEmailDraftModal('sendInquiry');
+            handleSendInquiry([leadId]); 
+        }
+    });
+
+    // Status dropdown changes
+    document.getElementById('leads-table-body').addEventListener('change', function(e) {
+        if (e.target.classList.contains('status-dropdown')) {
+            const leadId = e.target.getAttribute('data-lead-id');
+            const newStatus = e.target.value;
+            handleUpdateLead(leadId, newStatus);
+        }
+    });
+}
 
 // ===== /js/functions/lead/checkbox.js =====
 function setupSelectAllCheckbox() {
@@ -2440,38 +2953,9 @@ function setupEventListeners() {
 
     setupSelectAllCheckbox();
     setupIndividualCheckboxes();
-    setupBulkActionsDropdown();
-    
-    // Individual mark status buttons
-    document.getElementById('leads-table-body').addEventListener('click', function(e) {
-        if (e.target.classList.contains('mark-status-btn')) {
-            e.preventDefault();
-            const leadId = e.target.closest('tr').getAttribute('data-lead-id');
-            const newStatus = e.target.getAttribute('data-status');
-            updateLead(leadId, newStatus);
-        }
-    });
-    
-    // Existing event listeners for status dropdown and remove buttons
-    document.getElementById('leads-table-body').addEventListener('change', function(e) {
-        if (e.target.classList.contains('status-dropdown')) {
-            const leadId = e.target.getAttribute('data-lead-id');
-            const newStatus = e.target.value;
-            updateLead(leadId, newStatus);
-        }
-    });
-   
-    document.getElementById('leads-table-body').addEventListener('click', function(e) {
-        if (e.target.classList.contains('remove-listing-btn') || 
-            e.target.closest('.remove-listing-btn')) {
-            e.preventDefault();
-            const leadId = e.target.getAttribute('data-lead-id') || 
-                           e.target.closest('[data-lead-id]').getAttribute('data-lead-id');
-            deleteLead(leadId);
-        }
-    });
+    setupBulkActionsDropdown(); // This now uses the template-based dropdown
+    setupRowActions(); // Handles row-level actions
 }
-
 
 // ===== /js/functions/lead/filterLeads.js =====
 function debounce(func, wait) {
@@ -2592,6 +3076,32 @@ function formatSF(lead) {
     }
 }
 
+// ===== /js/functions/lead/initializeBulkActionsDropdown.js =====
+function initializeBulkActionsDropdown() {
+    const bulkActionsDropdown = document.getElementById('bulk-actions-dropdown');
+    const actionsTemplate = document.getElementById('actions-dropdown-template');
+    const actionsClone = actionsTemplate.content.cloneNode(true);
+    
+    // Add bulk-specific classes to distinguish from row actions
+    const dropdownMenu = actionsClone.querySelector('.dropdown-menu');
+    dropdownMenu.classList.add('bulk-actions-menu');
+    
+    // Update button texts for bulk context
+    const markStatusButtons = actionsClone.querySelectorAll('.mark-status-btn');
+    markStatusButtons.forEach(btn => {
+        const originalText = btn.textContent;
+        btn.textContent = originalText.replace('Mark as', 'Mark selected as');
+    });
+    
+    const removeButton = actionsClone.querySelector('.remove-listing-btn');
+    removeButton.textContent = ' Delete selected';
+    
+    const sendInquiryButton = actionsClone.querySelector('.send-inquiry-btn');
+    sendInquiryButton.textContent = ' Send inquiry to selected';
+    
+    bulkActionsDropdown.appendChild(actionsClone);
+}
+
 // ===== /js/functions/lead/renderLeads.js =====
 let allLeads = [];
 
@@ -2602,8 +3112,10 @@ async function renderLeads(campaign) {
 
     showLoading(tableBody, 'Loading leads...');
     noLeadsMessage.style.display = 'none';
-    showView(`leadsTable`);
 
+    showView(`leadsTable`);
+    initializeBulkActionsDropdown();
+    
     try {
         
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
@@ -2626,7 +3138,8 @@ async function renderLeads(campaign) {
 function renderLeadsFromArray(leads) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
-    const template = document.getElementById('lead-row-template');
+    const rowTemplate = document.getElementById('lead-row-template');
+    const actionsTemplate = document.getElementById('actions-dropdown-template');
 
     tableBody.innerHTML = '';
 
@@ -2638,7 +3151,7 @@ function renderLeadsFromArray(leads) {
     noLeadsMessage.style.display = 'none';
 
     leads.forEach(lead => {
-        const clone = template.content.cloneNode(true);
+        const clone = rowTemplate.content.cloneNode(true);
         const row = clone.querySelector('tr');
 
         row.setAttribute('data-lead-id', lead.id);
@@ -2701,7 +3214,7 @@ function renderLeadsFromArray(leads) {
         const statusCell = clone.querySelector('.row-status');        
         statusCell.innerHTML = `
             <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
-                <option value="Inquired" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
                 <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
                 <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
                 <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
@@ -2709,6 +3222,7 @@ function renderLeadsFromArray(leads) {
             </select>
         `;
 
+        // Use the actions template instead of hardcoded HTML
         const actionsCell = clone.querySelector('.row-actions');
         actionsCell.innerHTML = `
             <div class="dropdown">
@@ -2716,63 +3230,18 @@ function renderLeadsFromArray(leads) {
                         data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-three-dots-vertical"></i>
                 </button>
-                <ul class="dropdown-menu">
-                    
-                    <li>
-                        <a class="dropdown-item view-listing-btn" 
-                           href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
-                           target="_blank">
-                            <i class="bi bi-eye me-1"></i> View Listing
-                        </a>
-                    </li>
-                    
-                    <li><a class="dropdown-item edit-listing-btn" href="#">
-                        <i class="bi bi-pencil me-1"></i> Edit
-                    </a></li>
-                    
-                    <li><hr class="dropdown-divider"></li>
-  
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">Mark as Inquired</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Interested">Mark asInterested</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">Mark as Not a fit</a></li>
-                    <li><a class="dropdown-item mark-status-btn" href="#" data-status="Archived">Mark as Archived</a></li>
-           
-                    <li><hr class="dropdown-divider"></li>
-                    
-                    <li>
-                        <a class="dropdown-item text-danger remove-listing-btn" href="#" 
-                           data-lead-id="${lead.id}">
-                            <i class="bi bi-trash me-1"></i> Delete
-                        </a>
-                    
-                        </li>
-                </ul>
             </div>
         `;
+        const dropdownContainer = actionsCell.querySelector('.dropdown');
+        const actionsClone = actionsTemplate.content.cloneNode(true);
+        const deleteBtn = actionsClone.querySelector('.remove-listing-btn');
+        
+        deleteBtn.setAttribute('data-lead-id', lead.id);
+        
+        dropdownContainer.appendChild(actionsClone);
 
         tableBody.appendChild(clone);
     });
-
-
-    // if (!document.querySelector('#dropdown-submenu-style')) {
-    //     const style = document.createElement('style');
-    //     style.id = 'dropdown-submenu-style';
-    //     style.textContent = `
-    //         .dropdown-submenu {
-    //             position: relative;
-    //         }
-    //         .dropdown-submenu .dropdown-menu {
-    //             top: 0;
-    //             left: 100%;
-    //             margin-top: -1px;
-    //             margin-left: -1px;
-    //         }
-    //         .dropdown-submenu:hover .dropdown-menu {
-    //             display: block;
-    //         }
-    //     `;
-    //     document.head.appendChild(style);
-    // }
 
     const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.map(function (tooltipTriggerEl) {

@@ -115,9 +115,9 @@ function setupBulkActionsDropdown() {
         
         // Add your send email logic here
         console.log(`Send email to ${selectedLeads.length} leads`);
-        showEmailDraftModal('sendInquiry');
+        handleSendInquiry();
         
-        clearSelection();
+        // clearSelection();
     });
 }
 
@@ -151,7 +151,8 @@ function setupRowActions() {
             e.preventDefault();
             // Add your send inquiry logic here
             console.log('Send inquiry for lead:', leadId);
-            showEmailDraftModal('sendInquiry');
+            // showEmailDraftModal('sendInquiry');
+            handleSendInquiry([leadId]); 
         }
     });
 

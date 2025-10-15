@@ -3,31 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>
-         Facility Real Estate Scout Agent
+        Facililty Real Estate Scout
     </title>
 
-    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- style -->
     <link type="text/css"rel="stylesheet" href="/styles/main.css">
+
+    <style>
+        /* {{STYLES}} */
+    </style>
 </head>
 
 <body>
 
-    <!-- Hidden Inputs -->
-    <!-- 
-    <input type="hidden" id="site_id" value="{{ request.site.pk }}"/>
-    <input type="hidden" id="site_name" value="{{ request.site.name }}"/>
-    <input type="hidden" id="league_id" value="{{ request.site.league.pk }}"/>
-    <input type="hidden" id="user_id" value="{{ request.user.pk }}"/>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <!-- Brand/Logo with Title -->
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand" href="/">
+                    <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
+                         alt="TeammateAI" 
+                         height="40">
+                </a>
+                <h4 class="mb-0 ms-3 text-primary-dark fw-bold">
+                    AI Outreach Workspace
+                </h4>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="navbar-toggler" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav nav-tabs ms-auto" role="tablist">
+                    
+                    <!-- NEW: Outreach Agents Dropdown -->
+                    <li class="nav-item dropdown">
+                        
+                        <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Agents
+                        </a>
 
-    <script>
-      var site_name = document.getElementById("site_name").value;
-      console.log(site_name);
-    </script> 
-    -->
+                        <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
+                            <!-- Links will be added here later -->
+                        </ul>
+                    </li>
+                    
+                    <!-- Create Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" href="#" onclick="showView('dashboard')">
+                            Create
+                        </a>
+                    </li>
+                    
+                    <!-- Leads Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" href="#" onclick="showView('campaignList')">
+                            Leads
+                        </a>
+                    </li>
+                                    
+                    <!-- My Email Drafts Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" href="#" onclick="showView('draftsList')">
+                            Campaigns
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
 
     <input 
         type="hidden" 
@@ -37,143 +104,12 @@
 
     <main class="container-fluid py-4 px-4">
 
-        <!-- Unified Navigation Bar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-            <div class="container">
-                <!-- Brand/Logo with Title -->
-                <div class="d-flex align-items-center">
-                    <a class="navbar-brand" href="#">
-                        <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
-                            alt="TeammateAI" 
-                            height="40">
-                    </a>
-                    <h4 class="mb-0 ms-3 text-primary-dark fw-bold">AI Outreach Workspace</h4>
-                </div>
-                
-                <!-- Mobile Menu Toggle -->
-                <button class="navbar-toggler" 
-                        type="button" 
-                        data-bs-toggle="collapse" 
-                        data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                
-                <!-- Navigation Links -->
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="nav nav-tabs ms-auto" role="tablist">
-                        
-                        <!-- NEW: Outreach Agents Dropdown -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Agents
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
-                                <!-- Links will be added here later -->
-                                <li><a class="dropdown-item" href="#" target="_top">Sponsorship Outreach Agent</a></li>
-                                <li><a class="dropdown-item" href="#" target="_top">Auction donation Agent</a></li>
-                            </ul>
-                        </li>
-                        
-                        <!-- Generate Sponsorships Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link active" 
-                            id="generate-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#formTabContent" 
-                            aria-selected="true" 
-                            role="tab">
-                                Create
-                            </a>
-                        </li>
-                        
-                        <!-- Lead List Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" 
-                            id="leadlist-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#leadListTabContent" 
-                            aria-selected="false"
-                            role="tab">
-                                Leads
-                            </a>
-                        </li>
-                        
-                        <!-- Sponsor Campaigns Tab -->
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" 
-                            id="draft-tab" 
-                            data-bs-toggle="tab" 
-                            data-bs-target="#draftTabContent" 
-                            aria-selected="false"
-                            role="tab">
-                                Campaigns
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Main Content -->
-        <div class="container mt-3">
-            <!-- Tab Content -->
-            <div class="tab-content">
-                <!-- Generate Sponsorships Tab Content -->
-                <div class="tab-pane fade show active" id="formTabContent" role="tabpanel" aria-labelledby="generate-tab" style="text-align: center;">
-                    <h3>Generate Sponsors Content</h3>
-                    <p>This is the content for the Generate Sponsors tab.</p>
-                </div>
-                
-                <!-- Lead List Tab Content -->
-                <div class="tab-pane fade" id="leadListTabContent" role="tabpanel" aria-labelledby="leadlist-tab" style="text-align: center;">
-                    <h3>Lead List Content</h3>
-                    <p>This is the content for the Lead List tab.</p>
-                </div>
-                
-                <!-- Sponsor Campaigns Tab Content -->
-                <div class="tab-pane fade" id="draftTabContent" role="tabpanel" aria-labelledby="draft-tab" style="text-align: center;">
-                    <h3>Sponsor Campaigns Content</h3>
-                    <p>This is the content for the Sponsor Campaigns tab.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- View: Navbar -->
-        <header class="d-flex flex-column flex-md-row justify-content-md-between align-items-center mx-4 mb-4 pb-3 border-bottom">
-            <a href="/" 
-                id="home-link" 
-           
-                class="mb-3 mb-md-0"
-            >
-                <img 
-                    class="my-2"
-                    src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
-                    alt="TeammateAI" 
-                    height="40"
-                >
-            </a>       
-            <div class="my-2 d-flex flex-wrap justify-content-center gap-2">
-                <button 
-                    class="btn btn-outline-secondary" 
-                    id="my-campaigns-btn">
-                   
-                    <i class="bi bi-card-list"></i> 
-                    My Campaigns
-                </button>
-                <button class="btn btn-outline-secondary" 
-                    id="my-drafts-btn">
-                    <i class="bi bi-envelope"></i> 
-                    My Email Drafts
-                </button>
-            </div>
-        </header>
-
-        <!-- View: My Campaigns View -->
+        <!-- View: Leads / My Campaigns View -->
         <div id="campaigns-view" class="view">
             <div class="page-container pt-2" style="max-width: 900px;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="mb-0">
-                        My Campaigns
+                        Leads
                     </h2>
                     <button 
                         class="btn btn-secondary" 
@@ -203,12 +139,12 @@
             </div>
         </template>
 
-        <!-- View: My Email Drafts View -->
+        <!-- View: Campaigns / My Email Drafts View -->
         <div id="drafts-view" class="view">
             <div class="page-container pt-2" style="max-width: 900px;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="mb-0">
-                        My Email Drafts
+                        Campaigns
                     </h2>
                     <button 
                         class="btn btn-secondary" 
@@ -220,6 +156,7 @@
                 <div id="drafts-list"></div>
             </div>
         </div>
+
         <!-- Template: Email Draft card -->
         <template id="draft-card-template">
             <div class="card clickable-card mb-3">
@@ -307,7 +244,7 @@
                                         class="d-flex flex-wrap gap-1 border p-2 rounded mb-2"
                                         style="min-height: 40px">
                                     </div>
-                                    
+                                    <input type="hidden" id="recipients-data" name="recipients">
                                     <!-- add another recipient-->
                                     <div class="input-group">
                                         <input
@@ -452,7 +389,7 @@
         <div id="dashboard-view" class="view active">
              <div class="page-container text-center pt-2">
 
-                <h1>
+                <h1 class="page-title">
                     Facility Real Estate Scout Agent
                 </h1>
 
@@ -469,7 +406,7 @@
                         >
                             <div class="card-body">
                                 <i class="bi bi-plus-square-dotted"></i>
-                                <h4 class="card-title my-2">
+                                <h4 class="h4 mb-3">
                                     Create New Campaign
                                 </h4>
                                 <p>
@@ -486,7 +423,7 @@
                         >
                             <div class="card-body">
                                 <i class="bi bi-arrow-repeat"></i>
-                                <h4 class="card-title my-2">
+                                <h4 class="h4 mb-3">
                                     Use Existing Campaign
                                 </h4>
                                 <p>
@@ -810,7 +747,7 @@
                         <table class="table table-hover align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th class="px-3" style="width: 1%;"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
+                                    <th class="px-3"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
                                     <th style="min-width: 50px;">Term</th>
                                     <th style="min-width: 100px;">Address</th>
                                     <th style="min-width: 40px;">SF</th>
@@ -891,8 +828,13 @@
                 </li>
             </ul>
         </template>
-        
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- scripts -->
+    <script src='js/functions/domContentLoaded.js' type='text/javascript'></script>
+    <script src='js/functions/viewManagement.js' type='text/javascript'></script>
 
     <script src='/js/2dom.js' type='text/javascript'></script>
     <script src='/js/loadingState.js' type='text/javascript'></script>
@@ -904,11 +846,12 @@
     <script src='js/api/campaign/getCampaigns.js' type='text/javascript'></script>
     <script src='js/api/campaign/deleteCampaign.js' type='text/javascript'></script>
 
-    <script src='js/api/draft/getDrafts.js' type='text/javascript'></script>
-    <script src='js/api/draft/updateDraft.js' type='text/javascript'></script>
-    <script src='js/api/draft/reviseDraftWithAI.js' type='text/javascript'></script>
     <script src='js/api/draft/deleteDraft.js' type='text/javascript'></script>
-    
+    <script src='js/api/draft/getCakemailSenders.js' type='text/javascript'></script>
+    <script src='js/api/draft/getDrafts.js' type='text/javascript'></script>
+    <script src='js/api/draft/reviseDraftWithAI.js' type='text/javascript'></script>
+    <script src='js/api/draft/updateDraft.js' type='text/javascript'></script>
+
     <script src='js/api/lead/getLeads.js' type='text/javascript'></script>
     <script src='js/api/lead/updateLead.js' type='text/javascript'></script>
     <script src='js/api/lead/deleteLead.js' type='text/javascript'></script>
@@ -918,12 +861,12 @@
     <script src='/js/functions/campaign/dashboardChoices.js' type='text/javascript'></script>
     <script src='/js/functions/campaign/formAutofill.js' type='text/javascript'></script>
     <script src='/js/functions/campaign/genLeadsBtn.js' type='text/javascript'></script>
-    <script src='/js/functions/campaign/myCampaignsBtn.js' type='text/javascript'></script>
     <script src='/js/functions/campaign/renderCampaigns.js' type='text/javascript'></script>
 
     <!-- draft functions -->
-     <script src='/js/functions/draft/handleEmailChoice.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/handleEmailChoice.js' type='text/javascript'></script>
     <script src='/js/functions/draft/initializeDraftModal.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/loadCakemailSendersIntoSelector.js' type='text/javascript'></script>
     <script src='/js/functions/draft/loadDraftsIntoSelector.js' type='text/javascript'></script>
     <script src='/js/functions/draft/myEmailDraftsBtn.js' type='text/javascript'></script>
     <script src='/js/functions/draft/renderDrafts.js' type='text/javascript'></script>

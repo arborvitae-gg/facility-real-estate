@@ -37,6 +37,7 @@ body {
     margin: 0;
 }
 
+
 .navbar {
     background-color: var(--white) !important;
     border-bottom: 1px solid var(--border-color);
@@ -94,6 +95,13 @@ body {
     { opacity: 1; 
         transform: translateY(0); 
     } 
+}
+
+.page-title {
+color: var(--primary-dark);
+font-size: 28px;
+font-weight: 700;
+text-align: center;
 }
 
 .view { 

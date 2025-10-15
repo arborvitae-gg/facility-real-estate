@@ -11,7 +11,6 @@ function initializeDraftModal() {
     
     // Save draft button
     document.getElementById('save-draft-btn').addEventListener('click', async function() {
-        // e.preventDefault();
         await saveDraftHandler();
     });
     
@@ -60,8 +59,30 @@ function initializeDraftModal() {
         handleCancelSender();
     });
     
-    // Confirm send button
-    document.getElementById('confirm-send-btn').addEventListener('click', function() {
-        console.log('Confirm and Send button clicked');
+    // Add recipient button
+    document.getElementById('add-recipient-btn').addEventListener('click', function() {
+        addRecipientFromInput();
+    });
+    
+    // Enter key in recipient input
+    document.getElementById('recipient-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addRecipientFromInput();
+        }
+    });
+    
+    // Remove recipient pills
+    document.getElementById('recipient-pills-container').addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn-close')) {
+            const index = parseInt(e.target.getAttribute('data-email-index'));
+            removeRecipient(index);
+        }
+    });
+    
+    // Form submission handler
+    draftForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        handleEmailSubmission(this);
     });
 }

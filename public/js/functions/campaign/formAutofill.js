@@ -9,7 +9,7 @@ async function populateCampaignSelector() {
         
         // Add default option
         const defaultOption = document.createElement('option');
-        defaultOption.textContent = 'Select a campaign';
+        defaultOption.textContent = '-- Select a campaign --';
         defaultOption.selected = true;
         defaultOption.disabled = true;
         selector.appendChild(defaultOption);

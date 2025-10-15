@@ -6,6 +6,14 @@ async function loadDraftsIntoSelector() {
         const drafts = await getDrafts();
         selector.innerHTML = '';
         
+        // Add default unselectable option
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = '-- Select a draft --';
+        defaultOption.selected = true;
+        defaultOption.disabled = true;
+        selector.appendChild(defaultOption);
+        
         if (drafts.length === 0) {
             selector.innerHTML = '<option disabled>No drafts found</option>';
             return;
@@ -20,6 +28,8 @@ async function loadDraftsIntoSelector() {
         
         // Add change event to load selected draft
         selector.addEventListener('change', function() {
+            if (this.value === '') return; // Skip if default option
+            
             const selectedDraft = drafts.find(d => d.id == this.value);
             if (selectedDraft) {
                 document.getElementById('draft-subject').value = selectedDraft.subject || '';
