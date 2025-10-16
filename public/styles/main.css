@@ -118,6 +118,13 @@ text-align: center;
     margin: 0 auto; 
     padding: 2rem 1rem; 
 }
+
+.leads-container { 
+    max-width: 1800px; 
+    margin: 0 auto; 
+    padding: 2rem 1rem; 
+}
+
 #results-view .page-container { 
     max-width: 1600px; 
 }

@@ -27,7 +27,7 @@ function showView(viewName) {
             }
         }
         
-        // Safely update active tab
+        // Update active tab visually and for accessibility
         updateActiveTab(viewName);
         
     } catch (error) {
@@ -40,19 +40,16 @@ function showView(viewName) {
 }
 
 function updateActiveTab(activeView) {
-    // Remove active class from all tabs
-    // document.querySelectorAll('.nav-link').forEach(tab => {
-    //     tab.classList.remove('active');
-    // });
-    
-    const allTabs = document.querySelectorAll('.nav-link');
-    if (allTabs.length > 0) {
-        allTabs.forEach(tab => {
-            tab.classList.remove('active');
+    // Remove active class and aria-selected from all nav links
+    const allNavLinks = document.querySelectorAll('.nav-link');
+    if (allNavLinks.length > 0) {
+        allNavLinks.forEach(link => {
+            link.classList.remove('active');
+            link.setAttribute('aria-selected', 'false');
         });
     }
 
-    // Map views to tabs
+    // Map views to tab IDs
     const viewToTabMap = {
         'dashboard': 'generate-tab',
         'campaignGenerator': 'generate-tab', 
@@ -61,17 +58,13 @@ function updateActiveTab(activeView) {
         'leadsTable': 'leadlist-tab'
     };
     
-    // const activeTabId = viewToTabMap[activeView];
-    // if (activeTabId) {
-    //     document.getElementById(activeTabId).classList.add('active');
-    // }
     const activeTabId = viewToTabMap[activeView];
     if (activeTabId) {
         const activeTabElement = document.getElementById(activeTabId);
         if (activeTabElement) {
             activeTabElement.classList.add('active');
+            activeTabElement.setAttribute('aria-selected', 'true');
         }
-        // If tab doesn't exist, silently continue - this is normal during transition
     }
 }
 

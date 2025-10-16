@@ -35,13 +35,13 @@
         <div class="container">
             <!-- Brand/Logo with Title -->
             <div class="d-flex align-items-center">
-                <a class="navbar-brand" href="/">
+                <a class="navbar-brand" href="https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout">
                     <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
                          alt="TeammateAI" 
                          height="40">
                 </a>
                 <h4 class="mb-0 ms-3 text-primary-dark fw-bold">
-                    AI Outreach Workspace
+                    Lead Gen Agents
                 </h4>
             </div>
             
@@ -59,11 +59,9 @@
                     
                     <!-- NEW: Outreach Agents Dropdown -->
                     <li class="nav-item dropdown">
-                        
                         <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Agents
                         </a>
-
                         <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
                             <!-- Links will be added here later -->
                         </ul>
@@ -71,27 +69,25 @@
                     
                     <!-- Create Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" href="#" onclick="showView('dashboard')">
+                        <a class="nav-link active" id="generate-tab" href="#" aria-selected="true" onclick="showView('dashboard'); return false;">
                             Create
                         </a>
                     </li>
                     
                     <!-- Leads Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link" href="#" onclick="showView('campaignList')">
+                        <a class="nav-link" id="leadlist-tab" href="#" aria-selected="false" onclick="showView('campaignList'); return false;">
                             Leads
                         </a>
                     </li>
                                     
                     <!-- My Email Drafts Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link" href="#" onclick="showView('draftsList')">
+                        <a class="nav-link" id="draft-tab" href="#" aria-selected="false" onclick="showView('draftsList'); return false;">
                             Campaigns
                         </a>
                     </li>
-
                 </ul>
-
             </div>
         </div>
     </nav>
@@ -405,7 +401,7 @@
                             class="card dashboard-choice-card"
                         >
                             <div class="card-body">
-                                <i class="bi bi-plus-square-dotted"></i>
+                                <i class="bi bi-plus-square-dotted mb-3"></i>
                                 <h4 class="h4 mb-3">
                                     Create New Campaign
                                 </h4>
@@ -422,7 +418,7 @@
                             class="card dashboard-choice-card"
                         >
                             <div class="card-body">
-                                <i class="bi bi-arrow-repeat"></i>
+                                <i class="bi bi-arrow-repeat mb-3"></i>
                                 <h4 class="h4 mb-3">
                                     Use Existing Campaign
                                 </h4>
@@ -690,7 +686,8 @@
 
         <!-- View: Leads Table -->
         <div id="leads-table-view" class="view">
-            <div class="page-container pt-2">
+            <div class="leads-container pt-2">
+                
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <h3 class="mb-0" id="results-title-text">Generated Leads</h3>
@@ -753,7 +750,6 @@
                                     <th style="min-width: 40px;">SF</th>
                                     <th style="min-width: 40px;">Ceiling</th>
                                     <th style="min-width: 100px;">Rent/Price</th>           
-                                    <th style="min-width: 100px;">Broker</th>
                                     <th style="min-width: 100px;">Email</th>
                                     <th style="min-width: 80px;">Phone</th>
                                     <th style="min-width: 100px;">Date Found</th>
@@ -879,7 +875,6 @@
     <!-- lead functions -->
     <script src='/js/functions/lead/bulkActions.js' type='text/javascript'></script>
     <script src='/js/functions/lead/checkbox.js' type='text/javascript'></script>
-    <script src='/js/functions/lead/eventListeners.js' type='text/javascript'></script>
     <script src='/js/functions/lead/filterLeads.js' type='text/javascript'></script>
     <script src='/js/functions/lead/formatLeads.js' type='text/javascript'></script>
     <script src='/js/functions/lead/initializeBulkActionsDropdown.js' type='text/javascript'></script>

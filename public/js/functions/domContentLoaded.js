@@ -8,10 +8,10 @@ document.addEventListener('DOMContentLoaded', function() {
         ,
 
         'Sponsorship Outreach Agent': 
-        'https://marchsl-qa.herokuapp.com/control_panel/ai/ai_agent_settings'
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified'
         ,
 
-        'Auction Donation Agent (Unified Navigation Tab Version)': 
+        'Auction Donation Agent': 
         'https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation-unified-tab'
         ,
 

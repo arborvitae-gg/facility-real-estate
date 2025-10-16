@@ -144,6 +144,13 @@ text-align: center;
     margin: 0 auto; 
     padding: 2rem 1rem; 
 }
+
+.leads-container { 
+    max-width: 1800px; 
+    margin: 0 auto; 
+    padding: 2rem 1rem; 
+}
+
 #results-view .page-container { 
     max-width: 1600px; 
 }
@@ -429,13 +436,13 @@ text-align: center;
         <div class="container">
             <!-- Brand/Logo with Title -->
             <div class="d-flex align-items-center">
-                <a class="navbar-brand" href="/">
+                <a class="navbar-brand" href="https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout">
                     <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
                          alt="TeammateAI" 
                          height="40">
                 </a>
                 <h4 class="mb-0 ms-3 text-primary-dark fw-bold">
-                    AI Outreach Workspace
+                    Lead Gen Agents
                 </h4>
             </div>
             
@@ -453,11 +460,9 @@ text-align: center;
                     
                     <!-- NEW: Outreach Agents Dropdown -->
                     <li class="nav-item dropdown">
-                        
                         <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Agents
                         </a>
-
                         <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
                             <!-- Links will be added here later -->
                         </ul>
@@ -465,27 +470,25 @@ text-align: center;
                     
                     <!-- Create Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" href="#" onclick="showView('dashboard')">
+                        <a class="nav-link active" id="generate-tab" href="#" aria-selected="true" onclick="showView('dashboard'); return false;">
                             Create
                         </a>
                     </li>
                     
                     <!-- Leads Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link" href="#" onclick="showView('campaignList')">
+                        <a class="nav-link" id="leadlist-tab" href="#" aria-selected="false" onclick="showView('campaignList'); return false;">
                             Leads
                         </a>
                     </li>
                                     
                     <!-- My Email Drafts Tab -->
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link" href="#" onclick="showView('draftsList')">
+                        <a class="nav-link" id="draft-tab" href="#" aria-selected="false" onclick="showView('draftsList'); return false;">
                             Campaigns
                         </a>
                     </li>
-
                 </ul>
-
             </div>
         </div>
     </nav>
@@ -803,7 +806,7 @@ text-align: center;
                                 <h4 class="h4 mb-3">
                                     Create New Campaign
                                 </h4>
-                                <p class="text-muted mb-0">
+                                <p>
                                     Start from scratch with a new campaign.
                                 </p>
                             </div>
@@ -820,7 +823,7 @@ text-align: center;
                                 <h4 class="h4 mb-3">
                                     Use Existing Campaign
                                 </h4>
-                                <p class="text-muted mb-0">
+                                <p>
                                     Generate fresh leads for one of your previously created campaigns.
                                 </p>
                             </div>
@@ -1084,7 +1087,8 @@ text-align: center;
 
         <!-- View: Leads Table -->
         <div id="leads-table-view" class="view">
-            <div class="page-container pt-2">
+            <div class="leads-container pt-2">
+                
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <h3 class="mb-0" id="results-title-text">Generated Leads</h3>
@@ -1147,7 +1151,6 @@ text-align: center;
                                     <th style="min-width: 40px;">SF</th>
                                     <th style="min-width: 40px;">Ceiling</th>
                                     <th style="min-width: 100px;">Rent/Price</th>           
-                                    <th style="min-width: 100px;">Broker</th>
                                     <th style="min-width: 100px;">Email</th>
                                     <th style="min-width: 80px;">Phone</th>
                                     <th style="min-width: 100px;">Date Found</th>
@@ -1277,7 +1280,6 @@ text-align: center;
     
     
     
-    
 
 <script>
 // ===== js/functions/domContentLoaded.js =====
@@ -1291,10 +1293,10 @@ document.addEventListener('DOMContentLoaded', function() {
         ,
 
         'Sponsorship Outreach Agent': 
-        'https://marchsl-qa.herokuapp.com/control_panel/ai/ai_agent_settings'
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified'
         ,
 
-        'Auction Donation Agent (Unified Navigation Tab Version)': 
+        'Auction Donation Agent': 
         'https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation-unified-tab'
         ,
 
@@ -1347,32 +1349,49 @@ const views = {
 };
 
 function showView(viewName) {
-    // Hide all views
-    Object.values(views).forEach(view => view.classList.remove('active'));
-    
-    // Show the requested view
-    if (views[viewName]) {
-        views[viewName].classList.add('active');
+    try {
+        // Hide all views
+        Object.values(views).forEach(view => {
+            if (view && view.classList) {
+                view.classList.remove('active');
+            }
+        });
         
-        if (viewName === 'campaignList') {
-            renderCampaigns();
+        // Show the requested view
+        if (views[viewName] && views[viewName].classList) {
+            views[viewName].classList.add('active');
+
+            if (viewName === 'campaignList') {
+                renderCampaigns();
+            }
+            else if (viewName === 'draftsList') {
+                renderDrafts();
+            }
         }
-        else if (viewName === 'draftsList') {
-            renderDrafts();
+        
+        // Update active tab visually and for accessibility
+        updateActiveTab(viewName);
+        
+    } catch (error) {
+        console.error('Error in showView:', error);
+        // Fallback: at least try to show the main view
+        if (views.dashboard && views.dashboard.classList) {
+            views.dashboard.classList.add('active');
         }
     }
-    
-    // Update active tab state
-    updateActiveTab(viewName);
 }
 
 function updateActiveTab(activeView) {
-    // Remove active class from all tabs
-    document.querySelectorAll('.nav-link').forEach(tab => {
-        tab.classList.remove('active');
-    });
-    
-    // Map views to tabs
+    // Remove active class and aria-selected from all nav links
+    const allNavLinks = document.querySelectorAll('.nav-link');
+    if (allNavLinks.length > 0) {
+        allNavLinks.forEach(link => {
+            link.classList.remove('active');
+            link.setAttribute('aria-selected', 'false');
+        });
+    }
+
+    // Map views to tab IDs
     const viewToTabMap = {
         'dashboard': 'generate-tab',
         'campaignGenerator': 'generate-tab', 
@@ -1383,7 +1402,11 @@ function updateActiveTab(activeView) {
     
     const activeTabId = viewToTabMap[activeView];
     if (activeTabId) {
-        document.getElementById(activeTabId).classList.add('active');
+        const activeTabElement = document.getElementById(activeTabId);
+        if (activeTabElement) {
+            activeTabElement.classList.add('active');
+            activeTabElement.setAttribute('aria-selected', 'true');
+        }
     }
 }
 
@@ -1458,6 +1481,8 @@ function showConfirmationModal(message) {
 
 // ===== /js/loadingState.js =====
 function showLoading(container, message = 'Loading...') {
+    if (!container) return;
+
     container.innerHTML = `
         <td colspan="12" class="text-center py-4">
             <div class="d-flex justify-content-center align-items-center">
@@ -1471,13 +1496,20 @@ function showLoading(container, message = 'Loading...') {
 }
 
 function stopLoading(container, message = 'Error loading') {
-    container.innerHTML = `
-        <td colspan="12" class="text-center py-4">
-            <div class="d-flex justify-content-center align-items-center">
-                ${message}
-            </div>
-        </td>
-    `;
+    if (!container) return;
+
+    if (message) {
+        container.innerHTML = `
+            <td colspan="12" class="text-center py-4">
+                <div class="d-flex justify-content-center align-items-center">
+                    ${message}
+                </div>
+            </td>
+        `;
+    } else {
+        container.innerHTML = '';
+    }
+    
 }
 
 // ===== js/api/endpoints.js =====
@@ -2743,18 +2775,20 @@ function toggleBulkActionsSection() {
     const selectedCount = document.querySelectorAll('.lead-checkbox:checked').length;
     const bulkActionsButton = document.getElementById('bulk-actions-btn');
 
-    if (selectedCount > 0) {
-        bulkActionsButton.disabled = false;
-        bulkActionsButton.textContent = `${selectedCount} selected`;
-    } else {
-        bulkActionsButton.disabled = true;
-        bulkActionsButton.textContent = 'Bulk Actions';
-    }   
+    if (bulkActionsButton) {
+        if (selectedCount > 0) {
+            bulkActionsButton.disabled = false;
+            bulkActionsButton.textContent = `${selectedCount} selected`;
+        } else {
+            bulkActionsButton.disabled = true;
+            bulkActionsButton.textContent = 'Bulk Actions';
+        }
+    }
 }
 
-async function handleUpdateLead(leadId, newStatus) {
+async function handleUpdateLead(leadId, newStatus, currentLeads = []) {
     const statusDropdown = document.querySelector(`.status-dropdown[data-lead-id="${leadId}"]`);
-    const originalStatus = allLeads.find(lead => lead.id === leadId)?.status;
+    const originalStatus = currentLeads.find(lead => lead.id === leadId)?.status;
 
     // Optimistic UI update
     if (statusDropdown) {
@@ -2764,10 +2798,10 @@ async function handleUpdateLead(leadId, newStatus) {
     try {
         await updateLead(leadId, newStatus);
         
-        // Update local data
-        const leadIndex = allLeads.findIndex(lead => lead.id === leadId);
+        // Update local data if provided
+        const leadIndex = currentLeads.findIndex(lead => lead.id === leadId);
         if (leadIndex !== -1) {
-            allLeads[leadIndex].status = newStatus;
+            currentLeads[leadIndex].status = newStatus;
         }
         
     } catch (error) {
@@ -2779,7 +2813,7 @@ async function handleUpdateLead(leadId, newStatus) {
     }
 }
 
-async function handleDeleteLead(leadId) {
+async function handleDeleteLead(leadId, currentLeads = []) {
     if (!confirm('Are you sure you want to remove this lead from the campaign?')) {
         return;
     }
@@ -2787,21 +2821,29 @@ async function handleDeleteLead(leadId) {
     try {
         await deleteLead(leadId);
         
-        // Update frontend
-        allLeads = allLeads.filter(lead => lead.id !== leadId);
-        filterLeads();
+        // Update frontend if leads array provided
+        if (currentLeads.length > 0) {
+            const updatedLeads = currentLeads.filter(lead => lead.id !== leadId);
+            // Return the updated array for the caller to use
+            return updatedLeads;
+        }
         
     } catch (error) {
         alert('Failed to remove lead. Please try again.');
     }
+    
+    return currentLeads; // Return unchanged if error or no leads provided
 }
 
-function setupBulkActionsDropdown() {
-    const dropdownElement = document.querySelector('#bulk-actions-btn').closest('.dropdown');
+function setupBulkActionsDropdown(currentLeads = []) {
+    const bulkActionsBtn = document.querySelector('#bulk-actions-btn');
+    if (!bulkActionsBtn) return;
+
+    const dropdownElement = bulkActionsBtn.closest('.dropdown');
     const dropdownInstance = bootstrap.Dropdown.getInstance(dropdownElement) || 
                             new bootstrap.Dropdown(dropdownElement);
 
-    // Bulk status update - using the template elements
+    // Bulk status update
     document.querySelectorAll('#bulk-actions-dropdown .mark-status-btn').forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
@@ -2811,12 +2853,10 @@ function setupBulkActionsDropdown() {
             if (selectedLeads.length === 0) return;
             
             if (confirm(`Update status to "${status}" for ${selectedLeads.length} lead(s)?`)) {
-                // Close dropdown FIRST
                 dropdownInstance.hide();
                 
-                // Then process actions
                 selectedLeads.forEach(leadId => {
-                    handleUpdateLead(leadId, status);
+                    handleUpdateLead(leadId, status, currentLeads);
                 });
                 
                 clearSelection();
@@ -2825,84 +2865,96 @@ function setupBulkActionsDropdown() {
     });
 
     // Bulk remove
-    document.querySelector('#bulk-actions-dropdown .remove-listing-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        const selectedLeads = getSelectedLeadIds();
-        
-        if (selectedLeads.length === 0) return;
-        
-        if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
-            // Close dropdown FIRST
-            dropdownInstance.hide();
+    const removeBtn = document.querySelector('#bulk-actions-dropdown .remove-listing-btn');
+    if (removeBtn) {
+        removeBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            const selectedLeads = getSelectedLeadIds();
             
-            // Then process actions
-            selectedLeads.forEach(leadId => {
-                handleDeleteLead(leadId);
-            });
+            if (selectedLeads.length === 0) return;
             
-            clearSelection();
-        }
-    });
+            if (confirm(`Remove ${selectedLeads.length} lead(s) from campaign?`)) {
+                dropdownInstance.hide();
+                
+                let updatedLeads = [...currentLeads];
+                for (const leadId of selectedLeads) {
+                    updatedLeads = await handleDeleteLead(leadId, updatedLeads);
+                }
+                
+                // Re-render with updated leads
+                if (updatedLeads.length !== currentLeads.length) {
+                    renderLeadsFromArray(updatedLeads);
+                }
+                
+                clearSelection();
+            }
+        });
+    }
 
     // Bulk send email
-    document.querySelector('#bulk-actions-dropdown .send-inquiry-btn').addEventListener('click', function(e) {
-        e.preventDefault();
-        const selectedLeads = getSelectedLeadIds();
-        
-        if (selectedLeads.length === 0) return;
-        
-        // Close dropdown FIRST
-        dropdownInstance.hide();
-        
-        // Add your send email logic here
-        console.log(`Send email to ${selectedLeads.length} leads`);
-        handleSendInquiry();
-        
-        // clearSelection();
-    });
+    const sendInquiryBtn = document.querySelector('#bulk-actions-dropdown .send-inquiry-btn');
+    if (sendInquiryBtn) {
+        sendInquiryBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const selectedLeads = getSelectedLeadIds();
+            
+            if (selectedLeads.length === 0) return;
+            
+            dropdownInstance.hide();
+            handleSendInquiry(selectedLeads);
+        });
+    }
 }
 
-function setupRowActions() {
-    // Single lead actions - for template-generated row actions
-    document.getElementById('leads-table-body').addEventListener('click', function(e) {
-        const leadId = e.target.closest('tr')?.getAttribute('data-lead-id');
+function setupRowActions(currentLeads = []) {
+    const tableBody = document.getElementById('leads-table-body');
+    if (!tableBody) return;
+
+    // Single lead actions
+    tableBody.addEventListener('click', function(e) {
+        const row = e.target.closest('tr');
+        const leadId = row?.getAttribute('data-lead-id');
         if (!leadId) return;
 
-        // Mark status buttons from template
+        // Mark status buttons
         if (e.target.classList.contains('mark-status-btn') || 
             e.target.closest('.mark-status-btn')) {
             e.preventDefault();
-            const status = e.target.getAttribute('data-status') || 
-                          e.target.closest('[data-status]').getAttribute('data-status');
-            handleUpdateLead(leadId, status);
+            const statusElement = e.target.classList.contains('mark-status-btn') ? 
+                                e.target : e.target.closest('.mark-status-btn');
+            const status = statusElement.getAttribute('data-status');
+            handleUpdateLead(leadId, status, currentLeads);
         }
         
-        // Remove listing buttons from template
+        // Remove listing buttons
         if (e.target.classList.contains('remove-listing-btn') || 
             e.target.closest('.remove-listing-btn')) {
             e.preventDefault();
-            const buttonLeadId = e.target.getAttribute('data-lead-id') || 
-                               e.target.closest('[data-lead-id]').getAttribute('data-lead-id');
-            handleDeleteLead(buttonLeadId);
+            const removeElement = e.target.classList.contains('remove-listing-btn') ? 
+                                e.target : e.target.closest('.remove-listing-btn');
+            const buttonLeadId = removeElement.getAttribute('data-lead-id') || leadId;
+            
+            handleDeleteLead(buttonLeadId, currentLeads).then(updatedLeads => {
+                if (updatedLeads && updatedLeads.length < currentLeads.length) {
+                    renderLeadsFromArray(updatedLeads);
+                }
+            });
         }
 
-        // Send inquiry buttons from template
+        // Send inquiry buttons
         if (e.target.classList.contains('send-inquiry-btn') || 
             e.target.closest('.send-inquiry-btn')) {
             e.preventDefault();
-            // Add your send inquiry logic here
-            console.log('Send inquiry for lead:', leadId);
-            // showEmailDraftModal('sendInquiry');
-            handleSendInquiry([leadId]); 
+            handleSendInquiry([leadId]);
         }
     });
 
     // Status dropdown changes
-    document.getElementById('leads-table-body').addEventListener('change', function(e) {
+    tableBody.addEventListener('change', function(e) {
         if (e.target.classList.contains('status-dropdown')) {
             const leadId = e.target.getAttribute('data-lead-id');
             const newStatus = e.target.value;
-            handleUpdateLead(leadId, newStatus);
+            handleUpdateLead(leadId, newStatus, currentLeads);
         }
     });
 }
@@ -2945,18 +2997,6 @@ function clearSelection() {
     toggleBulkActionsSection();
 }
 
-// ===== /js/functions/lead/eventListeners.js =====
-function setupEventListeners() {
-    setupSearch();
-    setupTermFilter();
-    setupStatusFilter();
-
-    setupSelectAllCheckbox();
-    setupIndividualCheckboxes();
-    setupBulkActionsDropdown(); // This now uses the template-based dropdown
-    setupRowActions(); // Handles row-level actions
-}
-
 // ===== /js/functions/lead/filterLeads.js =====
 function debounce(func, wait) {
     let timeout;
@@ -2970,37 +3010,16 @@ function debounce(func, wait) {
     };
 }
 
-function setupSearch() {
-    const searchInput = document.getElementById('search-leads-input');
-    searchInput.addEventListener('input', debounce(function() {
-        filterLeads();
-    }, 300));
-}
-
-function setupTermFilter() {
-    const termFilter = document.getElementById('term-filter');
-    termFilter.addEventListener('change', function() {
-        filterLeads();
-    });
-}
-
-function setupStatusFilter() {
-    const statusFilter = document.getElementById('status-filter');
-    statusFilter.addEventListener('change', function() {
-        filterLeads();
-    });
-}
-
-function filterLeads() {
-    const searchText = document.getElementById('search-leads-input').value.toLowerCase();
-    const termFilter = document.getElementById('term-filter').value;
-    const statusFilter = document.getElementById('status-filter').value;
+function filterLeads(currentLeads = []) {
+    const searchText = document.getElementById('search-leads-input')?.value.toLowerCase() || '';
+    const termFilter = document.getElementById('term-filter')?.value || 'all-terms';
+    const statusFilter = document.getElementById('status-filter')?.value || 'all-status';
     
-    let filteredLeads = allLeads;
+    let filteredLeads = [...currentLeads];
     
     if (searchText) {
         filteredLeads = filteredLeads.filter(lead => 
-            lead.address.toLowerCase().includes(searchText) || 
+            (lead.address && lead.address.toLowerCase().includes(searchText)) || 
             (lead.broker_name && lead.broker_name.toLowerCase().includes(searchText))
         );
     }
@@ -3014,6 +3033,34 @@ function filterLeads() {
     }
     
     renderLeadsFromArray(filteredLeads);
+}
+
+// Update the debounced search to work with current leads
+function setupSearch(currentLeads = []) {
+    const searchInput = document.getElementById('search-leads-input');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('input', debounce(function() {
+        filterLeads(currentLeads);
+    }, 300));
+}
+
+function setupTermFilter(currentLeads = []) {
+    const termFilter = document.getElementById('term-filter');
+    if (!termFilter) return;
+
+    termFilter.addEventListener('change', function() {
+        filterLeads(currentLeads);
+    });
+}
+
+function setupStatusFilter(currentLeads = []) {
+    const statusFilter = document.getElementById('status-filter');
+    if (!statusFilter) return;
+
+    statusFilter.addEventListener('change', function() {
+        filterLeads(currentLeads);
+    });
 }
 
 // Add function to reset filters
@@ -3103,52 +3150,70 @@ function initializeBulkActionsDropdown() {
 }
 
 // ===== /js/functions/lead/renderLeads.js =====
-let allLeads = [];
-
 async function renderLeads(campaign) {
-    
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
 
-    showLoading(tableBody, 'Loading leads...');
-    noLeadsMessage.style.display = 'none';
+    if (!tableBody) {
+        console.error('Leads table body not found');
+        return;
+    }
 
-    showView(`leadsTable`);
-    initializeBulkActionsDropdown();
-    
+    showLoading(tableBody, 'Loading leads...');
+    if (noLeadsMessage) {
+        noLeadsMessage.style.display = 'none';
+    }
+
     try {
+        showView('leadsTable');
         
         document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
         document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`;
 
         const leads = await getLeads(campaign);
+        console.log('Leads loaded:', leads.length);
+        
+        initializeBulkActionsDropdown();
         renderLeadsFromArray(leads);
+        
     } catch (error) {
-        console.error('Error fetching leads:', error);
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="12" class="text-center text-danger py-4">
-                    <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
-                </td>
-            </tr>
-        `;
+        console.error('Error in renderLeads:', error);
+        stopLoading(tableBody, 'Error loading leads');
+        
+        if (tableBody) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="12" class="text-center text-danger py-4">
+                        <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
+                    </td>
+                </tr>
+            `;
+        }
     }
 }
-
 function renderLeadsFromArray(leads) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');
     const rowTemplate = document.getElementById('lead-row-template');
     const actionsTemplate = document.getElementById('actions-dropdown-template');
 
-    tableBody.innerHTML = '';
-
-    if (!leads || leads.length === 0) {
-        noLeadsMessage.style.display = 'block';
+    if (!tableBody) {
+        console.error('Table body not found');
         return;
     }
 
-    noLeadsMessage.style.display = 'none';
+    tableBody.innerHTML = '';
+
+    if (!leads || leads.length === 0) {
+        if (noLeadsMessage) {
+            noLeadsMessage.style.display = 'block';
+        }
+        return;
+    }
+
+    if (noLeadsMessage) {
+        noLeadsMessage.style.display = 'none';
+    }
 
     leads.forEach(lead => {
         const clone = rowTemplate.content.cloneNode(true);
@@ -3248,7 +3313,15 @@ function renderLeadsFromArray(leads) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
 
-    setupEventListeners();
+    setupSearch(leads);
+    setupTermFilter(leads);
+    setupStatusFilter(leads);
+    setupSelectAllCheckbox();
+    setupIndividualCheckboxes();
+    setupBulkActionsDropdown(leads);
+    setupRowActions(leads);
+    
+    console.log('Events setup with', leads.length, 'leads');
 }
 
 
