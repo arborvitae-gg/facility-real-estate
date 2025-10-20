@@ -7,16 +7,17 @@ document.addEventListener('DOMContentLoaded', function() {
         'https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout'
         ,
 
-        'Sponsorship Outreach Agent': 
-        'https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified'
-        ,
-
         'Auction Donation Agent': 
         'https://marchsl-qa.herokuapp.com/control_panel/ai/auction-donation-unified-tab'
         ,
 
         'Space Finder / Space Filler Agent': 
         'https://marchsl-qa.herokuapp.com/control_panel/ai/space-agent'
+        ,
+
+        'Sponsorship Outreach Agent': 
+        'https://marchsl-qa.herokuapp.com/control_panel/ai/sponsorship-gen-unified'
+        
     };
 
     // 2. Get the dropdown menu element
@@ -53,3 +54,5 @@ document.addEventListener('DOMContentLoaded', function() {
         dropdownMenu.appendChild(listItem);
     }
 });
+
+let allLeads = [];

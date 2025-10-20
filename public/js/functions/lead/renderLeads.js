@@ -1,5 +1,3 @@
-let allLeads = [];
-
 async function renderLeads(campaign) {
     const tableBody = document.getElementById('leads-table-body');
     const noLeadsMessage = document.getElementById('no-leads-message');

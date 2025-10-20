@@ -16,7 +16,7 @@ function handleEmailChoice(choice) {
     }
 }
 
-let currentRecipients = [];
+let currentRecipients = []; // This will now store objects with {leadId, email}
 
 // Updated function to handle send inquiry from both row and bulk actions
 function handleSendInquiry(leadIds = null) {
@@ -28,36 +28,42 @@ function handleSendInquiry(leadIds = null) {
         return;
     }
 
-    // Get emails from selected leads
-    const emails = getEmailsFromLeadIds(selectedLeadIds);
+    // Get recipient data from selected leads
+    const recipientData = getRecipientDataFromLeadIds(selectedLeadIds);
     
-    if (emails.length === 0) {
+    if (recipientData.length === 0) {
         alert('No valid emails found in selected leads.');
         return;
     }
 
     initializeDraftModal();
-    showEmailDraftModal('sendInquiry', null, emails);
+    showEmailDraftModal('sendInquiry', null, recipientData);
 }
 
-// Get emails from lead IDs
-function getEmailsFromLeadIds(leadIds) {
+// Get recipient data (leadId and email) from lead IDs
+function getRecipientDataFromLeadIds(leadIds) {
     return leadIds.map(leadId => {
         const lead = allLeads.find(lead => lead.id === leadId);
-        return lead?.broker_email;
-    }).filter(email => email && email.trim() !== '');
+        if (lead?.broker_email && lead.broker_email.trim() !== '') {
+            return {
+                leadId: leadId,
+                email: lead.broker_email
+            };
+        }
+        return null;
+    }).filter(recipient => recipient !== null);
 }
 
 function renderRecipientPills() {
     const container = document.getElementById('recipient-pills-container');
     container.innerHTML = '';
 
-    currentRecipients.forEach((email, index) => {
+    currentRecipients.forEach((recipient, index) => {
         const pill = document.createElement('div');
         pill.className = 'badge bg-primary d-flex align-items-center';
         pill.innerHTML = `
-            ${email}
-            <button type="button" class="btn-close btn-close-white ms-1" aria-label="Remove" data-email-index="${index}"></button>
+            ${recipient.email}
+            <button type="button" class="btn-close btn-close-white ms-1" aria-label="Remove" data-recipient-index="${index}"></button>
         `;
         container.appendChild(pill);
     });
@@ -72,8 +78,15 @@ function addRecipientFromInput() {
     const email = input.value.trim();
 
     if (email && isValidEmail(email)) {
-        if (!currentRecipients.includes(email)) {
-            currentRecipients.push(email);
+        // Check if email already exists (for manual additions, we only check by email)
+        const emailExists = currentRecipients.some(recipient => recipient.email === email);
+        
+        if (!emailExists) {
+            // For manually added emails, we don't have a leadId, so we use null
+            currentRecipients.push({
+                leadId: null,
+                email: email
+            });
             renderRecipientPills();
             input.value = '';
         } else {
@@ -102,15 +115,21 @@ function handleEmailSubmission(form) {
 
     // Parse recipients from JSON string
     if (data.recipients) {
-        const recipientEmails = JSON.parse(data.recipients);
-        data.recipients = recipientEmails.map(email => ({ email }));
-
+        const recipients = JSON.parse(data.recipients);
+        
         let leagueId = document.getElementById("league_id")?.value;
         const senderId = document.getElementById('email-sender').value;
         const replyTo = document.getElementById('email-reply-to').value;
 
+        const leadIds = recipients
+            .map(recipient => recipient.leadId)
+            .filter(leadId => leadId !== null);
+
         const requestBody = {
-            recipients: data.recipients || [],
+            recipients: recipients.map(recipient => ({
+                email: recipient.email
+            })),
+            lead_ids: leadIds,
             subject: data.subject || '',
             body: data.body || '',
             sender_id: senderId || '',
@@ -119,7 +138,9 @@ function handleEmailSubmission(form) {
             cakemail_campaign_tag: "Agent:FacilityRealEstateScout"
         };
 
-        fetch(GET_CAKEMAIL_SENDERS_TEST, { 
+        console.log('Sending email with request body:', requestBody);
+
+        fetch(CAKEMAIL_SEND, { 
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -147,3 +168,12 @@ function handleEmailSubmission(form) {
         });
     }
 }
+
+// You might also want to update any event listeners that use the removeRecipient function
+// to handle the new data structure. For example:
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn-close') && e.target.hasAttribute('data-recipient-index')) {
+        const index = parseInt(e.target.getAttribute('data-recipient-index'));
+        removeRecipient(index);
+    }
+});
