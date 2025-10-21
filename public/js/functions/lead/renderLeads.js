@@ -1,0 +1,169 @@
+async function renderLeads(campaign) {
+    const tableBody = document.getElementById('leads-table-body');
+    const noLeadsMessage = document.getElementById('no-leads-message');
+
+    if (!tableBody) {
+        console.error('Leads table body not found');
+        return;
+    }
+
+    showLoading(tableBody, 'Loading leads...');
+    if (noLeadsMessage) {
+        noLeadsMessage.style.display = 'none';
+    }
+
+    try {
+        // Show the view first, then load data
+        showView('leadsTable');
+        
+        document.getElementById('results-title-text').textContent = `Leads for ${campaign.name}`;
+        document.getElementById('results-date').textContent = `As of ${new Date().toLocaleDateString()}`;
+
+        const leads = await getLeads(campaign);
+        console.log('Leads loaded:', leads.length);
+        
+        // Initialize bulk actions after view is shown
+        initializeBulkActionsDropdown();
+        
+        renderLeadsFromArray(leads);
+        
+    } catch (error) {
+        console.error('Error in renderLeads:', error);
+        stopLoading(tableBody, 'Error loading leads');
+        
+        if (tableBody) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="12" class="text-center text-danger py-4">
+                        <i class="bi bi-exclamation-triangle"></i> Failed to load leads. Please try again.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+}
+
+function renderLeadsFromArray(leads) {
+    const tableBody = document.getElementById('leads-table-body');
+    const noLeadsMessage = document.getElementById('no-leads-message');
+    const rowTemplate = document.getElementById('lead-row-template');
+    const actionsTemplate = document.getElementById('actions-dropdown-template');
+
+    tableBody.innerHTML = '';
+
+    if (!leads || leads.length === 0) {
+        noLeadsMessage.style.display = 'block';
+        return;
+    }
+
+    noLeadsMessage.style.display = 'none';
+
+    leads.forEach(lead => {
+        const clone = rowTemplate.content.cloneNode(true);
+        const row = clone.querySelector('tr');
+
+        row.setAttribute('data-lead-id', lead.id);
+
+        const checkbox = clone.querySelector('.lead-checkbox');
+        checkbox.setAttribute('data-lead-id', lead.id);
+
+        const termCell = clone.querySelector('.row-term');
+        termCell.textContent = lead.term === 'lease' ? 'Lease' : 'Sale';
+
+        const addressCell = clone.querySelector('.row-address');
+        addressCell.innerHTML = `
+            <a href="https://www.loopnet.com/listing/${lead.loopnet_listing_id}/" 
+               target="_blank" class="text-decoration-none">
+                ${lead.address}
+            </a>
+        `;
+
+        const sfCell = clone.querySelector('.row-sf');
+        sfCell.textContent = formatSF(lead);
+        sfCell.classList.add('text-end');
+
+        const ceilingCell = clone.querySelector('.row-ceiling');
+        ceilingCell.textContent = formatCeiling(lead.ceiling_height);
+
+        const priceCell = clone.querySelector('.row-price');
+        priceCell.textContent = formatPrice(lead);
+        priceCell.classList.add('text-end');
+
+        const brokerCell = clone.querySelector('.row-broker');
+        brokerCell.textContent = lead.broker_name || '—';
+
+        const emailCell = clone.querySelector('.row-email');
+        if (lead.broker_email) {
+            emailCell.innerHTML = `
+                <span class="d-inline-block text-truncate" style="max-width: 120px;" 
+                      data-bs-toggle="tooltip" title="${lead.broker_email}">
+                    ${lead.broker_email}
+                </span>
+            `;
+        } else {
+            emailCell.textContent = '—';
+        }
+
+        const phoneCell = clone.querySelector('.row-phone');
+        if (lead.broker_phone) {
+            phoneCell.innerHTML = `
+                <span class="d-inline-block text-truncate" style="max-width: 100px;" 
+                      data-bs-toggle="tooltip" title="${lead.broker_phone}">
+                    ${lead.broker_phone}
+                </span>
+            `;
+        } else {
+            phoneCell.textContent = '—';
+        }
+
+        const dateCell = clone.querySelector('.row-date');
+        dateCell.textContent = formatDate(lead.created_at);
+
+        const statusCell = clone.querySelector('.row-status');        
+        statusCell.innerHTML = `
+            <select class="form-select form-select-sm status-dropdown" data-lead-id="${lead.id}">
+                <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Inquired" ${lead.status === 'Inquired' ? 'selected' : ''}>Inquired</option>
+                <option value="Interested" ${lead.status === 'Interested' ? 'selected' : ''}>Interested</option>
+                <option value="Not a fit" ${lead.status === 'Not a fit' ? 'selected' : ''}>Not a fit</option>
+                <option value="Archived" ${lead.status === 'Archived' ? 'selected' : ''}>Archived</option>
+            </select>
+        `;
+
+        // Use the actions template instead of hardcoded HTML
+        const actionsCell = clone.querySelector('.row-actions');
+        actionsCell.innerHTML = `
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-three-dots-vertical"></i>
+                </button>
+            </div>
+        `;
+        const dropdownContainer = actionsCell.querySelector('.dropdown');
+        const actionsClone = actionsTemplate.content.cloneNode(true);
+        const deleteBtn = actionsClone.querySelector('.remove-listing-btn');
+        
+        deleteBtn.setAttribute('data-lead-id', lead.id);
+        
+        dropdownContainer.appendChild(actionsClone);
+
+        tableBody.appendChild(clone);
+    });
+
+    const tooltipTriggerList = [].slice.call(tableBody.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    console.log('events');
+
+    setupSearch();
+    setupTermFilter();
+    setupStatusFilter();
+
+    setupSelectAllCheckbox();
+    setupIndividualCheckboxes();
+    setupBulkActionsDropdown(); // This now uses the template-based dropdown
+    setupRowActions();
+}

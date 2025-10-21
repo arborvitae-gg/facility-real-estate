@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Facililty Real Estate Scout
+    </title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- style -->
+    <link type="text/css"rel="stylesheet" href="/styles/main.css">
+
+    <style>
+        /* {{STYLES}} */
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <!-- Brand/Logo with Title -->
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand" href="https://marchsl-qa.herokuapp.com/control_panel/ai/facility-real-estate-scout">
+                    <img src="https://4313631.fs1.hubspotusercontent-na1.net/hubfs/4313631/teammateai%20full%20logo%20alt-02.png" 
+                         alt="TeammateAI" 
+                         height="40">
+                </a>
+                <h4 class="mb-0 ms-3 text-primary-dark fw-bold">
+                    Lead Gen Agents
+                </h4>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="navbar-toggler" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav nav-tabs ms-auto" role="tablist">
+                    
+                    <!-- NEW: Outreach Agents Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="outreachAgentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Agents
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="outreachAgentsDropdown">
+                            <!-- Links will be added here later -->
+                        </ul>
+                    </li>
+                    
+                    <!-- Create Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" id="generate-tab" href="#" aria-selected="true" onclick="showView('dashboard'); return false;">
+                            Create
+                        </a>
+                    </li>
+                    
+                    <!-- Leads Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="leadlist-tab" href="#" aria-selected="false" onclick="showView('campaignList'); return false;">
+                            Leads
+                        </a>
+                    </li>
+                                    
+                    <!-- My Email Drafts Tab -->
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="draft-tab" href="#" aria-selected="false" onclick="showView('draftsList'); return false;">
+                            Campaigns
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <input 
+        type="hidden" 
+        id="league_id"
+        value="1"
+    />
+
+    <main class="container-fluid py-4 px-4">
+
+        <!-- View: Leads / My Campaigns View -->
+        <div id="campaigns-view" class="view">
+            <div class="page-container pt-2" style="max-width: 900px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">
+                        Leads
+                    </h2>
+                    <button 
+                        class="btn btn-secondary" 
+                        onclick="toDashboard()">
+                        <i class="bi bi-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+                <div id="campaigns-list"></div>
+            </div>
+        </div>
+        <!-- Template: Campaign card -->
+        <template id="campaign-card-template">
+            <div class="card clickable-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title campaign-title mb-1"></h5>
+                            <p class="card-text text-muted campaign-date mb-0"></p>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm ms-3 delete-campaign-btn" 
+                                style="white-space: nowrap;">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- View: Campaigns / My Email Drafts View -->
+        <div id="drafts-view" class="view">
+            <div class="page-container pt-2" style="max-width: 900px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">
+                        Campaigns
+                    </h2>
+                    <button 
+                        class="btn btn-secondary" 
+                        onclick="toDashboard()">
+                        <i class="bi bi-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+                <div id="drafts-list"></div>
+            </div>
+        </div>
+
+        <!-- Template: Email Draft card -->
+        <template id="draft-card-template">
+            <div class="card clickable-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title draft-title mb-1"></h5>
+                            <p class="card-text text-muted draft-date mb-0"></p>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm ms-3 delete-draft-btn" 
+                                style="white-space: nowrap;">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Modal: Email Draft -->
+        <div class="modal fade" id="email-draft-modal" tabindex="-1" aria-labelledby="email-draft-modal-label" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="email-draft-modal-label">
+                            Email Draft 
+                        </h5>
+                        <button 
+                            type="button" 
+                            class="btn-close" 
+                            data-bs-dismiss="modal" 
+                            aria-label="Close">
+                        </button>
+                    </div>
+                    
+                    <div class="modal-body">
+
+                        <!-- Step 1: Choice View -->
+                        <div id="email-choice" style="display: none;">
+                            <p>
+                                How would you like to compose your inquiry?
+                            </p>
+
+                            <div class="d-grid gap-3">
+                                
+                                <button class="btn btn-outline-primary p-3" id="email-new-draft-btn">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-plus-circle"></i> Create New Email
+                                    </h5>
+                                </button>
+
+                                <button class="btn btn-outline-primary p-3" id="email-existing-draft-btn">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-card-list"></i> Use Existing Email Draft
+                                    </h5>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Email form -->
+                        <div id="email-form">
+                            <form id="email-draft-form">
+                                <!-- Draft Selector -->                      
+                                <div id="draft-selector-container" class="mb-3">
+                                    <label for="existing-draft-selector" class="form-label">
+                                        Select a draft
+                                    </label>
+                                    
+                                    <select id="existing-draft-selector" class="form-select">
+                                        <option selected disabled>
+                                            Loading drafts...
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- recipients in pill form -->
+                                <div id="recipients-container" class="mb-3">
+                                    <label for="recipient-input" class="form-label">
+                                        Recipients
+                                    </label>
+                                    
+                                    <!-- recipient pill container -->
+                                    <div
+                                        id="recipient-pills-container"
+                                        class="d-flex flex-wrap gap-1 border p-2 rounded mb-2"
+                                        style="min-height: 40px">
+                                    </div>
+                                    <input type="hidden" id="recipients-data" name="recipients">
+                                    <!-- add another recipient-->
+                                    <div class="input-group">
+                                        <input
+                                            type="email"
+                                            class="form-control"
+                                            id="recipient-input"
+                                            placeholder="Add another email"
+                                        />
+                                        <button
+                                            class="btn btn-outline-secondary"
+                                            type="button"
+                                            id="add-recipient-btn">
+                                        +
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="draft-subject" class="form-label">Subject</label>
+                                    <input id="draft-subject" name="subject" class="form-control" type="text" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="draft-body" class="form-label">Body</label>
+                                    <textarea id="draft-body" name="body" class="form-control" rows="12" required></textarea>
+                                </div>
+
+                                <div class="text-end mt-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="toggle-ai-feedback-btn">
+                                        <i class="bi bi-magic"></i> Revise with AI
+                                    </button>
+                                </div>
+
+                                <div id="ai-feedback-section" style="display: none;">
+                                    <hr>
+                                    <div class="form-group">
+                                        <label for="ai-feedback" class="form-label"><strong>Your Revision Instructions</strong></label>
+                                        <textarea 
+                                            id="ai-feedback" 
+                                            name="feedback" 
+                                            class="form-control" 
+                                            rows="3" 
+                                            placeholder="e.g., Make the tone more urgent, shorten the second paragraph...">
+                                        </textarea>
+                                        <div class="form-text">Provide feedback and the AI will refine your draft.</div>
+                                    </div>
+                                    <div class="text-end mt-2">
+                                        <button type="button" class="btn btn-primary" id="revise-draft-btn">
+                                            <span class="btn-text">Revise Draft</span>
+                                            <span class="spinner-border spinner-border-sm" style="display: none;"></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Sender actions -->
+                                <div id="sender-action-container" style="display: none">
+                                    <hr />
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="email-sender" class="form-label">Sender</label>
+                                            <select class="form-select" id="email-sender" required>
+                                                <option value="" selected disabled>
+                                                Loading senders...
+                                                </option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label for="email-reply-to" class="form-label">Reply To</label>
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="email-reply-to"
+                                                placeholder="e.g., yourpersonal@email.com"
+                                            />
+                                            <div class="form-text">
+                                                Replies to your email will go here.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                                
+                            </form>
+
+                            
+                            
+                        </div>
+
+                        
+                    </div>
+
+                    <div class="modal-footer justify-content-between" id="modal-footer">
+                        <div id="left-footer-buttons">
+                            <button type="button" class="btn btn-outline-secondary" id="copy-draft-btn" style="display: none;">
+                                <i class="bi bi-clipboard"></i> Copy Draft
+                            </button>
+                        </div>
+                        <div id="right-footer-buttons">
+                            <button type="button" class="btn btn-success" id="save-draft-btn" style="display: none;">
+                                <i class="bi bi-save"></i> Save Draft
+                            </button>
+                            <button type="button" class="btn btn-primary" id="send-playbook-btn" style="display: none;">
+                                <i class="bi bi-send"></i> Send Using Playbook Email
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="cancel-sender-btn" style="display: none;">
+                                Cancel
+                            </button>
+                            <button type="button" class="btn btn-primary" id="confirm-send-btn" style="display: none;">
+                                <i class="bi bi-send"></i> Confirm and Send
+                            </button>
+                        </div>
+                    </div>
+
+
+                    
+                </div>
+            </div>
+        </div>
+   
+        <!-- Modal:Confirmation Dialog -->
+        <div class="modal fade" id="confirmation-modal" tabindex="-1" aria-labelledby="confirmation-modal-label" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmation-modal-label">Confirm Action</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="confirmation-message">Are you sure you want to proceed?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="confirm-action-btn">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- View: Dashboard -->
+        <div id="dashboard-view" class="view active">
+             <div class="page-container text-center pt-2">
+
+                <h1 class="page-title">
+                    Facility Real Estate Scout Agent
+                </h1>
+
+                <p class="lead text-muted mb-5">
+                   Automatically scout commercial spaces that match your facility needs.
+                </p>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div 
+                            id="new-campaign-choice" 
+                            class="card dashboard-choice-card"
+                        >
+                            <div class="card-body">
+                                <i class="bi bi-plus-square-dotted mb-3"></i>
+                                <h4 class="h4 mb-3">
+                                    Create New Campaign
+                                </h4>
+                                <p>
+                                    Start from scratch with a new campaign.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div 
+                            id="existing-campaign-choice" 
+                            class="card dashboard-choice-card"
+                        >
+                            <div class="card-body">
+                                <i class="bi bi-arrow-repeat mb-3"></i>
+                                <h4 class="h4 mb-3">
+                                    Use Existing Campaign
+                                </h4>
+                                <p>
+                                    Generate fresh leads for one of your previously created campaigns.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Campaign Generator Form -->
+        <div id="generator-view" class="view">
+            <div class="page-container pt-2" style="max-width: 900px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0" id="generator-title">
+                        Campaign Form
+                    </h2>
+                    <button 
+                        class="btn btn-secondary"
+                        onclick="toDashboard()">
+                        <i class="bi bi-arrow-left"></i> 
+                        Back
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form id="campaign-form">
+                            <!-- <input 
+                                type="hidden" 
+                                id="campaign-id"
+                            >
+                             -->
+                            
+                            <!-- Existing Campaign Selector -->
+                            <div id="existing-campaign-selector-div" class="mb-4" style="display: none;">
+                                
+                                <label for="existing-campaign-selector" class="form-label">
+                                    Select a Previous Campaign to Use
+                                </label>
+                                
+                                <select id="existing-campaign-selector" class="form-select">
+                                    <option selected disabled>
+                                        Loading campaigns...
+                                    </option>
+                                </select>
+                                
+
+                                <hr class="my-4">
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="campaign-name" class="form-label">
+                                    Campaign Name<i>*</i>
+                                </label>
+                                
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="campaign-name" 
+                                    placeholder="e.g., Q4 – North Jersey 8–12k SF" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group mb-3">
+                                        <label for="min-sf" class="form-label">
+                                            Min. SF<i>*</i>
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control" 
+                                            id="min-sf" 
+                                            placeholder="100" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group mb-3">
+                                        <label for="max-sf" class="form-label">
+                                            Max. SF<i>*</i>
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control" 
+                                            id="max-sf" 
+                                            placeholder="200" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group mb-3">
+                                        <label for="min-ceiling-height" class="form-label">
+                                            Min. Ceiling Height (ft)
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control" 
+                                            id="min-ceiling-height" 
+                                            placeholder="15" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group mb-3">
+                                        <label for="zip-code" class="form-label">
+                                            Target ZIP<i>*</i>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="zip-code" 
+                                            placeholder="e.g, 10001" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="form-group mb-3">
+                                <label for="term" class="form-label">
+                                    Term<i>*</i>
+                                </label>
+                                <select class="form-select" id="term">
+                                    <option value="lease">Lease only</option>
+                                    <option value="sale">Sale only</option>
+                                    <option value="lease-and-sale" selected>Lease and Sale</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="max-monthly-rent" class="form-label">
+                                            Max Monthly Rent ($)<i>*</i> disappears if sale
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control" 
+                                            id="max-monthly-rent" 
+                                            placeholder="100" 
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="max-sale-price" class="form-label">
+                                            Max Sale Price ($)<i>*</i> disappears if lease
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control" 
+                                            id="max-sale-price" 
+                                            placeholder="200" 
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <hr class="my-4">
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="zip-code" class="form-label">
+                                            Target ZIP Code<i>*</i>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="zip-code" 
+                                            placeholder="e.g, 10001" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group mb-3">
+                                        <label for="zip-radius" class="form-label">
+                                            Radius from ZIP<i>*</i>
+                                        </label>
+                                        <select class="form-select" id="zip-radius">
+                                            <option value="5">5 miles</option>
+                                            <option value="10" selected>10 miles</option>
+                                            <option value="15">15 miles</option>
+                                            <option value="25">25 miles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <hr class="my-4">
+
+                            <div class="form-group mb-3">
+                                <label for="keywords-input" class="form-label">
+                                    Keywords
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="keywords-input" 
+                                    placeholder="Examples: pillar free, high ceilings, sprung floor" 
+                                >
+                                <!-- <input 
+                                    type="hidden" 
+                                    id="keywords" 
+                                    name="keywords" 
+                                > -->
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="other-reqs" class="form-label">
+                                    Other Requirements
+                                </label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="other-reqs" 
+                                    rows="3"
+                                    placeholder="Describe any must-haves or deal-breakers."
+                                ></textarea>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button 
+                                    class="btn btn-primary btn-lg" 
+                                    type="button"
+                                    onclick="saveAndGenerateLeads()"
+                                    >
+                                    <span id="submit-btn-text" class="btn-text">
+                                        Save & Generate Leads
+                                    </span>
+
+                                    <span class="spinner-border spinner-border-sm" 
+                                        role="status" 
+                                        aria-hidden="true" 
+                                        id="submit-spinner" 
+                                        style="display: none;"
+                                    >
+                                    </span>
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Leads Table -->
+        <div id="leads-table-view" class="view">
+            <div class="leads-container pt-2">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 class="mb-0" id="results-title-text">Generated Leads</h3>
+                        <small class="text-muted" id="results-date"></small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-secondary" id="view-email-drafts-btn">
+                            <i class="bi bi-envelope-paper"></i> View Email Drafts
+                        </button>
+                        <button 
+                            class="btn btn-sm btn-secondary"
+                            onclick="toCampaignList()">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div id="filter-section" class="filter-section card-body justify-content-between p-4 active">
+                        
+                        <div class="input-group" style="max-width: 300px;">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" id="search-leads-input" class="form-control" placeholder="Search address or broker">
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <select id="term-filter" class="form-select">
+                                <option value="all-terms" selected>All Terms</option>
+                                <option value="lease">Lease</option>
+                                <option value="sale">Sale</option>
+                            </select>
+                            
+                            <select id="status-filter" class="form-select">
+                                <option value="all-status" selected>All Status</option>
+                                <option value="New">New</option>
+                                <option value="Inquired">Inquired</option>
+                                <option value="Interested">Interested</option>
+                                <option value="Not a fit">Not a fit</option>
+                                <option value="Archived">Archived</option>
+                            </select>   
+                            
+                            <!-- Bulk Actions Dropdown - Now using the same template -->
+                            <div class="dropdown" id="bulk-actions-dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" 
+                                        data-bs-toggle="dropdown" id="bulk-actions-btn" disabled>
+                                    Bulk Actions
+                                </button>
+                                <!-- This will be populated with the template -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="px-3"><input type="checkbox" id="select-all-leads-checkbox" class="form-check-input"></th>
+                                    <th style="min-width: 50px;">Term</th>
+                                    <th style="min-width: 100px;">Address</th>
+                                    <th style="min-width: 40px;">SF</th>
+                                    <th style="min-width: 40px;">Ceiling</th>
+                                    <th style="min-width: 100px;">Rent/Price</th>           
+                                    <th style="min-width: 100px;">Email</th>
+                                    <th style="min-width: 80px;">Phone</th>
+                                    <th style="min-width: 100px;">Date Found</th>
+                                    <th style="min-width: 125px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="no-leads-message" class="card-body text-center">
+                        <p class="text-muted">No leads found matching your criteria.</p>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+        <!-- Template: Lead Row -->
+        <template id="lead-row-template">
+            <tr class="accordion-toggle" data-lead-id="" aria-expanded="false">
+                <td class="px-3" style="width: 1%;">
+                    <input type="checkbox" class="form-check-input lead-checkbox" data-lead-id="">
+                </td>
+                <td class="row-term"></td>
+                <td class="row-address"></td>
+                <td class="row-sf"></td>
+                <td class="row-ceiling"></td>
+                <td class="row-price"></td>
+                <td class="row-broker"></td>
+                <td class="row-email"></td>
+                <td class="row-phone"></td>
+                <td class="row-date"></td>
+                <td class="row-status"></td>
+                <td class="row-actions"></td>
+            </tr> 
+        </template>
+
+        <!-- Template: Actions Dropdown (Used for both row actions and bulk actions) -->
+        <template id="actions-dropdown-template">
+            <ul class="dropdown-menu">
+                <li>
+                    <a class="dropdown-item send-inquiry-btn" href="#">
+                        <i class="bi bi-send"></i> Send Inquiry
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Inquired">
+                        Mark as Inquired
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Interested">
+                        Mark as Interested
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Not a fit">
+                        Mark as Not a fit
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item mark-status-btn" href="#" data-status="Archived">
+                        Mark as Archived
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-danger remove-listing-btn" href="#">
+                        <i class="bi bi-trash me-1"></i> Delete
+                    </a>
+                </li>
+            </ul>
+        </template>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- scripts -->
+    <script src='js/functions/domContentLoaded.js' type='text/javascript'></script>
+    <script src='js/functions/viewManagement.js' type='text/javascript'></script>
+
+    <script src='/js/2dom.js' type='text/javascript'></script>
+    <script src='/js/loadingState.js' type='text/javascript'></script>
+    
+    <!-- api -->
+    <script src='js/api/endpoints.js' type='text/javascript'></script>
+    <script src='js/api/getOrgId.js' type='text/javascript'></script>
+
+    <script src='js/api/campaign/getCampaigns.js' type='text/javascript'></script>
+    <script src='js/api/campaign/deleteCampaign.js' type='text/javascript'></script>
+
+    <script src='js/api/draft/deleteDraft.js' type='text/javascript'></script>
+    <script src='js/api/draft/getCakemailSenders.js' type='text/javascript'></script>
+    <script src='js/api/draft/getDrafts.js' type='text/javascript'></script>
+    <script src='js/api/draft/reviseDraftWithAI.js' type='text/javascript'></script>
+    <script src='js/api/draft/updateDraft.js' type='text/javascript'></script>
+
+    <script src='js/api/lead/getLeads.js' type='text/javascript'></script>
+    <script src='js/api/lead/updateLead.js' type='text/javascript'></script>
+    <script src='js/api/lead/deleteLead.js' type='text/javascript'></script>
+    
+    <!-- campaign functions -->
+    <script src='/js/functions/campaign/campaignDom.js' type='text/javascript'></script>
+    <script src='/js/functions/campaign/dashboardChoices.js' type='text/javascript'></script>
+    <script src='/js/functions/campaign/formAutofill.js' type='text/javascript'></script>
+    <script src='/js/functions/campaign/genLeadsBtn.js' type='text/javascript'></script>
+    <script src='/js/functions/campaign/renderCampaigns.js' type='text/javascript'></script>
+
+    <!-- draft functions -->
+    <script src='/js/functions/draft/handleEmailChoice.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/initializeDraftModal.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/loadCakemailSendersIntoSelector.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/loadDraftsIntoSelector.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/myEmailDraftsBtn.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/renderDrafts.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/reviseDraftHandler.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/saveDraftHandler.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/setupModalForMode.js' type='text/javascript'></script>
+    <script src='/js/functions/draft/showEmailDraftModal.js' type='text/javascript'></script>
+
+
+    <!-- lead functions -->
+    <script src='/js/functions/lead/bulkActions.js' type='text/javascript'></script>
+    <script src='/js/functions/lead/checkbox.js' type='text/javascript'></script>
+    <script src='/js/functions/lead/filterLeads.js' type='text/javascript'></script>
+    <script src='/js/functions/lead/formatLeads.js' type='text/javascript'></script>
+    <script src='/js/functions/lead/initializeBulkActionsDropdown.js' type='text/javascript'></script>
+    <script src='/js/functions/lead/renderLeads.js' type='text/javascript'></script>
+
+</body>
+</html>

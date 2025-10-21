@@ -1,0 +1,50 @@
+
+async function saveAndGenerateLeads() {
+  let orgId = null;
+  try {
+    orgId = await getOrgId();
+    console.log(orgId);
+  } catch (error) {
+      console.error("Error:", error);
+  }
+
+  const formData = {    
+    orgId,
+
+    campaign_id: selectedCampaignId || null,
+    campaign_name: campaignGenerator.campaignName.value,
+
+    min_sf: campaignGenerator.minSF.value,
+    max_sf: campaignGenerator.maxSF.value,
+    min_ceiling_height_ft: campaignGenerator.minCeilingHeightFt.value,
+    zip_code: campaignGenerator.zipCode.value,
+
+    term: campaignGenerator.term.value,
+    max_monthly_rent: campaignGenerator.maxMonthlyRent.value,
+    max_sale_price: campaignGenerator.maxSalePrice.value,
+
+    // zip_code: campaignGenerator.zipCode.value,
+    // zip_radius: campaignGenerator.zipRadius.value,
+    
+    keywords: campaignGenerator.keywords.value,
+    other_reqs: campaignGenerator.otherReqs.value,
+  };
+
+  try {
+    const response = await fetch(POST_CAMPAIGN, { // POST_CAMPAIGN, TEST_FORM
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log('Success:', result);
+
+  } catch (error) {
+    console.error('Error during fetch:', error);
+  }
+}
